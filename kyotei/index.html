@@ -52,17 +52,12 @@ header h1{position:absolute;left:max(16px,calc(50% - 534px));top:14px;margin:0;f
 #ov{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}#ov button{flex:none}
 #or{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}#or button{line-height:1.45;padding:8px 10px;text-align:left;background:var(--pan);font:italic 800 21px/1.3 var(--num)}#or small{display:block;font:500 13px/1.5 "Zen Kaku Gothic New",sans-serif}#or .past{opacity:.7}
 #v-races ol{padding-left:1.4em}#v-races a{color:var(--cy)}.file{display:block;text-align:center;background:var(--pan2);font-weight:700;border-radius:6px;padding:10px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
-#fr{width:100%;min-height:64px}
 </style>
 <p id="omsg" class="mut" aria-live="polite">今日のレースを読み込んでいます</p>
 <h2 style="margin-top:18px">場ごとの次のレース</h2><div id="nxt"></div>
 <h2>穴予想レース</h2><p class="mut">万舟になりそうなレースだけを選び、高配当の8点に絞っています。</p><div id="hot"></div>
 <h2>今日の予想の結果</h2><p class="mut">1点100円で全部買った場合です。</p><div id="hits"></div>
 <h2>場から選ぶ</h2><div id="ov" role="group" aria-label="場"></div><div id="or"></div>
-<h2>ボートフロンティアの数字を足す</h2>
-<p class="mut">ログインした出走表ページを全部選んでコピーし、ここに貼り付けてください。どのレースかは選手名で見つけます。</p>
-<textarea id="fr" aria-label="ボートフロンティアの出走表を貼り付け" placeholder="ここに貼り付け"></textarea>
-<p id="frm" aria-live="polite"></p><button id="fro" class="go" style="width:100%" hidden>このレースの予想を見る</button>
 <details style="margin-top:20px"><summary>今日のレースが出ないとき</summary>
 <p class="mut">公式の番組表ファイルを自分で読み込めます。</p>
 <label>日付 <input type="date" id="odate"></label>
@@ -330,22 +325,6 @@ function readB(buf){const u=new Uint8Array(buf),t=new TextDecoder('shift_jis').d
  const p=parseB(t);if(!p.cards.length)throw Error('番組表のデータが見つかりませんでした');return p}
 </script>
 <script>
-// ボートフロンティアの出走表ページを自分でコピーした文字から、6艇分の数字を拾う。
-// ページの表は「6号艇〜1号艇、右端に項目名」の順なので、項目名の手前の値を枠番に直す。
-function readFrontier(text){
- const t=' '+text.normalize('NFKC').replace(/[\s　]+/g,' ')+' ',cut=(a,b)=>{const i=t.indexOf(a);if(i<0)return'';const j=b?t.indexOf(b,i+a.length):-1;return t.slice(i+a.length,j<0?undefined:j)};
- const w=t.match(/((?:[1-6] ){6})枠 /),ord=w?w[1].trim().split(' ').map(Number):[6,5,4,3,2,1];if(new Set(ord).size!==6)return null;
- const six=(s,cell,label,pick=0)=>{const m=s.match(new RegExp('((?:'+cell+' ?){6})'+label));if(!m)return null;const a=m[1].match(new RegExp(cell,'g'));if(!a||a.length!==6)return null;const o=[];a.forEach((v,i)=>o[ord[i]-1]=v.split(' ')[pick]);return o};
- const lock=/会員様に公開中/,ev=cut('舟足評価','モーターメモ'),cs=cut('コース別データ(直近1年)','当地コース別データ'),out={},no=[];
- if(ev&&!lock.test(ev)){out.deashi=six(ev,'[1-6]','モーター ?出足');out.nobi=six(ev,'[1-6]','モーター ?伸び足');out.sou=six(ev,'[SABCD]','モーター ?総合評価')}else if(ev)no.push('モーター＆舟足評価');
- const head=t.slice(0,t.indexOf('スタートデータ')<0?undefined:t.indexOf('スタートデータ'));
- out.motor=six(head,'\\d{1,3} \\d{1,3}\\.\\d+%','モーター ?2連率',1)?.map(x=>parseFloat(x)?String(parseFloat(x)):'');
- out.cst=six(cs,'0\\.\\d\\d \\d\\.\\d','コース別 ?平均ST')?.map(x=>+x?x.slice(1):'');
- out.maku=six(cs,'\\d+\\/\\d+\\/\\d+','コース別 ?決まり手')?.map(x=>x.split('/')[1]);
- for(const k in out)if(!out[k])delete out[k];
- return{out,no,flat:t.replace(/ /g,'')}}
-</script>
-<script>
 // GitHub Pages版だけで使う。公開データを直接読み、保存はこの端末のブラウザに入れる。
 const LIVE='https://boatraceopenapi.github.io/api/v1/';
 function compact(j,date,at){const e0=v=>v==null?'':v,out=[];
@@ -498,16 +477,6 @@ $('ofile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
  try{if(f.size>5e6)throw Error('ファイルが大きすぎます。番組表のファイルか確認してください');const p=readB(await f.arrayBuffer());p.cards.forEach(c=>c.b.forEach(x=>{if(!+x.motor)x.motor=''}));setCards(p.cards);
   $('omsg').textContent=`ファイルから ${cards[0].date} の${new Set(cards.map(c=>c.venue)).size}場・${cards.length}レースを読みました。`+(p.bad?`6艇そろわない${p.bad}レースは除きました。`:'')}
  catch(x){$('omsg').textContent='読めませんでした。'+x.message}};
-$('fr').addEventListener('input',()=>{const v=$('fr').value;if(v.length<200){if(v)$('frm').textContent='文字が足りません。ページ全体をコピーしてください。';return}
- const p=readFrontier(v),say=s=>$('frm').textContent=s;$('fr').value='';if(!p||!Object.keys(p.out).length)return say('出走表の数字が見つかりませんでした。レースごとの出走表ページをコピーしてください。');
- const hit=b=>b.filter(x=>x.name&&p.flat.includes(x.name.normalize('NFKC'))).length,at=c=>p.flat.includes(c.date.replace(/-0?(\d+)-0?(\d+)/,'年$1月$2日'))?.5:0;
- let best=null,n=0;for(const c of cards){const h=hit(c.b)+at(c);if(h>n){n=h;best=c}}for(const[id,r]of Object.entries(races)){const h=hit(r.boats)+at(r);if(!r.sample&&h>n){n=h;best=id}}
- if(n<4)return say('同じ6人のレースが見つかりませんでした。今日のレースかどうか確認してください。');
- let id=typeof best==='string'?best:Object.keys(races).find(k=>same(races[k],best));if(!id){id=uid();races[id]=mk(best)}const r=races[id];
- for(const k in p.out)p.out[k].forEach((x,i)=>{if(x!=='')r.boats[i][k]=x});
- cur=id;boot.done=1;ti=0;scn='all';all();touch();const nm=Object.keys(p.out).map(k=>ITEMS.find(x=>x[0]===k)[1]);
- say(`${r.venue} ${r.rno}R に ${nm.join('、')} を入れました。`+(p.no.length?`${p.no.join('、')}は、コピーした画面では会員限定で隠れていたので入れていません。`:''));$('fro').hidden=false});
-$('fro').onclick=()=>{location.hash='tenkai';play()};
 const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
 function onFeed(d){if(!d?.races?.length)return;const a=unpack(d);feedAt=d.at;
  for(const[id,r]of Object.entries(races)){const c=a.find(x=>same(r,x));if(c&&fill(r,c)){put('races',id);if(id===cur&&!typing()){drawForm();calc()}}}
