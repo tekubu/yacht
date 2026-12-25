@@ -517,12 +517,12 @@ function predict(r){const cs=r.course.map(Number),ok=new Set(cs).size===6&&cs.ev
  const scs=rows.flatMap((r,i)=>(r.c===1?[0]:r.c===2?[0,1]:[0,1,2]).map(t=>({id:'S'+(i+1)+SK(r.c,t),w:i,t,c:r.c,k:SK(r.c,t),name:`${i+1}号艇の${KM[SK(r.c,t)]}`,p:o.p1[i]*o.Q[i][t],lift:o.lift[i][t],st:o.ST[i][t]}))).sort((a,b)=>b.p-a.p),L0=PERM.map((k,i)=>({k:k.map(x=>x+1).join('-'),p:o.T[i],pa:o.T[i],h:o.H[i],i}));
  const inS=s=>L0.filter((x,i)=>PERM[i][0]===s.w).map(x=>({...x,q:o.Cd[s.t][x.i],s})).sort((a,b)=>b.q-a.q),dom=x=>{const w=PERM[x.i][0];return scs.filter(s=>s.w===w).sort((a,b)=>b.p*o.Cd[b.t][x.i]-a.p*o.Cd[a.t][x.i])[0]};
  // 1コースが勝つ見込みが半分以上なら逃げ。半分を切ったら、逃げ以外で「ふだんより起きやすい条件」が一番そろった形（一番ありそうな形の半分以上の確率があるものから）
- const s1=scs[0],ng=scs.find(s=>s.c===1),lose=!ng||ng.p<.5,nx=scs.find(s=>s.c!==1),S=!lose?ng:scs.filter(s=>s.c!==1&&s.p>=.05&&s.p>=nx.p*.5).sort((a,b)=>b.lift-a.lift)[0]||nx,gm=a=>Math.exp(a.reduce((t,x)=>t+Math.log(x.h),0)/a.length),pk=inS(S).slice(0,8),gp=gm(pk),arOn=S.c!==1&&gp>=5e3,main=arOn?pk:pk.slice(0,4),sub=arOn?[]:pk.slice(4),tag=!arOn?'本線':gp>=1e4?'万舟狙い':'穴狙い',byP=[...L0].sort((a,b)=>b.p-a.p);
+ const s1=scs[0],ng=scs.find(s=>s.c===1),lose=!ng||ng.p<.5,nx=scs.find(s=>s.c!==1),S=!lose?ng:scs.filter(s=>s.c!==1&&s.p>=.05&&s.p>=nx.p*.5).sort((a,b)=>b.lift-a.lift)[0]||nx,gm=a=>Math.exp(a.reduce((t,x)=>t+Math.log(x.h),0)/a.length),pk=inS(S).slice(0,8),gp=gm(pk),arOn=S.c!==1&&gp>=5e3,main=arOn?pk:pk.slice(0,4),byP=[...L0].sort((a,b)=>b.p-a.p),sub=arOn?[]:byP.filter(x=>!main.some(m=>m.k===x.k)).slice(0,4).map(x=>({...x,s:dom(x)})),tag=!arOn?'本線':gp>=1e4?'万舟狙い':'穴狙い';
  const in3=(s,b)=>inS(s).reduce((a,x)=>a+(x.k.includes(b+1)?x.q:0),0),w=S.w+1;
  const marks=[w,...[1,2,3,4,5,6].filter(b=>b!==w).sort((a,b)=>in3(S,b-1)-in3(S,a-1)).slice(0,3)];
  let c=0,pay=0;for(const x of[...L0].sort((a,b)=>a.h-b.h)){c+=x.p;if(c>=.5){pay=x.h;break}}
- const pks=new Set(pk.map(x=>x.k)),rest=byP.map(x=>({...x,s:dom(x)})).filter(x=>!pks.has(x.k));
- return{lose,mu:o.mu,w,marks,win:o.p1,main,sub,tag,gp,arOn,in1:o.p1[rows.findIndex(r=>r.c===1)]||0,mb,pay,list:[...pk,...rest],all:L0,rows,parts:o.parts,Q:o.Q,scs,S,s1,kind:KM[S.k],inS,in3}}
+ const pks=new Set([...main,...sub].map(x=>x.k)),rest=byP.map(x=>({...x,s:dom(x)})).filter(x=>!pks.has(x.k));
+ return{lose,mu:o.mu,w,marks,win:o.p1,main,sub,tag,gp,arOn,in1:o.p1[rows.findIndex(r=>r.c===1)]||0,mb,pay,list:[...main,...sub,...rest],all:L0,rows,parts:o.parts,Q:o.Q,scs,S,s1,kind:KM[S.k],inS,in3}}
 const mk=c=>{const r={...fresh(),venue:c.venue,rno:c.rno,date:c.date};fill(r,c);return r};
 function openCard(c,s){let id=Object.keys(races).find(k=>same(races[k],c));if(!id){id=uid();races[id]=mk(c);cur=id}else{cur=id;if(fill(races[id],c))touch()}boot.done=1;ti=0;scn='all';all();location.hash='tenkai';play()}
 const left=c=>{const[h,m]=c.close.split(':').map(Number),d=new Date();return h*60+m-d.getHours()*60-d.getMinutes()};
@@ -531,15 +531,15 @@ const man=h=>h>=1e4?'約'+(h/1e4).toFixed(1)+'万円':'約'+(Math.round(h/100)*1
 const has=(a,res)=>a.some(x=>x.k===res),judge=(p,res)=>has(p.main,res)?2:has(p.sub,res)?1:0;
 const hitTag=(h,p)=>!h?'<em class="miss">はずれ</em>':`<em class="hit${p.arOn?' big':h===1?' sub':''}">${h===1?'押さえ':p.tag}的中</em>`;
 // 締切前に出していた予想を、この端末に残しておく。結果はこれと照らし合わせる
-const fzK=()=>'ml/pk3/'+today();let fz=null,fzD=0;
+const fzK=()=>'ml/pk4/'+today();let fz=null,fzD=0;
 const fzAll=()=>{if(!fz||fz.d!==today()){fz={d:today(),r:{}};try{Object.assign(fz.r,JSON.parse(localStorage.getItem(fzK())||'{}'))}catch(e){}}return fz.r};
-function fzSave(){if(!fzD)return;fzD=0;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^ml\/pk[23]?\//.test(k||'')&&k!==fzK())localStorage.removeItem(k)}localStorage.setItem(fzK(),JSON.stringify(fz.r))}catch(e){}}
+function fzSave(){if(!fzD)return;fzD=0;try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(/^ml\/pk[234]?\//.test(k||'')&&k!==fzK())localStorage.removeItem(k)}localStorage.setItem(fzK(),JSON.stringify(fz.r))}catch(e){}}
 const FL=['main','sub'],FV=['w','marks','arOn','tag','gp','mb','in1'];
 function fzPut(c,p){const o={S:p.S.id,s1:p.s1.id,Sp:p.S.p};for(const k of FV)o[k]=p[k];for(const k of FL)o[k]=p[k].map(x=>[x.k,Math.round(x.h)]);fzAll()[ck(c)]=o;fzD=1}
 // 締切前の予想があれば、計算し直した予想をそれに差し替える
 function fzUse(c,p){const o=c&&(c.res||past(c))&&c.date===today()&&fzAll()[ck(c)];if(!o)return p;const S=p.scs.find(x=>x.id===o.S),s1=p.scs.find(x=>x.id===o.s1);if(!S||!s1)return p;
  const M=new Map(p.list.map(x=>[x.k,x])),q={...p,S:Object.assign(S,{p:o.Sp}),s1,kind:KM[S.k]};for(const k of FV)q[k]=o[k]??p[k];
- for(const k of FL)q[k]=o[k].map(([n,h])=>({...M.get(n),s:S,h}));
+ for(const k of FL)q[k]=o[k].map(([n,h])=>({...M.get(n),...(k==='main'?{s:S}:{}),h}));
  const u=new Set([...q.main,...q.sub].map(x=>x.k));q.list=[...q.main,...q.sub,...p.list.filter(x=>!u.has(x.k))];return q}
 const combo=k=>k.split('-').map(chip).join('');
 function drawCards(){const vs=[...new Set(cards.map(c=>c.venue))];if(!vs.includes(ovn))ovn=vs[0]||'';
@@ -599,7 +599,7 @@ function drawMain(){if(!pr)return;const r=race();if(r.sample){$('mainp').innerHT
  `<h2>${pr.tag}　${pr.w}号艇の${kd}</h2><p class="sl">${esc(sy.L)}</p><p class="sbh">この展開になる確率 <b>${pc(pr.S.p)}</b></p><div class="mk">${(pr.arOn?['軸','相手','相手','相手']:['◎','○','▲','△']).map((m,i)=>`<span>${m}${chip(pr.marks[i])}<small>${nm(pr.marks[i])}</small></span>`).join('')}</div>`+
  storyHTML(sy)+
  (pr.arOn?`<h3>買い目　${pr.main.length}点</h3><ol class="an">${pr.main.map(row).join('')}</ol>`:`<div class="ms"><div><h3>本線 4点</h3><ol>${pr.main.map(row).join('')}</ol></div><div><h3>押さえ 4点</h3><ol>${pr.sub.map(row).join('')}</ol></div></div>`)+
- `<p class="mut">${pr.arOn?`8〜12月で同じように穴・万舟狙いになった1,013レースでは、的中9.9%、回収率94%、当たったときの平均は約7,600円でした。`:'押さえも、同じ展開で次に来やすい組です。'}${absent(r).length?`<b>${absent(r).map(i=>i+1).join('・')}号艇は展示の数字がないため、欠場とみて外しました。公式で確認してください。</b>`:''}${Object.keys(od).length>=60?`右は公式オッズ${r.oddsAt?`（${esc(r.oddsAt)}時点）`:''}で100円買ったときの払戻です。`:'「約」の金額は過去の配当からの予想で、実際の払戻とはずれます。'}${r.boats.every(b=>pst(b.ex)!=null)?'展示を入れています。':'展示前なので、展示が出ると変わることがあります。'}${chg?'自分で入れた数字も使っています。':''}</p>`;drawWait();$('odo').hidden=!!c?.res;if($('odo').dataset.r!==cur){$('odo').dataset.r=cur;$('odt').hidden=true;$('odm').textContent=Object.keys(od).length?'':'展示は締切の10分前くらいに自動で入りますが、遅れることもあります。急ぐときは公式の表を入れてください。オッズを入れると金額が正確になります。'}const j=JN[r.venue];if(j){$('oda').href=oddsURL(r);$('exa').href=oddsURL(r).replace('odds3t','beforeinfo');$('ora').href=oriURL(r);$('ora').textContent=r.venue+'の一周・直線を開く'}drawVal(r);drawWhy();drawInfo(r)}
+ `<p class="mut">${pr.arOn?`8〜12月で同じように穴・万舟狙いになった1,013レースでは、的中9.9%、回収率94%、当たったときの平均は約7,600円でした。`:'押さえは、本線の形が崩れたときの分です。勝つ艇をしばらず、当たりやすい順に選んでいます。'}${absent(r).length?`<b>${absent(r).map(i=>i+1).join('・')}号艇は展示の数字がないため、欠場とみて外しました。公式で確認してください。</b>`:''}${Object.keys(od).length>=60?`右は公式オッズ${r.oddsAt?`（${esc(r.oddsAt)}時点）`:''}で100円買ったときの払戻です。`:'「約」の金額は過去の配当からの予想で、実際の払戻とはずれます。'}${r.boats.every(b=>pst(b.ex)!=null)?'展示を入れています。':'展示前なので、展示が出ると変わることがあります。'}${chg?'自分で入れた数字も使っています。':''}</p>`;drawWait();$('odo').hidden=!!c?.res;if($('odo').dataset.r!==cur){$('odo').dataset.r=cur;$('odt').hidden=true;$('odm').textContent=Object.keys(od).length?'':'展示は締切の10分前くらいに自動で入りますが、遅れることもあります。急ぐときは公式の表を入れてください。オッズを入れると金額が正確になります。'}const j=JN[r.venue];if(j){$('oda').href=oddsURL(r);$('exa').href=oddsURL(r).replace('odds3t','beforeinfo');$('ora').href=oriURL(r);$('ora').textContent=r.venue+'の一周・直線を開く'}drawVal(r);drawWhy();drawInfo(r)}
 // 会場・風・選手の特徴
 function drawInfo(r){const v=VS[r.venue],A=Object.values(VS),av=i=>A.reduce((a,x)=>a+x[i],0)/A.length,cm=(x,i,hi,lo)=>x>av(i)*1.08?hi:x<av(i)*.92?lo:'平均くらい',e=r.env;
  $('vinfo').innerHTML=v?`<h2>${esc(r.venue)}の特徴</h2><div class="vf">${[['1コース1着',1,'インが強い','インが弱い'],['まくり',2,'まくりが多い','まくりは少なめ'],['差し・まくり差し',3,'差しが決まる','差しは少なめ'],['万舟',4,'荒れやすい','堅め']].map(([t,i,h,l])=>`<div><span>${t}</span><b>${v[i].toFixed(0)}<i>%</i></b><span>${cm(v[i],i,h,l)}</span></div>`).join('')}</div><p class="mut">今の水面：${e?`${windTx(e)}、波${e.wv}cm`:'風と波は展示のころに入ります'}</p>`+(()=>{const G=geoOf(r.venue),w=Object.values(GEO).filter(x=>x[1]<G.m1).length,q=Object.values(GEO).filter(x=>x[1]===G.m1).length;return`<div class="vf g3"><div><span>1マーク〜スタンド</span><b>${G.m1}<i>m</i></b><span>${w===0?'24場で一番狭い':w<8?'狭いほう':w+q>=17?'広いほう':'平均くらい'}</span></div>${G.swTx?`<div><span>1マークの振り</span><b>${parseFloat(G.swTx)}<i>m</i></b><span>${G.sw>=15?'内は斜めに走る':G.sw>=10?'ふつう':'内がまっすぐ走れる'}</span></div>`:''}${G.backTx?`<div><span>1マーク〜対岸</span><b>${parseFloat(G.backTx)}<i>m</i></b><span>${G.back<=75?'全艇が窮屈':G.back>=108?'広く握って回れる':'平均くらい'}</span></div>`:''}</div><p class="mut">幅は公開されている資料の数字です。改修で変わっていることがあります。</p>`})():'';
@@ -985,7 +985,7 @@ const stay=(S,skip)=>[0,1,2,3,4,5].filter(b=>b!==S.w&&b!==skip).map(b=>[pr.in3(S
 const stayHTML=S=>`<ul class="wy">${stay(S).map(([p,b],i)=>{const n=[...pr.main,...pr.sub].filter(x=>x.s.id===S.id&&x.k.includes(b+1)).length;return`<li class="${i<3?'up':''}"><b>${b+1}号艇</b><span>${esc(race().boats[b].name||'')}${S===pr.S?`　買い目${n}点に入っている`:''}</span><em>${P0c(p)}</em></li>`}).join('')}</ul>`;
 function drawWhy(){const r=race();if(r.sample||!pr){$('why').hidden=true;return}$('why').hidden=false;const w=pr.w-1,S=pr.S,o=winRank(),k=o.indexOf(w)+1,al=[...pr.main,...pr.sub],hit=al.reduce((s,x)=>s+x.p,0);
  $('whyb').innerHTML=(pr.arOn?`<p><b>1コースが負けて「${S.name}」になる形を予想にしました。</b>この展開で来る組は、配当の目安が${man(Math.min(...pr.main.map(x=>x.h)))}〜${man(Math.max(...pr.main.map(x=>x.h)))}と高く、レース全体で万舟になる確率も${P0c(pr.mb)}と高めです（平均は約16%）。</p>`:`<p><b>展開は「${S.name}」と読みました（確率${P0c(S.p)}）。</b>${pr.lose?`1コースが勝つ見込みが半分を切ったので、ふだんより条件がそろっている形を選んでいます。`:'1コースが勝つ見込みが半分を超えています。'}</p>`)+
-  `<p class="wh">${S.name}のとき、3着以内に残る確率</p>${stayHTML(S)}<p>この残りやすい順に、買い目を組んでいます。${al.length}点のどれかが当たるのは${(hit*100).toFixed(1)}%、${Math.max(1,Math.round(1/hit))}回に1回くらいです。</p>`+
+  `<p class="wh">${S.name}のとき、3着以内に残る確率</p>${stayHTML(S)}<p>本線はこの残りやすい順です。買い目の${al.length}点のどれかが当たるのは${(hit*100).toFixed(1)}%、${Math.max(1,Math.round(1/hit))}回に1回くらいです。</p>`+
   `<p class="wh">${w+1}号艇が1着になる確率は${P0c(pr.win[w])}（6艇中${k}番目）</p>`+zeroNote(w)+whyHTML(w)+`<p class="mut">「倍」は、6艇の平均とくらべて1着の見込みが何倍になるかです。</p>`;
  const key=cur+pr.w;if(drawWhy.k!==cur){$('qa').innerHTML='';drawWhy.k=cur}
  const other=o.find(i=>i!==w),L=[`${other+1}号艇はどう？`,'崩れるとしたら？','差しは届く？','美味しい買い目は？','どんな展開？',`${(o.find(i=>i!==w)??0)+1}号艇は3着以内にどう？`];$('qs').innerHTML=L.map(q=>`<button data-q="${q}">${q}</button>`).join('')}
@@ -996,7 +996,7 @@ function answer(q){const r=race(),Q=String(q).replace(/[０-９]/g,c=>String.fro
  if(/届(く|か)|引き波/.test(Q)){const c=bs.length?pr.rows[bs[0]].c-1:0,l=(c>0?[c]:[1,2,3,4]).map(c=>reach(r,pr,c)).filter(Boolean);return l.map(z=>`<p>${esc(reachSay(z,pr.S.w===z.N[0]-1&&pr.S.c!==1&&pr.S.k[0]!=='n'&&(pr.S.t!==1)))}</p>`).join('')+'<p class="mut">「差して勝った」か「1コースに逃げられて2着」だったレースから出した割合です。引き波の高さそのもののデータはないので、スタート差、伸び、力の差、モーター、風、波で見ています。</p>'}
  if(/美味|おいし|うま(い|み)|合成|割に/.test(Q)){const d=mine(pr,okOdds(r)?r.odds:null);return`<p>この予想の${d.xs.length}点は、当たる確率が${pc(d.hp)}なので、合成${x1(d.line)}倍以上なら美味しいと見ます。${d.real?`いまの公式オッズだと合成${x1(d.syn)}倍で、${d.ev>=GOOD?'美味しい':d.ev>=1?'まずまず':'見合いません'}${d.ev>=1?'です':''}。`:`公式オッズがまだ入っていないので、目安の配当で計算すると合成${x1(d.syn)}倍です。`}</p>`}
  if(/買(う|って|い)|おすすめ|勝負|いくら/.test(Q)){const od=r.odds||{},l=[...pr.main,...pr.sub].map(x=>({x,o:pn(od[x.k])})).filter(z=>z.o),good=l.filter(z=>z.x.p*z.o>=1),hit=[...pr.main,...pr.sub].reduce((s,x)=>s+x.p,0);
-  return`<p>この${pr.main.length+pr.sub.length}点が当たる確率は${(hit*100).toFixed(1)}%です。同じ選び方を過去のレースで試すと、100円あたり戻ってきたのは${pr.arOn?'約94円（8〜12月の1,013レース）':'約80円（8〜12月の21,151レース）'}で、買い続けると減ります。</p>${l.length?`<p>${good.length?`いまの公式オッズだと、確率のわりに配当が高いのは ${good.map(z=>`${z.x.k}（${z.o}倍）`).join('、')} です。ただ確率は私の計算なので、外れていることもあります。`:'いまの公式オッズだと、確率のわりに配当が高い買い目はありません。'}</p>`:'<p>公式オッズを入れると、配当が確率に見合うかも答えられます。</p>'}<p>買うなら、なくなっても困らない金額にしてください。</p>`}
+  return`<p>この${pr.main.length+pr.sub.length}点が当たる確率は${(hit*100).toFixed(1)}%です。同じ選び方を過去のレースで試すと、100円あたり戻ってきたのは${pr.arOn?'約94円（8〜12月の1,013レース）':'約82円（8〜12月の21,151レース）'}で、買い続けると減ります。</p>${l.length?`<p>${good.length?`いまの公式オッズだと、確率のわりに配当が高いのは ${good.map(z=>`${z.x.k}（${z.o}倍）`).join('、')} です。ただ確率は私の計算なので、外れていることもあります。`:'いまの公式オッズだと、確率のわりに配当が高い買い目はありません。'}</p>`:'<p>公式オッズを入れると、配当が確率に見合うかも答えられます。</p>'}<p>買うなら、なくなっても困らない金額にしてください。</p>`}
  // 「3着以内に1号艇が来てもよくない？」「なんで1号艇がいないの？」
  if(bs.length&&/[2-3２３]着|着以内|残|絡|いない|入って|入れ|外し|切っ|来て|来な|来る/.test(Q)&&!(bs.length===1&&bs[0]===w)){const i=bs.find(b=>b!==w)??bs[0],S=pr.S,p=pr.in3(S,i),al=pr.all.reduce((s,x)=>s+(x.k.includes(i+1)?x.p:0),0),al2=[...pr.main,...pr.sub],n=al2.filter(x=>x.k.includes(i+1)),rk=stay(S).findIndex(x=>x[1]===i)+1,bst=pr.inS(S).filter(x=>x.k.includes(i+1)).slice(0,3);
   return`<p><b>${nmB(i)}が3着以内に来る確率は、レース全体で${P0c(al)}です。</b>「${S.name}」になったときに2・3着に残るのは${P0c(p)}で、相手5艇の中で${rk}番目です。</p><p>${al2.length}点のうち、${i+1}号艇が入っているのは${n.length}点${n.length?`（${n.map(x=>x.k).join('、')}）`:''}です。${n.length?'':'この展開では残りにくいと見て外れています。'}${n.length<al2.length?`入れるなら、当たりやすいのは${bst.map(x=>`${x.k}（${pc(x.p)}）`).join('、')}です。`:''}</p><p class="wh">${S.name}のとき、3着以内に残る確率</p>${stayHTML(S)}`}
@@ -1069,7 +1069,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,logs,cur,scn,dirty:[...
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='5ab1473846'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='1c561a54dd'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
