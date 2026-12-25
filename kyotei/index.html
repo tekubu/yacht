@@ -132,7 +132,9 @@ header h1{position:absolute;left:max(16px,calc(50% - 534px));top:14px;margin:0;f
 <p><a id="oddl" target="_blank" rel="noopener" style="display:block;text-align:center;padding:10px;border:1px solid var(--cy);border-radius:6px;color:var(--cy);font-weight:900;text-decoration:none">公式で今のオッズを見る</a></p>
 <div id="bets"></div>
 <div class="fig" style="margin-top:14px" id="betf"></div>
-<p class="mut">2026年11〜12月の8,064レースで試した結果です。穴予想8点は的中率5.8%、回収率80%、当たったときの平均配当は約1.1万円。本線4点は的中率32%、回収率85%でした。どちらも買い続けると減る計算なので、買うレースは絞ってください。</p>
+<p class="mut">点数を増やすと、穴予想のレースでは穴の買い目が増えます。2026年8〜12月に穴と判定した4,435レースでの結果は次のとおりです。</p>
+<div class="fig" style="margin-bottom:8px"><div><span>穴 8点</span><b>5.6%</b><span>的中率（回収率81%）</span></div><div><span>穴 12点</span><b>8.0%</b><span>的中率（回収率77%）</span></div><div><span>穴 20点</span><b>12.9%</b><span>的中率（回収率77%）</span></div></div>
+<p class="mut">どの点数でも、買い続けると減る計算です。1レースの金額は小さくしてください。</p>
 <button class="go" id="save" style="width:100%">この買い目を成績に残す</button><p id="saved" aria-live="polite"></p>
 </section>
 
@@ -445,7 +447,7 @@ function predict(r){const cs=r.course.map(Number),ok=new Set(cs).size===6&&cs.ev
  else{w=o.p1.indexOf(Math.max(...o.p1))+1;main=list.filter(x=>+x.k[0]===w).slice(0,4);sub=list.filter(x=>!main.includes(x)).slice(0,4);list.forEach(x=>x.k.split('-').forEach(z=>cnt[z-1]+=x.p))}
  marks=[w,...[1,2,3,4,5,6].filter(b=>b!==w).sort((a,b)=>cnt[b-1]-cnt[a-1]).slice(0,3)];
  let c=0,pay=0;for(const x of[...list].sort((a,b)=>a.h-b.h)){c+=x.p;if(c>=.5){pay=x.h;break}}
- const pk=[...main,...sub],rest=list.filter(x=>!pk.includes(x));return{ana,w,marks,win:o.p1,main,sub,mb,pay,list:[...pk,...rest],rows}}
+ const pk=[...main,...sub],rest=list.filter(x=>!pk.includes(x));if(ana)rest.sort((a,b)=>b.b-a.b);return{ana,w,marks,win:o.p1,main,sub,mb,pay,list:[...pk,...rest],rows}}
 const mk=c=>{const r={...fresh(),venue:c.venue,rno:c.rno,date:c.date};fill(r,c);return r};
 function openCard(c,s){let id=Object.keys(races).find(k=>same(races[k],c));if(!id){id=uid();races[id]=mk(c);cur=id}else{cur=id;if(fill(races[id],c))touch()}boot.done=1;ti=0;scn='all';all();location.hash='tenkai';play()}
 const left=c=>{const[h,m]=c.close.split(':').map(Number),d=new Date();return h*60+m-d.getHours()*60-d.getMinutes()};
