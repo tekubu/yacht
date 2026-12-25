@@ -640,7 +640,7 @@ function reach(r,p,c){const a=p.rows.findIndex(x=>x.c===c+1),o=p.rows.findIndex(
  const w=d.map((x,i)=>({x,i})).filter(z=>Math.abs(z.x)>.08&&T[z.i][0]&&ok(z.i)).map(z=>({x:z.x,t:T[z.i][z.x>0?0:1]}));if(Math.abs(dm)>=.12)w.push({x:dm>0?.3:-.3,t:`まわり足は${dm>0?N:O}が上`});
  return{A,p:pr_,b:q[0]/100,up:w.filter(z=>z.x>0).sort((m,n)=>n.x-m.x).slice(0,2).map(z=>z.t),dn:w.filter(z=>z.x<0).sort((m,n)=>m.x-n.x).slice(0,2).map(z=>z.t),N,O,c}}
 function reachSay(z,win){if(!z)return'';const h=z.p/z.b,P=x=>(x*100).toFixed(0)+'%',g=z.up.length?`届きそうな理由は、${z.up.join('、')}。`:'',m=z.dn.length?`届きにくい理由は、${z.dn.join('、')}。`:'';
- return`${z.N}の差しが${z.O}に届く見込みは${P(z.p)}（${z.c+1}コースのふだんは${P(z.b)}）。`+(win?(h>=1.15?g+m+z.p>=.5?`${z.O}の引き波を越えて、前に出るところまで届くと読みます。`:`ふだんより届きやすいので、引き波を越える形を狙います。ただ、届かないほうがまだ多い割合です。`:g+m+`ふだんより届きやすいとは言えないので、ここが一番の分かれ目です。`):h>=1.3?g+m+`ふだんより届きやすく、引き波を越えると逆転もあります。`:h>=.8?m+g+`引き波を越えられるかは微妙で、届かなければ2着までです。`:m+g+`引き波のところで止まり、2着までになりそうです。`)}
+ return`${z.N}の差しが${z.O}に届く見込みは${P(z.p)}（${z.c+1}コースのふだんは${P(z.b)}）。`+(win?(h>=1.15?g+m+(z.p>=.5?`${z.O}の引き波を越えて、前に出るところまで届くと読みます。`:`ふだんより届きやすいので、引き波を越える形を狙います。ただ、届かないほうがまだ多い割合です。`):g+m+`ふだんより届きやすいとは言えないので、ここが一番の分かれ目です。`):h>=1.3?g+m+`ふだんより届きやすく、引き波を越えると逆転もあります。`:h>=.8?m+g+`引き波を越えられるかは微妙で、届かなければ2着までです。`:m+g+`引き波のところで止まり、2着までになりそうです。`)}
 function story(it,sh=trOf(it)){const r=race(),p=pr,x=sh.x,G=geoOf(r.venue),ro=roles(x,r,G),lg=legs(r,p),W=x.ord[0],A=ro.A,k=x.k,B=c=>res.by[c],n=c=>B(c)+1+'号艇',R=c=>p.rows[B(c)],S=it.s||p.S;
  const st=c=>x.st[c],e=c=>lg.e[B(c)],l0=(a,b)=>(st(b)-st(a))*MPS,l1=(a,b)=>l0(a,b)+(e(a)-e(b))*MPS,ok=c=>lg.on.includes(B(c)),all=[0,1,2,3,4,5].filter(ok),out=all.filter(c=>c>0);
  const nb=c=>nobi(r.venue,r.boats[B(c)]),nT=c=>{const q=lg.rk[B(c)],v=nb(c),tm=r.boats[B(c)].time,ck=r.boats[B(c)].choku;return`${q===1?'伸びは6艇で一番':q===2?'伸びは2番目':q>=lg.n?'伸びは一番弱い':q===lg.n-1?'伸びは弱いほう':'伸びはふつう'}`.replace('6艇',lg.n+'艇')+(v||tm||ck?`（${[v?'モーターの伸び'+v:'',tm?'展示'+tm:'',ck?'直線'+ck:''].filter(Boolean).join('、')}）`:'')};
@@ -1069,7 +1069,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,logs,cur,scn,dirty:[...
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='45397eb61f'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='5ab1473846'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
