@@ -376,8 +376,8 @@ function readB(buf){const u=new Uint8Array(buf),t=new TextDecoder('shift_jis').d
 <script>
 // GitHub Pages版だけで使う。公開データを直接読み、保存はこの端末のブラウザに入れる。
 const LIVE='https://boatraceopenapi.github.io/api/v1/';
-// SGとG1だけ印を付ける。G3のシリーズ戦を同じ開催で行う大会は、レース名で見分ける
-const gradeOf=r=>{const g=r.grade_number,t=r.title||'';return g===1?'SG':g===2||g===6?(/G3/.test(t)&&/^(シリーズ|S戦|S)/.test(r.subtitle||'')?'':'G1'):''};
+// SGとG1だけ印を付ける。公式データの開催の格をそのまま使う（1=SG、2=G1、6=プレミアムG1）
+const gradeOf=r=>({1:'SG',2:'G1',6:'G1'})[r.grade_number]||'';
 function compact(j,date,at){const e0=v=>v==null?'':v,out=[];
  for(const[s,sv]of Object.entries(j.programs.stadiums))for(const[k,r]of Object.entries(sv.races)){
   const pr=r.preview||{},pv=pr.racers||{},rs=r.result||{},b=[];
@@ -1037,7 +1037,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='d325919d1d'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='a843e18669'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
