@@ -71,6 +71,8 @@ header h1{position:absolute;left:max(16px,calc(50% - 534px));top:14px;margin:0;f
 <section id="v-tenkai" hidden>
 <style>
 #mainp{margin:16px 0 14px}#mainp h2{margin:0 0 12px;font-size:25px}#mainp ol{list-style:none;margin:0;padding:0}#mainp li{display:flex;gap:3px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line)}#mainp li b{margin-left:auto;font:600 17px/1 var(--num);white-space:nowrap}#mainp li.won{background:var(--cy);color:#00161f;border-radius:4px}
+.sl{font-size:17px;font-weight:700;line-height:1.6;margin:0 0 10px;color:#fff}#mainp .st{margin:16px 0 18px}#mainp .stl{counter-reset:s;display:block;margin:8px 0 0}#mainp .stl li{display:block;border:0;border-left:2px solid #2c5a72;padding:0 0 14px 14px;margin-left:5px;position:relative;line-height:1.7}#mainp .stl li:before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:#22d2ff}#mainp.anap .stl li{border-color:#7d291e}#mainp.anap .stl li:before{background:#ff6a4e}.stl b{display:block;margin:0!important}.stl span{font-weight:400}#mainp .stl .bm{list-style:none;margin:10px 0 0;padding:0}#mainp .stl .bm li{display:grid;grid-template-columns:28px 1fr;gap:10px;border:0;margin:0;padding:6px 0;line-height:1.55;align-items:start}#mainp .stl .bm li:before{display:none}.bm span{font-size:15px}
+.so{font-weight:900;font-size:18px;display:flex;gap:10px;align-items:center;margin:2px 0 8px}
 .wr{margin:14px 0 4px;padding:14px;border-radius:8px;background:#0006}.wr h3{margin:0 0 8px}.wr ul{list-style:none;margin:0;padding:0}#mainp .wr li{border:0}#mainp .rl li{display:block;padding:0 0 10px;line-height:1.65}.rl b{display:block}#mainp .bw li{display:grid;grid-template-columns:114px 1fr 88px;gap:8px;align-items:center;padding:4px 0}.bw span{height:8px;border-radius:4px;background:#fff2;overflow:hidden}.bw i{display:block;height:100%;background:#ff4a2e}.bw em{font-style:normal;text-align:right;white-space:nowrap}.bw em small{display:inline;margin-left:5px}.bw b{font-size:14px;margin:0}.wr .wh{margin:4px 0 2px}.yw{color:#ff9d8a!important}
 .anap{background:linear-gradient(170deg,#4a100b,#12070a 75%);border-color:#7d291e}.anap .mut{color:#e8b9b1}#mainp.anap li{border-color:#5a241c}#mainp.anap li.won{background:var(--or)}#mainp ol.an{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mk span{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-weight:900;font-size:15px}.mk small{width:100%;font-weight:500;font-size:13px}
@@ -584,10 +586,10 @@ function calc(){const r=race(),c=r.course.map(Number),ok=new Set(c).size===6&&c.
 function drawMain(){if(!pr)return;const r=race();if(r.sample){$('mainp').innerHTML='<p>「レース」からレースを選んでください。</p>';return}
  const c=cards.find(x=>same(r,x)),nm=b=>esc(r.boats[b-1].name||b+'号艇'),od=r.odds||{},amt=x=>{const o=pn(od[x.k]);return o?yen(Math.round(o*100)):`<span class="gs">${man(x.h)}</span>`},row=x=>`<li class="${c?.res===x.k?'won':''}">${combo(x.k)}<b>${c?.res===x.k?'的中 '+yen(+c.pay||0):amt(x)}</b></li>`;
  const own_=c&&mk(c),chg=own_&&r.boats.some((b,i)=>ITEMS.some(([k])=>k!=='course'&&(b[k]??'')!==(own_.boats[i][k]??''))),kd=pr.kind,jd=c?.res?judge(pr,c.res):0,xh=c?.res&&!jd?exHit(pr,c.res):'';
- $('mainp').className='pan'+(pr.arOn?' anap':'');
+ const sy=story(pr.main[0]);$('mainp').className='pan'+(pr.arOn?' anap':'');
  $('mainp').innerHTML=(c?.res?`<div class="rs h${pr.pre?jd:0}"><span>結果 ${combo(c.res)}</span><b>${yen(+c.pay||0)}${c.tech?'・'+esc(c.tech):''}</b>${hitTag(jd,pr.pre)}</div><p class="mut">${xh?`上の買い目には入っていません。下の${xh}の中には${pr.pre?'入っていました':'入る計算です'}。`:''}${pr.pre?'締切前に出していた予想と照らし合わせています。':'締切前にこのレースを計算していなかったので、下の予想はあとから計算したものです。的中には数えません。'}</p>`:'')+
- `<h2>${pr.arOn?'荒れ狙い':'本線'}　${pr.w}号艇の${kd}</h2><p class="sbh">この展開になる確率 <b>${pc(pr.S.p)}</b></p><div class="mk">${(pr.arOn?['軸','相手','相手','相手']:['◎','○','▲','△']).map((m,i)=>`<span>${m}${chip(pr.marks[i])}<small>${nm(pr.marks[i])}</small></span>`).join('')}</div>`+
- (pr.arOn?whyRough(r):'')+
+ `<h2>${pr.arOn?'荒れ狙い':'本線'}　${pr.w}号艇の${kd}</h2><p class="sl">${esc(sy.L)}</p><p class="sbh">この展開になる確率 <b>${pc(pr.S.p)}</b></p><div class="mk">${(pr.arOn?['軸','相手','相手','相手']:['◎','○','▲','△']).map((m,i)=>`<span>${m}${chip(pr.marks[i])}<small>${nm(pr.marks[i])}</small></span>`).join('')}</div>`+
+ storyHTML(sy)+(pr.arOn?whyRough(r):'')+
  (pr.arOn?`<h3>${pr.S.name}なら　8点</h3><ol class="an">${pr.main.map(row).join('')}</ol><h3>本命どおり${pr.s1.name}なら　4点</h3><ol class="an">${pr.fav.map(row).join('')}</ol>`:`<div class="ms"><div><h3>${pr.S.name}なら</h3><ol>${pr.main.map(row).join('')}</ol></div><div><h3>押さえ 4点</h3><ol>${pr.sub.map(row).join('')}</ol></div></div>`)+
  `<p class="mut">${pr.arOn?`荒れる確率が${(pr.mb*100).toFixed(0)}%と高めなので、本命以外で一番ありそうな展開を先に出しています。8〜12月の同じようなレースでは、この8点の的中14.3%、回収率88%でした。`:'押さえは、ほかの展開も合わせて当たりやすい順です。'}${absent(r).length?`<b>${absent(r).map(i=>i+1).join('・')}号艇は展示の数字がないため、欠場とみて外しました。公式で確認してください。</b>`:''}${Object.keys(od).length>=60?`右は公式オッズ${r.oddsAt?`（${esc(r.oddsAt)}時点）`:''}で100円買ったときの払戻です。`:'「約」の金額は過去の配当からの予想で、実際の払戻とはずれます。'}${r.boats.every(b=>pst(b.ex)!=null)?'展示を入れています。':'展示前なので、展示が出ると変わることがあります。'}${chg?'自分で入れた数字も使っています。':''}</p>`+(pr.bigOn?`<div class="bg10" id="bigb"><h3>超大穴　10点（2万円以上になりそうな組）</h3><p>${esc(whyBig())}</p><ol class="an">${pr.big.map(x=>{const o=pn(od?.[x.k]);return`<li class="${c?.res===x.k?'won':''}">${combo(x.k)}<b>${o?yen(Math.round(o*100)):man(x.h).replace('円','')}</b></li>`}).join('')}</ol><p class="mut">10点のどれかが当たるのは${(pr.bp*100).toFixed(1)}%です。8〜12月に同じ条件だった812レースでは、的中5.8%、回収率86%、平均1.5万円でした。</p></div>`:'');drawWait();$('odo').hidden=!!c?.res;if($('odo').dataset.r!==cur){$('odo').dataset.r=cur;$('odt').hidden=true;$('odm').textContent=Object.keys(od).length?'':'展示は締切の10分前くらいに自動で入りますが、遅れることもあります。急ぐときは公式の表を入れてください。オッズを入れると金額が正確になります。'}const j=JN[r.venue];if(j){$('oda').href=oddsURL(r);$('exa').href=oddsURL(r).replace('odds3t','beforeinfo')}drawVal(r);drawWhy();drawInfo(r)}
 // 会場・風・選手の特徴
@@ -608,18 +610,87 @@ function pickScn(){if(scn==='ex'&&!resX)scn='all';if(scn!=='all'&&scn!=='ex'&&!s
  $('basis').textContent='予想の順番は、①誰がどの決まり手で勝つか、②その展開なら誰が2・3着に来るか、③その並びを買い目に、です。会場・風・波・選手のコース別成績・モーター・展示を使い、2026年4〜12月の全レースで学習しています。';
  shotSet();drawBets()}
 $('sc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('sc').scrollLeft;scn=b.dataset.s;ti=0;pickScn();$('sc').scrollLeft=x;play()};
+$('mainp').onclick=e=>{if(e.target.id!=='seeS')return;scn='all';ti=0;pickScn();$('sim').scrollIntoView({block:'start',behavior:'smooth'});play()};
 $('next').onclick=()=>{ti=(ti+1)%Math.min(8,vw.list.length);shotSet();play()};
 
+/* 展開の読み。シミュレーターで動かす1本と同じ数字から、スタート→1マークまで→1マーク→2・3着の順に言葉にする */
+const TEI=2.9,MPS=22; // 1艇身2.9m、全速はおよそ秒速22m
+// 直線の速さ(秒)。スリットから1マークまでは展示タイムの計測と同じくらいの距離なので、展示とモーターの平均差を半分ずつ見る。プラスが速い
+function legs(r,p){const gone=absent(r),on=[0,1,2,3,4,5].filter(i=>!gone.includes(i)),et=p.rows.map(x=>x.et),o=on.map(i=>et[i]).filter(x=>x!=null),m=o.length>=4?o.reduce((a,b)=>a+b)/o.length:null;
+ const e=p.rows.map((x,i)=>m!=null&&et[i]!=null?(m-et[i])*.5+(x.mT||0)*.5:(x.mT||0)),rk=e.map((v,i)=>on.filter(j=>e[j]>v+1e-9).length+1);return{e,rk,n:on.length,on,av:on.reduce((a,i)=>a+e[i],0)/on.length}}
+const tei=m=>{const t=Math.abs(m)/TEI;return t<.15?'わずかに':t<.95?`約${t.toFixed(1)}艇身`:`${t.toFixed(1)}艇身`};
+const lapTx=m=>{const t=m/TEI;return t>=.6?'だいぶのぞきます':t>=.15?'のぞきます':t>-.15?'並びます':'まだ後ろです'};
+// 2026年1〜12月の54,609レースで数えた、風ごとの1着・差し・まくり・まくり差しの割合(%)。[弱い風, 3〜4m, 5m以上]
+const WDS={calm:[56.5,11.8,15.2,12.1],head:[[56.2,10.6,15.9,12.8],[52.1,11.5,17.2,14.4]],tail:[[55,14,15.8,10.3],[50.2,15.9,17.3,11]],side:[[59.7,9.7,15.3,11],[54.4,12,16.8,10.5]]};
+// すぐ内の艇がスタートで0.05秒以上遅れたとき／横並びのときの、まくり勝ちの割合(%)
+const LATE=[0,[22.3,1.7],[12.8,3.9],[21.2,1.4],[7.2,.3],[4.6,.1]];
+function windSay(r,k,c){const e=r.env;if(!e)return'';if(!e.ws||e.d===17||e.ws<3)return e.wv>=5?`風は弱めですが、波が${e.wv}cmあります。`:`${windTx(e)}、波${e.wv}cm。風の影響は小さめです。`;
+ const t=Math.sin((e.d-1)*Math.PI/8),z=t>.35?'tail':t<-.35?'head':'side',v=WDS[z][e.ws>=5?1:0],b=WDS.calm,q=e.ws>=5?'5m以上':'3〜4m',nm={tail:'追い風',head:'向かい風',side:'横風'}[z];
+ const m=v[2]+v[3],m0=b[2]+b[3];return`${windTx(e)}、波${e.wv}cm。${nm}${q}の日は、1コースの1着が${v[0].toFixed(0)}%（弱い風なら${b[0].toFixed(0)}%）。`+(z==='tail'?`差しが${v[1].toFixed(0)}%（弱い風なら${b[1].toFixed(0)}%）に増えます。`:z==='head'?`まくりとまくり差しが${m.toFixed(0)}%（弱い風なら${m0.toFixed(0)}%）に増えます。`:'')+(e.ws>=5?k==='nige'?'それでも一番多いのは逃げです。':z==='head'&&(k[0]==='m')?'外から攻める展開に合う風です。':z==='tail'&&k[0]==='s'?'差しに合う風です。':'':'')}
+function story(it,sh=trOf(it)){const r=race(),p=pr,x=sh.x,G=geoOf(r.venue),ro=roles(x,r,G),lg=legs(r,p),W=x.ord[0],A=ro.A,k=x.k,B=c=>res.by[c],n=c=>B(c)+1+'号艇',R=c=>p.rows[B(c)],S=it.s||p.S;
+ const st=c=>x.st[c],e=c=>lg.e[B(c)],l0=(a,b)=>(st(b)-st(a))*MPS,l1=(a,b)=>l0(a,b)+(e(a)-e(b))*MPS,ok=c=>lg.on.includes(B(c)),all=[0,1,2,3,4,5].filter(ok),out=all.filter(c=>c>0);
+ const nb=c=>nobi(r.venue,r.boats[B(c)]),nT=c=>{const q=lg.rk[B(c)],v=nb(c),tm=r.boats[B(c)].time;return`${q===1?'伸びは6艇で一番':q===2?'伸びは2番目':q>=lg.n?'伸びは一番弱い':q===lg.n-1?'伸びは弱いほう':'伸びはふつう'}`.replace('6艇',lg.n+'艇')+(v||tm?`（${[v?'モーターの伸び'+v:'',tm?'展示'+tm:''].filter(Boolean).join('、')}）`:'')};
+ const av=c=>R(c).cst,sT=c=>`ST${st2(st(c))}`,cond=c=>{const d=av(c)-st(c);return d>=.015?`ふだんの平均は${st2(av(c))}なので、${st2(d)}秒早いスタートが条件です。`:`ふだんの平均${st2(av(c))}くらいのスタートで足ります。`};
+ const a=c=>rst(r.boats[B(c)],c+1),wn=(c,i,t)=>{const v=a(c);return v&&v[i]>0?`${c+1}コースではこの1年${v[0]}走で${t}${v[i]}回。`:''},tail=r.env?envOf(r.env).tail:0;
+ const inn=all.filter(c=>c<(A>0?A:W)),hard=(c)=>all.filter(z=>z<c).sort((y,z)=>l1(c,y)-l1(c,z))[0]??0,top=out.slice().sort((y,z)=>l1(z,0)-l1(y,0))[0],q0=all.slice().sort((y,z)=>st(y)-st(z))[0];
+ const hw=tail<-.5&&r.env.ws>=4?`向かい風${r.env.ws}mのなか、`:'',tp=out.filter(c=>c<=3).sort((y,z)=>l1(z,0)-l1(y,0))[0]??top,pk0=l1(tp,0),flowW=A>0?`${hw}${n(A)}に${l1(A,0)>.4?`${tei(l1(A,0))}のぞかれ、`:'攻められ、'}慌てて握るので`:pk0>.4&&tp!==W?`${hw}${n(tp)}に${tei(pk0)}のぞかれ、慌てて握るので`:pk0>.4?`${hw}外からのぞかれ、慌てて握るので`:lg.rk[B(0)]>=lg.n-1?'伸びが弱く、後ろから押されるので':st(0)-Math.min(...out.map(st))>=.04?'スタートで遅れたぶん急いで回るので':tail>.5?`追い風${r.env.ws}mに押されて`:'回る勢いで';
+ let L,s1,s2,s3;
+ const gap=(c,b)=>{const m=l0(c,b);return m>.4?`スリットで${n(b)}（${sT(b)}）より${tei(m)}前`:m<-.4?`スリットでは${n(b)}（${sT(b)}）より${tei(m)}後ろ`:`スリットは${n(b)}（${sT(b)}）とほぼ横並び`};
+ const run2=(c,b)=>{const g=(e(c)-e(b))*MPS,m=l1(c,b);return`${n(c)}の${nT(c)}。${g>.3?`${n(b)}より伸びるので差が広がり`:g<-.3?`${n(b)}のほうが伸びるので差は縮まり`:`${n(b)}と伸びの差は小さく`}、1マーク手前で${n(b)}${m/TEI>=.15?`を${tei(m)}${m/TEI>=.6?'、だいぶ':''}のぞきます。`:m/TEI>-.15?'に並びます。':`にはまだ${tei(m)}届きません。`}`};
+ if(k==='nige'){const m=l1(top,0),good=lg.rk[B(0)]<=2;
+  s1=q0===0?`${n(0)}が${sT(0)}で一番早く出ます。${cond(0)}`:`一番早いのは${n(q0)}の${sT(q0)}。${n(0)}は${sT(0)}で、${l0(q0,0)>.4?`${tei(l0(q0,0))}だけ前に出られます`:'ほとんど遅れません'}。${cond(0)}`;
+  const f=out.filter(c=>l0(c,0)>.3).sort((y,z)=>l0(z,0)-l0(y,0))[0],sh=f!=null&&e(f)<e(0)-.004;
+  s2=`${n(0)}の${nT(0)}。`+(sh?`${n(f)}はスタートでは届きますが、そこから伸びが足りず、1マーク手前では${l1(f,0)>.4?`${tei(l1(f,0))}のぞくところまで`:l1(f,0)>-.4?'並ぶところまで':`${tei(l1(f,0))}後ろ`}に戻されます。`:'')+(sh&&top===f?'':`外で一番前に来るのは${n(top)}ですが、${m/TEI>=.15?`${tei(m)}のぞくところまで。${top>1?`あいだに${top-1}艇いるので、すぐには前をふさげません。`:'前をふさぐには足りません。'}`:m/TEI>-.15?'並ぶところまでです。':`1マーク手前でもまだ${tei(m)}後ろです。`}`);
+  s3=`${n(0)}が先に回って、そのまま逃げます。${wn(0,4,'1着')}${tail>.5?`追い風で差しが増えるので、${n(1)}の差しには注意です。`:''}`;
+  L=`${n(0)}は${good?'伸びがあり、':st(0)<=st(q0)+.02?'スタートで遅れず、':'少し遅れても、'}外の艇は${m/TEI>=.15?'のぞくところまでしか行けない':m/TEI>-.15?'並ぶところまでしか行けない':'1マークまでに追いつけない'}ので、先に回って逃げます。`}
+ else if(k[0]==='m'&&k!=='mz'){const b=hard(W),m=l1(W,b),g=(e(W)-e(b))*MPS,lt=inn.filter(c=>st(c)-st(W)>=.05).sort((y,z)=>z-y)[0];
+  s1=`${n(W)}が${sT(W)}で前に出て、${gap(W,b)}。`+(lt!=null?`${n(lt)}が${sT(lt)}で出遅れるので、${lt===W-1?`壁がなくなります。すぐ内が.05秒以上遅れたとき、${W+1}コースのまくりは${LATE[W][0].toFixed(0)}%です（横並びなら${LATE[W][1].toFixed(0)}%）。`:'内があきます。'}`:'')+cond(W);
+  s2=run2(W,b);
+  s3=`${m/TEI>=.15?'前に出ているぶん内へ寄せられるので':'並んだところから、ひと伸びで前に出られれば'}、${W===1?n(0)+'の外からかぶせて':`内の${inn.length}艇の前をふさいで`}まくります。${wn(W,3,'まくり勝ち')}`;
+  const near=m/TEI>=.6?'をだいぶのぞく':m/TEI>=.15?'をのぞく':'に並びかける';
+  L=(lt!=null&&!(g>.3&&lg.rk[B(W)]<=3)?`${n(lt)}が出遅れて、${n(W)}が前に出ます。`:`${n(W)}は${g>.3&&lg.rk[B(W)]<=3?'伸びがあります。':'スタートで前に出ます。'}`)+`${hw}1マークまでに${n(b)}${near}ので、まくります。`}
+ else if(k==='mz'){const f=A>0?A:0;
+  if(A>0){const b=hard(A);s1=`先に動くのは${n(A)}。${sT(A)}で、${gap(A,b)}。${n(W)}は${sT(W)}で続きます。${cond(W)}`;s2=run2(A,b)+`${n(W)}の${nT(W)}。${n(A)}のすぐ外で構えます。`;
+   s3=`${n(A)}が内へ攻めると、${n(0)}も合わせて外へふくらみます。その間に空いたすき間へ、${n(W)}がまくり差しで切り込みます。${wn(W,5,'差し・まくり差し勝ち')}`;L=`${n(A)}が先に攻めて内がふくらむので、空いたすき間へ${n(W)}がまくり差しで入ります。`}
+  else{s1=`${n(W)}は${sT(W)}で、${gap(W,0)}。${cond(W)}`;s2=run2(W,0);s3=`${n(0)}が${flowW}外へふくらんだところへ、${n(W)}が外で握ってから内へ切り込みます。${wn(W,5,'差し・まくり差し勝ち')}`;L=`${n(W)}は${lg.rk[B(W)]<=2?'伸びがあって':'外でスピードを落とさず'}握っていきます。${n(0)}が${flowW}ふくらみ、空いた内へまくり差しで入ります。`}}
+ else{const g=(e(W)-e(0))*MPS,big=lg.rk[B(0)]>=lg.n-1;
+  s1=`${n(W)}は${sT(W)}、${n(0)}は${sT(0)}。${l0(W,0)<-.4?`${n(W)}は${tei(l0(W,0))}後ろですが、差すには引いて角度を作るので問題ありません。`:l0(W,0)>.4?`${n(W)}が${tei(l0(W,0))}前なので、${n(0)}は急いで先に回りにいきます。`:`横並びなので、${n(0)}は急いで先に回りにいきます。`}`;
+  s2=`${n(0)}の${nT(0)}。${n(W)}の${nT(W)}。${A>0?`${n(A)}が外から攻めてくるので、${n(0)}は早めに握って回ることになります。`:big?`${n(0)}は後ろから押されやすく、1マークは余裕がありません。`:g>.3?`${n(W)}のほうが伸びるので、${n(0)}のすぐ後ろまで詰めて待てます。`:`${n(W)}は無理に前へ出ず、差す角度を作ります。`}`;
+  s3=`${n(0)}が${flowW}外へふくらみ、空いた内を${n(W)}が${W===1?'':'外から切り込んで'}差します。${wn(W,5,'差し・まくり差し勝ち')}`;
+  L=`${n(0)}は${flowW}外へふくらみます。空いた内を${n(W)}が差します。`}
+ const pth=c=>ro.L[c].path,rk=c=>lg.rk[B(c)],names=v=>v.map(c=>B(c)+1).join('・')+'号艇',gapT=all.filter(c=>c&&['sashi','mz','second','mark'].includes(pth(c)));
+ const iG=Math.round((D+140+P0)/DQ),btw=(c,no)=>{const me=sh.tr.find(t=>t.c===c);if(!me)return'';const o=sh.tr.filter(t=>t!==me&&t.no!==no&&Math.abs(t.q[iG]-me.q[iG])<110),a=o.filter(t=>t.r[iG]<me.r[iG]).sort((u,v)=>v.r[iG]-u.r[iG])[0],b=o.filter(t=>t.r[iG]>me.r[iG]).sort((u,v)=>u.r[iG]-v.r[iG])[0];return a&&b?[a.no,b.no].sort().join('と')+'号艇の間':b&&!a?'空いた最内':''};
+ const ld=c=>c>1&&ok(c)&&ok(c-1)?l1(c,c-1):0,press=c=>c>0&&c<5&&c!==W&&c!==A&&c+1!==W&&c+1!==A&&ld(c+1)>=.9?`${n(c+1)}にのぞかれて窮屈になり、`:'';
+ const mv=c=>{const q=pth(c),bf=gapT.filter(z=>z<c),g=btw(c,ro.L[c].aim==='まくって差す'?B(c-1)+1:0);if(ro.L[c].aim==='まくって差す')return`${n(c-1)}より${tei(ld(c))}前に出て、${n(c-1)}をまくる。そこから${g?`${g}を差す。`:'内へ切り込んで差す。'}`;return press(c)+{
+  nige:'先に1マークを回って逃げる。',swept:`${n(W)}に前をふさがれる。引き波の中で、内に残って粘る。`,flow:`先に回りにいくが、${flowW}外へふくらむ。`,
+  makuri:`${inn.length>1?names(inn):n(0)}の前をふさいで、まくる。`,
+  makuriF:l0(c,0)>.3&&e(c)<e(0)-.004?'スタートは届くが、そこから伸びが足りず、まくりきれない。外へ流れる。':l1(c,0)>.4?'前をのぞいて攻めるが、内の艇に合わされて外へ流れる。':'攻めにいくが、前に出きれず外へ流れる。',
+  mz:`${A>0&&A<c?`${n(A)}が攻めるのを見て、`:pth(0)==='flow'?`${n(0)}がふくらむのを見て構え、`:''}${g&&g!=='空いた最内'?`${g}へ`:`${n(0)}${A>0&&A<c?'の外へ':'のすぐ外へ'}`}まくり差し。`,
+  sashi:pth(0)==='nige'?`${n(0)}の内を狙って差すが、${c===W?'':'先に回られて届かない。'}`:A>0&&won_&&c<A?`${n(A)}に絞られ、最内へもぐって差す。`:`${n(0)}がふくらんで空いた内を差す。`,
+  squeeze:`${n(A)}に外から絞られて行き場がない。${ro.L[c].rank<3?'引いて、内の差しに切りかえる。':'下がるしかない。'}`,
+  mark:`${n(A)}のすぐ後ろにつき、空いた内へ差す。`,
+  outer:bf.length&&c>2?`${names(bf)}が先に差し場へ入り、空きがない。大外を回るしかない。`:rk(c)<=2?'伸びを生かして、外を握って回る。':c===2&&A<0?`${n(1)}が差しに引いたので、その外を握って攻める。`:'差し場を探さず、外を握って回る。',
+  second:`${ok(1)&&c!==1?`${n(1)}が差したあとから、`:''}${g?`${g}を`:''}差す。`,inner:'外へ回る艇を待ち、空いた最内を差す。'}[q]};
+ const won_=ro.won,cd=p.inS(S),p2=c=>cd.reduce((a,z)=>a+(+z.k[2]===B(c)+1?z.q:0),0),p3=c=>p.in3(S,B(c)),pc0=v=>(v*100).toFixed(0)+'%',[c2,c3]=[x.ord[1],x.ord[2]];
+ const vs=(u,v)=>e(u)-e(v)>.006?`1マーク後は${n(v)}より伸びるので、バックで前に出ます`:e(u)-e(v)<-.006?`伸びは${n(v)}のほうが上ですが、回り終わりで前にいるぶん残します`:'伸びの差はないので、回った順のまま残します';
+ const REST={swept:'内で粘って',squeeze:'内の差しに切りかえて',sashi:'差して',flow:'ふくらみながらも前に残って',mark:'攻めた艇のあとを差して',mz:'まくり差しで入って',outer:'大外を握って',second:'二番差しから',inner:'最内を差して',makuriF:'まくりきれなくても外で前に残って',nige:'先に回って',makuri:'前に出て'};
+ const dk=all.filter(c=>!x.ord.slice(0,3).includes(c)).sort((y,z)=>p2(z)-p2(y))[0];
+ const s4=`2着は${n(c2)}。${REST[pth(c2)]}、${vs(c2,c3)}（この展開で2着${pc0(p2(c2))}）。3着は${n(c3)}。${REST[pth(c3)]}続きます（3着以内${pc0(p3(c3))}）。`+(p2(c3)>=p2(c2)*.8&&rk(c3)<=3?p2(c3)>p2(c2)?`${n(c3)}が1マーク後に伸びて2着に上がる形も十分あります（2着${pc0(p2(c3))}）。`:`${n(c3)}は1マーク後に伸びれば2着まで見えます（2着${pc0(p2(c3))}）。`:'')+(dk!=null&&p2(dk)>=.15?`${n(dk)}も${pth(dk)==='inner'?'最内から':''}${rk(dk)<=3?'1マーク後に伸びて':'内の艇がもつれれば'}2着まで見えます（2着${pc0(p2(dk))}）。`:'');
+ const aft=c=>{const j=ro.L[c].rank;return j===0?'先頭で立ち上がる。':(rk(c)<=2?'1マーク後の伸びがいい。':rk(c)>=lg.n-1?'立ち上がりの伸びは弱い。':'')+(j<3?`${j+1}着争いの前にいる。`:p2(c)>=.15?`2着まで見える（${pc0(p2(c))}）。`:'前の艇を追うが届きにくい。')};
+ const b_=[0,1,2,3,4,5].map(c=>ok(c)?{no:B(c)+1,aim:ro.L[c].aim,t:mv(c),a:aft(c),w:c===W}:null),ot=p.scs.find(z=>z.w!==S.w);
+ return{L,w:windSay(r,k,W),b:b_,s:[s1,s2,s3,s4],key:it.k,ng:ot?`この形にならないときは、${ot.name}（${P0c(ot.p)}）が次にありそうです。`:'',lg,l1,n}}
+const ST_=['スタート','1マークまで','1マーク','1マーク後'];
+const storyHTML=t=>`<div class="st"><h3>展開の読み</h3><ol class="stl">${t.w?`<li><b>風と波</b><span>${esc(t.w)}</span></li>`:''}${t.s.map((x,i)=>`<li><b>${ST_[i]}</b><span>${esc(x)}</span>${i===2?`<ul class="bm">${t.b.filter(Boolean).map(q=>`<li>${chip(q.no)}<div><b>${esc(q.aim)}</b><span>${esc(q.t)}</span></div></li>`).join('')}</ul>`:''}</li>`).join('')}</ol><p class="so">だから <span class="cb">${combo(t.key)}</span></p><p class="mut">${esc(t.ng)}艇身は、スタートの差と、展示タイム・モーターの伸びから出した目安です。シミュレーターでは、見やすいように差を大きめに描いています。</p><button type="button" id="seeS">この動きを見る</button></div>`;
 // ---- シミュレーター ----
 // 1マークが原点。右がスタンド側、左が対岸側。1m=MS px（スリット〜1マークの縦だけは縮めている）
 const MS=2.8,D=285,TL=180,P0=230,END=D+TL+235,VW=380,VH=480;
-function pickSim(){const it=vw.list[ti];if(it.a)return rep(res,it.a);const S=it.s,t=it.k.split('-').map(z=>res.by.indexOf(z-1)),q=res.sims.filter(x=>x.ord[0]===t[0]&&x.k===S.k),f=q.filter(x=>x.ord[1]===t[1]&&x.ord[2]===t[2]),any=res.sims.filter(x=>x.ord[0]===t[0]),b=rep(res,f.length?f:q.length?q:any.length?any:res.sims),st=[...b.st],w=t[0];
+function simOf(it){if(it.a)return rep(res,it.a);const S=it.s,t=it.k.split('-').map(z=>res.by.indexOf(z-1)),q=res.sims.filter(x=>x.ord[0]===t[0]&&x.k===S.k),f=q.filter(x=>x.ord[1]===t[1]&&x.ord[2]===t[2]),any=res.sims.filter(x=>x.ord[0]===t[0]),b=rep(res,f.length?f:q.length?q:any.length?any:res.sims),st=[...b.st],w=t[0];
  // まくりなら、内の艇より前に出るスタートになっているはず
  if(S.k[0]==='m'&&S.k!=='mz'){const m=Math.min(...st.slice(0,w));if(st[w]>m-.03)st[w]=Math.max(.01,m-.03)}
  return{...b,st,att:S.k[0]==='m'&&S.k!=='mz'?w:b.att===w?-1:b.att,k:S.k,ord:[...t,...b.ord.filter(z=>!t.includes(z))]}}
 // 6艇それぞれの狙いを決める。攻める艇(A)が決まると、その外の艇の狙いも決まる
 const styOf=(b,c)=>{const a=rst(b,c+1);return!a||a[0]<5||a[3]+a[5]<2?'':a[3]>a[5]*1.3?'m':a[5]>a[3]*1.3?'s':''};
-function roles(x,r,G){const W=x.ord[0],k=x.k,rank=[];x.ord.forEach((c,i)=>rank[c]=i);const mk=k==='m2'||k==='m3'||k==='ms',A=mk?W:x.att>0&&x.att!==W?x.att:-1,nm=c=>res.by[c]+1+'号艇',won=A===W;
+function roles(x,r,G){const lg=legs(r,pr),on_=c=>lg.on.includes(res.by[c]),ovr=c=>on_(c)&&on_(c-1)&&((x.st[c-1]-x.st[c])+(lg.e[res.by[c]]-lg.e[res.by[c-1]]))*MPS>=.9;const W=x.ord[0],k=x.k,rank=[];x.ord.forEach((c,i)=>rank[c]=i);const mk=k==='m2'||k==='m3'||k==='ms',A=mk?W:x.att>0&&x.att!==W?x.att:-1,nm=c=>res.by[c]+1+'号艇',won=A===W;
  const L=Array.from({length:6},(_,c)=>{const sty=styOf(r.boats[res.by[c]],c),S=(aim,path,s2,s3)=>({c,aim,path,s2,s3,rank:rank[c],sty});
   if(c===0){if(k==='nige')return S('逃げ','nige','1マークを先に回る位置をとる',A>0?`${nm(A)}を止めて先に回る`:'先に回って抜け出す');
    if(won)return S('先に回って抵抗','swept',`${nm(A)}に外からかぶせられる`,rank[0]<3?'引き波を受けながら内で残す':'引き波にのまれて下がる');
@@ -630,12 +701,15 @@ function roles(x,r,G){const W=x.ord[0],k=x.k,rank=[];x.ord.forEach((c,i)=>rank[c
   if(A>0&&c<A){if(c===1)return S('差しで残す',rank[1]<3?'sashi':'squeeze',won?`${nm(A)}に絞られて行き場が狭くなる`:'下がって差す角度を作る',rank[1]<3?'最内へもぐって残す':'前をふさがれて遅れる');
    return S('合わせて止める','squeeze',`${nm(A)}に外から絞られる`,rank[c]<3?'引いて、内の差しに切りかえる':'行き場がなくなり下がる')}
   if(A>0&&c===A+1)return S('続いて差す','mark',`${nm(A)}のすぐ後ろにつく`,`${nm(A)}が空けた内へ差す`);
-  if(A>0&&c===A+2)return S('まくり差し','mz',`${nm(A)}が攻めるのを見て握る`,G.narrow?'すき間へ切り込む。狭いので詰まりやすい':`${nm(A)}の内のすき間へ切り込む`);
+  if(A>0&&c===A+2&&!(k==='mz'&&W<c))return S('まくり差し','mz',`${nm(A)}が攻めるのを見て握る`,G.narrow?'すき間へ切り込む。狭いので詰まりやすい':`${nm(A)}の内のすき間へ切り込む`);
+  // すぐ内の艇より前に出た艇は、その艇をまくってから差し場へ入る
+  if(c>2&&ovr(c)&&!(A>0&&c<A)&&!(k==='mz'&&W===c-1))return S('まくって差す','mz',`${nm(c-1)}より前に出る`,`${nm(c-1)}をまくって差す`);
   if(c===5)return sty==='m'&&A<0?S('大外を握る','outer','全速で外を回る','外を回ってついていく'):S('最内差し','inner','いちばん外から待つ','開いた内をまっすぐ突く');
   if(A>0)return S('外を握る','outer','外から全速で回る','外を回ってついていく');
   if(c===1)return S('差し','sashi','少し下がって、差す角度を作る','1コースの内を狙う');
-  if(c===2)return sty==='s'?S('まくり差し','mz','2コースの外で構える','1・2コースの間を狙う'):S('握って攻める','outer','外から全速で回る','1・2コースの外を回る');
+  if(c===2)return sty==='s'||k==='s2'&&sty!=='m'?S('まくり差し','mz','2コースの外で構える','1・2コースの間を狙う'):S('握って攻める','outer','外から全速で回る','1・2コースの外を回る');
   if(c===3)return sty==='m'?S('カドから握る','outer','外から全速で回る','外を回って追う'):S('二番差し','second','一歩下がって内の動きを待つ','2コースのあとから内を狙う');
+  const s3_=styOf(r.boats[res.by[2]],2);if(W===2||W===3||s3_==='s'||k==='s2'&&s3_!=='m')return S('大外を回る','outer','内の艇の動きを見て、差し場を探す','差し場がなく、大外を回る');
   return S('まくり差し','mz','3コースの動きを見て握る',G.narrow?'すき間を狙う。狭いので詰まりやすい':'先に回った艇の内を狙う')});
  return{A,won,L}}
 // 狙いごとの通り道。1マークからの距離(m): 入口, 45°, 90°, 135°, 出口, バック, バック奥。最後は入口での遅れ
@@ -643,29 +717,30 @@ const PATH={nige:[12,8,6.5,9,14,16,16,0],flow:[11,10,14,21,26,27,27,2],swept:[10
 const mix=(ks,vs,q)=>{if(q<=ks[0])return vs[0];for(let i=1;i<ks.length;i++)if(q<=ks[i])return vs[i-1]+(vs[i]-vs[i-1])*(q-ks[i-1])/(ks[i]-ks[i-1]);return vs[vs.length-1]};
 const soft=(a,w)=>a.map((_,i)=>{let s=0,n=0;for(let j=Math.max(0,i-w);j<=Math.min(a.length-1,i+w);j++){s+=a[j];n++}return s/n});
 const DQ=3,GN=Math.floor((END+P0)/DQ)+1;
-function shotSet(){const x=pickSim(),r=race(),G=geoOf(r.venue),ro=roles(x,r,G),mn=Math.min(...x.st),gone=absent(r),e=G.m1/45,wd=Math.max(.84,Math.min(1.15,.85+(G.back-70)/200)),tail=r.env?envOf(r.env).tail:0;
- const sk=Math.min(380,40/(Math.max(...x.st)-mn||1)),KR=[-P0,0,D*.5,D,D+45,D+90,D+135,D+TL,D+TL+90,END],W=x.ord[0];
+function shotSet(){const it=vw.list[ti];shot=trOf(it);shot.sty=it.s?story(it,shot):null;lastPh=-1;paint()}
+function trOf(it){const x=simOf(it),r=race(),G=geoOf(r.venue),ro=roles(x,r,G),mn=Math.min(...x.st),gone=absent(r),e=G.m1/45,wd=Math.max(.84,Math.min(1.15,.85+(G.back-70)/200)),tail=r.env?envOf(r.env).tail:0,lg=legs(r,pr),eM=Math.max(...lg.on.map(i=>lg.e[i]));
+ const sk=Math.min(380,40/(Math.max(...x.st)-mn||1)),KR=[-P0,0,D*.62,D,D+45,D+90,D+135,D+TL,D+TL+90,END],W=x.ord[0];
  // 1マークに着くまでは、攻める艇のほかは進入の並びを崩さない
  const ent=ro.L.map(o=>Math.min(PATH[o.path][0]*e,G.m1-3.5)),ln=[0,1,2,3,4,5].filter(c=>c!==ro.A||!ro.won);ln.forEach((c,i)=>{if(i)ent[c]=Math.max(ent[c],ent[ln[i-1]]+4)});for(let i=ln.length-1,lim=G.m1-3.5;i>=0;i--){ent[ln[i]]=Math.min(ent[ln[i]],lim);lim=ent[ln[i]]-4}
- let tr=ro.L.map(o=>{const c=o.c,p=PATH[o.path],lane=-G.sw+G.slit*(.13+.143*c),en=ent[c],sl=(x.st[c]-mn)*sk,fin=o.rank*36;
+ let tr=ro.L.map(o=>{const c=o.c,p=PATH[o.path],lane=-G.sw+G.slit*(.13+.143*c),en=ent[c],sl=(x.st[c]-mn)*sk,fin=o.rank*36,z=(eM-lg.e[res.by[c]])*sk,bk=o.rank?Math.max(-11,Math.min(16,(lg.av-lg.e[res.by[c]])*-420)):0;
   let md=(lane+en)/2;if(o.path==='makuri'||o.path==='makuriF')md=lane*.55+en*.45;
   const out=v=>v>17?17+(v-17)*wd*(1+tail*.05):v,R=[lane,lane,md,en,en*.45+p[1]*.55,...p.slice(2,7).map(out)].map(v=>v*MS);
-  const e0=sl*(c===W?.4:.7)+p[7]+(ro.won&&c<ro.A?10:0),lag=[c>=3?64+(c-3)*8:c*7+4,sl,sl*.9+p[7]*.3,e0,...[.2,.42,.62,.82,.95,1].map(u=>e0+(fin-e0)*u)];
+  const e0=sl*(c===W?.4:.7)+p[7]+(ro.won&&c<ro.A?10:0),lag=[c>=3?64+(c-3)*8:c*7+4,sl,sl+z,e0+z*(c===W?0:.45),...[.2,.42,.62,.82,.95,1].map((u,i)=>e0+(fin-e0)*u+bk*[.3,.8,1,.7,.25,0][i])];
   const rr=[],qq=[];for(let i=0;i<GN;i++){const Q=-P0+i*DQ,l=mix(KR,lag,Q);qq.push(Q-l);rr.push(mix(KR,R,Q-l))}
-  return{...o,no:res.by[c]+1,nb:nobi(r.venue,r.boats[res.by[c]]),st:x.st[c],r:soft(soft(rr,9),7),q:soft(qq,8)}}).filter(o=>!gone.includes(o.no-1));
+  return{...o,no:res.by[c]+1,nb:nobi(r.venue,r.boats[res.by[c]]),z,rk:lg.rk[res.by[c]],st:x.st[c],r:soft(soft(rr,9),7),q:soft(qq,8)}}).filter(o=>!gone.includes(o.no-1));
  // 重なりをほどく: 近い2艇を横へ押し分け、岸とブイの内側に収める。幅の狭い場ほど詰まる
  const hiS=(G.m1-3)*MS,hiB=(G.back-5)*MS;
  for(let k=0;k<7;k++){for(let i=0;i<GN;i++){for(let n=0;n<5;n++)for(let a=0;a<tr.length;a++)for(let b=a+1;b<tr.length;b++){const s=tr[a],t=tr[b],q=(s.q[i]+t.q[i])/2,tn=q>D-15&&q<D+TL,f=tn?Math.max(.3,Math.PI*(s.r[i]+t.r[i])/2/TL):1,dq=Math.abs(s.q[i]-t.q[i])*f,dr=t.r[i]-s.r[i],need=16.5*Math.sqrt(Math.max(0,1-(dq/33)**2));if(Math.abs(dr)<need){const m=(need-Math.abs(dr))/2,g=dr===0?(a<b?1:-1):Math.sign(dr);s.r[i]-=g*m;t.r[i]+=g*m}}
    for(const t of tr){const q=t.q[i];if(q>D-25)t.r[i]=Math.max(14.5,t.r[i]);t.r[i]=Math.min(q<D+30?hiS:hiB,t.r[i])}}
   if(k<6)for(const t of tr)t.r=soft(t.r,4)}
- shot={x,tr,k:x.k,W,G,A:ro.A,won:ro.won,key:vw.list[ti].k};lastPh=-1;paint()}
+ return{x,tr,k:x.k,W,G,A:ro.A,won:ro.won,key:it.k}}
 function pos(t,Q){const u=Math.max(0,Math.min(GN-1.001,(Q+P0)/DQ)),i=u|0,f=u-i,r=t.r[i]+(t.r[i+1]-t.r[i])*f,q=t.q[i]+(t.q[i+1]-t.q[i])*f-(Q<-P0?-P0-Q:0);
  if(q<D)return[r,D-q];if(q<D+TL){const a=(q-D)/TL*Math.PI;return[r*Math.cos(a),-r*Math.sin(a)]}return[-r,q-D-TL]}
 const COL={1:'#fff',2:'#15181a',3:'#e2303a',4:'#2a6fe0',5:'#ffd52e',6:'#15964d'},INK={1:'#111',2:'#fff',3:'#fff',4:'#fff',5:'#111',6:'#fff'};
 // 時間→位置。旋回中はゆっくり見せる
 const TQ=(()=>{const a=[];for(let i=0;i<=240;i++)a.push(mix([0,.15,.36,.74,1],[-P0+20,0,D-12,D+TL,END],i/240));return soft(a,7).map((v,i)=>i===240?END:v)})();
 const qAt=T=>{const u=Math.min(239.999,T*240),i=u|0;return TQ[i]+(TQ[i+1]-TQ[i])*(u-i)},tAt=Q=>{let i=0;while(i<240&&TQ[i]<Q)i++;return i/240};
-const PHS=[['起こし',-150],['スリット',0],['1M手前',D*.72],['旋回',D+62],['出口',D+TL],['バック',END]];
+const PHS=[['起こし',-150],['スリット',0],['1M手前',D*.6],['旋回',D+62],['出口',D+TL],['バック',END]];
 const phOf=Q=>Q<-25?0:Q<70?1:Q<D-5?2:Q<D+130?3:Q<D+TL+80?4:5;
 const cam=Q=>{const k=[-P0,-40,D*.45,D-10,D+80,D+TL,END-40],e=Math.max(8,shot.G.m1*MS+12-VW/2/1.36);return{x:mix(k,[-32,-32,-30,e,e-4,-24,-32],Q),y:mix(k,[330,262,170,38,20,38,112],Q),z:mix(k,[1,1,1.02,1.36,1.36,1.24,1],Q)}};
 let T=.15,run_=false,last=0,lastPh=-1;const cv=$('cv'),g=cv.getContext('2d'),FT='"Zen Kaku Gothic New",sans-serif';
@@ -786,19 +861,19 @@ function paint(){if(!shot||!cv.clientWidth)return;const w=cv.clientWidth,h=cv.cl
   const hull=(c,dx,dy)=>{g.fillStyle=c;g.beginPath();g.moveTo(dx,dy-18);g.quadraticCurveTo(dx+8,dy-8,dx+9,dy+3);g.lineTo(dx+8,dy+15);g.lineTo(dx-8,dy+15);g.lineTo(dx-9,dy+3);g.quadraticCurveTo(dx-8,dy-8,dx,dy-18);g.fill()};
   hull('rgba(0,20,28,.35)',3,4);hull(COL[t.no],0,0);g.strokeStyle=t.no===2?'#9fb6bb':'rgba(0,0,0,.35)';g.lineWidth=1.2;g.stroke();g.fillStyle='#27343a';g.fillRect(-3,14,6,5);
   g.rotate(-a-Math.PI/2);g.fillStyle=INK[t.no];g.font='900 14px '+FT;g.textAlign='center';g.textBaseline='middle';g.fillText(t.no,0,1);g.textBaseline='alphabetic';g.restore()}
- const ps=shot.tr.map(t=>pos(t,Q)),tags=[];for(const t of shot.tr){const p=pos(t,Q);if(Q>-30&&Q<75)txt(st2(t.st),p[0],p[1]-22,'#fff',13);
+ const ps=shot.tr.map(t=>pos(t,Q)),tags=[];for(const t of shot.tr){const p=pos(t,Q);if(Q>-30&&Q<75)txt(st2(t.st),p[0],p[1]-22,'#fff',13);if(Q>=75&&Q<D*.55&&t.nb)txt('伸び'+t.nb,p[0],p[1]-22,t.rk<=2?'#ffe14d':'#cfe9f3',12);
   // 主役の艇だけ、動きの名前を出す。ほかの艇に重ならない場所を選ぶ
   if(Q>D*.55&&Q<D+TL+20&&(t.c===shot.W||t.c===shot.A||t.path==='mz'&&shot.A>0&&Q>D-10)){g.font=`700 ${14/z}px ${FT}`;const hw=g.measureText(t.no+' '+t.aim).width/2+3,cand=[[0,-26],[0,34],[hw+15,5],[-hw-15,5],[hw+8,-24],[-hw-8,-24],[0,-44],[0,50]],bad=([dx,dy])=>{let n=0;for(const u of ps)if(Math.abs(u[0]-p[0]-dx)<hw+9&&Math.abs(u[1]-p[1]-dy+5)<20)n++;for(const u of tags)if(Math.abs(u[0]-p[0]-dx)<hw+u[2]&&Math.abs(u[1]-p[1]-dy)<16)n+=2;if(p[0]+dx+hw>xs+30)n++;return n};
    let b=t.tg??0,m=bad(cand[b]);if(m)cand.forEach((o,i)=>{const v=bad(o);if(v<m){m=v;b=i}});t.tg=b;const o=cand[b];tags.push([p[0]+o[0],p[1]+o[1],hw]);txt(t.no+' '+t.aim,p[0]+o[0],p[1]+o[1],t.c===shot.W?'#ffe14d':t.c===shot.A?'#ffb3a6':'#bff3ff',14)}}
  g.setTransform(dp,0,0,dp,0,0);windBox();ui(Q)}
-const STEP=(t,ph)=>{const s=shot.x.st,d=t.c?s[t.c-1]-s[t.c]:0;return ph===0?(t.c<3?'スローから起こす':t.c===3?'カドから助走をつける':'ダッシュで助走をつける'):ph===1?`ST${st2(t.st)}　${t.c===0?(s[0]-Math.min(...s)>.05?'少し遅れる':'遅れずに出る'):d>.04?'内の艇より前に出る':d<-.04?'内の艇より遅れる':'内の艇と横並び'}`:ph===2?t.s2+(t.nb>=4&&t.c?'（伸び'+t.nb+'）':''):ph===3?t.s3:ph===4?(t.rank<3?'前の争いで立ち上がる':'後ろから立ち上がる'):`${t.rank+1}番手でバックへ`};
+const STEP=(t,ph)=>{const s=shot.x.st,d=t.c?s[t.c-1]-s[t.c]:0;return ph===0?(t.c<3?'スローから起こす':t.c===3?'カドから助走をつける':'ダッシュで助走をつける'):ph===1?`ST${st2(t.st)}　${t.c===0?(s[0]-Math.min(...s)>.05?'少し遅れる':'遅れずに出る'):d>.04?'内の艇より前に出る':d<-.04?'内の艇より遅れる':'内の艇と横並び'}`:ph===2?t.s2+(t.rk===1?'。伸びは一番':t.rk===2?'。伸びは2番目':t.rk>=shot.tr.length?'。伸びは一番弱い':''):ph===3?(shot.sty?.b[t.c]?.t||t.s3):ph===4?(shot.sty?.b[t.c]?.a||t.s3):`${t.rank+1}番手でバックへ`};
 function caption(ph){const{x,k,W,key,A,won,G}=shot,n=c=>(res.by[c]+1)+'号艇',f=x.st.indexOf(Math.min(...x.st));
- const s=[`内の3艇はスロー、外の3艇はダッシュで助走します。`+(G.sw>=12&&G.swTx?`1マークがスタンド側へ${G.swTx}寄っているので、内の艇は斜めに走ります。`:''),
+ const s=[shot.sty?.w?shot.sty.w:`内の3艇はスロー、外の3艇はダッシュで助走します。`+(G.sw>=12&&G.swTx?`1マークがスタンド側へ${G.swTx}寄っているので、内の艇は斜めに走ります。`:''),
   A>0?`${n(A)}（${A+1}コース）がST${st2(x.st[A])}で、内へ攻めに出ます。`:`内をのみ込むほど抜けた艇はなし。一番早いのは${n(f)}のST${st2(x.st[f])}です。`,
   A>0?`${n(A)}が内へ寄せ、外の艇はその動きに合わせて構えます。`+(G.narrow?'水面が狭いので、全艇が窮屈になります。':''):`${n(0)}が先に回る形。外の艇はそれぞれ差し場を探します。`+(G.narrow?'水面が狭く、艇の間が詰まります。':''),
   {nige:`${n(0)}が先に回って逃げます。`+(A>0?`${n(A)}の攻めは届きません。`:''),s2:`${n(0)}が外へふくらんだところを、${n(1)}が内から差します。`,m2:`${n(1)}が${n(0)}の外からかぶせてまくります。`,m3:`${n(2)}が内の2艇をまとめてまくります。`,ms:`${n(W)}が内へ絞りながら、まとめてまくります。`,mz:`${A>0?n(A)+'の攻めで空いたところに、':''}${n(W)}がまくり差しで入ります。`,s4:`${n(W)}が外から内へ切り込んで差します。`}[k],
   `${n(W)}が先頭で立ち上がり、${n(x.ord[1])}と${n(x.ord[2])}が追います。`,`バックで ${key} の隊形。決まり手は${KM[k]}です。`][ph];
- $('cap').textContent=s;document.querySelectorAll('[data-ph]').forEach((b,i)=>b.setAttribute('aria-pressed',i===ph));
+ $('cap').textContent=shot.sty&&ph>0&&ph<5?shot.sty.s[ph-1]:s;document.querySelectorAll('[data-ph]').forEach((b,i)=>b.setAttribute('aria-pressed',i===ph));
  $('role').innerHTML=shot.tr.map(t=>`<li data-f="${t.no}" class="${t.c===W?'w':t.c===A?'a':''}">${chip(t.no)}<div><b>${t.aim}</b><span>${STEP(t,ph)}</span></div><em>${t.rank+1}着</em></li>`).join('');
  const tc={nige:1,s2:2,s4:2,m2:3,m3:3,ms:3,mz:4}[k],F=FOLL[`${W+1}${tc}`];$('foll').textContent=F?`2026年に${W+1}コースの${KM[k]}が決まったのは${F[0].toLocaleString('ja-JP')}レース。2・3着に入った割合は、${F.slice(7).map((v,i)=>[v,i+1]).filter(v=>v[0]).sort((a,b)=>b[0]-a[0]).slice(0,4).map(v=>`${v[1]}コース${v[0]}%`).join('、')}の順でした。`:''}
 function frame(now){if(!run_)return;const dt=Math.min(60,now-last);last=now;T+=dt/($('slow').getAttribute('aria-pressed')==='true'?26000:11000);if(T>=1){T=1;stop()}paint();if(run_)requestAnimationFrame(frame)}
@@ -904,7 +979,7 @@ function answer(q){const r=race(),Q=String(q).replace(/[０-９]/g,c=>String.fro
   return`<p>万舟になる確率を${P0c(pr.mb)}と見ています（全レースの平均は約16%）。</p><p>1コースの${in1+1}号艇が1着になる確率は${P0c(p1)}で、${esc(r.venue)}の1コースの平均${v?v.toFixed(0)+'%':''}より${v&&p1*100<v-3?'低い':v&&p1*100>v+3?'高い':'大きくは変わらない'}です。${m.length?`平均より弱いのは、${m.map(x=>`${QG[x.k]}（${esc(x.t)}）`).join('と')}です。`:''}</p><p>120通りの「当たる確率」と「1万円以上になる見込み」をかけて、全部足した数字です。荒れるとしたら、一番ありそうなのは${pr.s2.name}です。</p>`}
  if(/崩れ|負け|危な|外れ|不安|弱点/.test(Q)){const d=whyBoat(w).filter(x=>x.d<0).reverse().slice(0,3),j=o.find(i=>i!==w),u=whyBoat(j).filter(x=>x.d>0).slice(0,3);
   return`<p>${w+1}号艇が負けるのは${P0c(1-pr.win[w])}です。${d.length?`気になるのは${d.map(x=>`${QG[x.k]}（${esc(x.t)}）`).join('、')}です。`:'平均より弱い項目は見当たりません。'}</p><p>代わりに勝つなら、一番ありそうなのは${nmB(j)}で${P0c(pr.win[j])}。強みは${u.map(x=>`${QG[x.k]}（${esc(x.t)}）`).join('、')||'特にありません'}です。</p>`}
- if(/展開|動き|まく(る|って)|攻め|どうな/.test(Q)&&shot){return`<p>ありそうな展開は、${pr.scs.slice(0,5).map(s=>`${s.name} ${P0c(s.p)}`).join('、')}の順です。画面のシミュレーターは、${shot.key}になったときの動きです。</p><ul class="wy">${shot.tr.map(t=>`<li><b>${t.no}号艇</b><span>${t.aim}。${esc(t.s3)}</span><em>${t.rank+1}着</em></li>`).join('')}</ul><p class="mut">各艇の動きは、コースと選手のタイプから決めたルールで描いています。</p>`}
+ if(/展開|動き|まく(る|って)|攻め|どうな/.test(Q)&&shot){return`<p>ありそうな展開は、${pr.scs.slice(0,5).map(s=>`${s.name} ${P0c(s.p)}`).join('、')}の順です。画面のシミュレーターは、${shot.key}になったときの動きです。</p>${shot.sty?`<p><b>${esc(shot.sty.L)}</b></p>${shot.sty.s.map((x,i)=>`<p><b>${ST_[i]}</b>　${esc(x)}</p>`).join('')}`:''}<ul class="wy">${shot.tr.map(t=>`<li><b>${t.no}号艇</b><span>${t.aim}。${esc(t.s3)}</span><em>${t.rank+1}着</em></li>`).join('')}</ul><p class="mut">各艇の動きは、スタート、モーターと展示の伸び、コース、選手のタイプから描いています。</p>`}
  const gk=Object.keys(GLO).find(k=>Q.includes(k));if(gk)return`<p>${GLO[gk]}</p>`;
  if(/なぜ|なんで|理由|どうして|1着|本命|軸/.test(Q))return answer(`${w+1}号艇`);
  if(/風|波|水面|会場/.test(Q)){const e=r.env;return`<p>${e?`いまは${windTx(e)}、波${e.wv}cmです。`:'風と波は展示のころに入ります。'}${VS[r.venue]?`${esc(r.venue)}は1コースの1着が${VS[r.venue][1].toFixed(0)}%、まくりが${VS[r.venue][2].toFixed(0)}%、万舟が${VS[r.venue][4].toFixed(0)}%の場です。`:''}</p>`}
@@ -916,6 +991,7 @@ function aiText(){const r=race(),e=r.env;return`競艇の予想について質�
 
 【レース】${label(r)}　${e?`${windTx(e)} 波${e.wv}cm`:'風・波は未着'}
 【ありそうな展開】${pr.scs.slice(0,6).map(s=>s.name+' '+P0c(s.p)).join(' / ')}
+【展開の読み】${story(pr.main[0]).L} ${story(pr.main[0]).s.join(' ')}
 【計算した予想】${pr.arOn?'荒れ狙い（本命以外で一番ありそうな展開）':'本線'}　${pr.S.name}　万舟になる確率${P0c(pr.mb)}
 【${pr.S.name}のとき3着以内に残る確率】${stay(pr.S).map(([p,b])=>`${b+1}号艇${P0c(p)}`).join(' ')}
 買い目: ${pr.main.map(x=>{const z=pn(r.odds?.[x.k]);return`${x.k}(確率${pc(x.p)}, ${z?'公式オッズ'+z+'倍':'配当の目安'+man(x.h)})`}).join(' / ')}
@@ -964,7 +1040,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,logs,cur,scn,dirty:[...
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='1cd6c793a3'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='6e51c18cc6'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
