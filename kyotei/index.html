@@ -732,7 +732,7 @@ function story(it,sh=trOf(it)){const r=race(),p=pr,x=sh.x,G=geoOf(r.venue),ro=ro
  const iG=Math.round((D+140+P0)/DQ),btw=(c,no)=>{const me=sh.tr.find(t=>t.c===c);if(!me)return'';const o=sh.tr.filter(t=>t!==me&&t.no!==no&&Math.abs(t.q[iG]-me.q[iG])<110),a=o.filter(t=>t.r[iG]<me.r[iG]).sort((u,v)=>v.r[iG]-u.r[iG])[0],b=o.filter(t=>t.r[iG]>me.r[iG]).sort((u,v)=>u.r[iG]-v.r[iG])[0];return a&&b?[a.no,b.no].sort().join('と')+'号艇の間':b&&!a?'空いた最内':''};
  const ld=c=>c>1&&ok(c)&&ok(c-1)?l1(c,c-1):0,press=c=>c>0&&c<5&&c!==W&&c!==A&&c+1!==W&&c+1!==A&&ld(c+1)>=.9?`${n(c+1)}にのぞかれて窮屈になり、`:'';
  const sq=k==='mz'&&W>=2&&ok(W-1)&&l1(W,W-1)>=.6;
- const mv=c=>{const q=pth(c),bf=gapT.filter(z=>z<c),g=btw(c,ro.L[c].aim==='まくって差す'?B(c-1)+1:0);if(ro.L[c].aim==='まくって差す')return`${n(c-1)}より${tei(ld(c))}前に出て、${n(c-1)}をまくる。そこから${g?`${g}を差す。`:'内へ切り込んで差す。'}`;if(sq&&c===W)return`${n(W-1)}より${tei(l1(W,W-1))}前に出て、内の艇を絞る。${n(0)}を先に回らせてから、${g&&g!=='空いた最内'?`${g}へ`:'その内へ'}まくり差し。`;if(sq&&c===W+1&&ro.L[c].aim==='ついていく')return`${n(W)}が絞って内の艇が下がるので、そのすぐ後ろについていき、続いて差す。`;return press(c)+{
+ const mv=c=>{if(S.sq&&ro.L[c].aim==='絞られて下がる')return`${n(W)}に前を横切られて行き場がなくなり、下がる。${ro.L[c].rank<3?'空いた内へ差し直す。':'前が開くのを待つしかない。'}`;if(S.sq&&ro.L[c].aim==='ついていく')return`${n(W)}が絞って空いた道へ、すぐ後ろからついていき、続いて差す。`;if(S.sq&&c===W&&k!=='mz')return`${n(W-1)}と${n(W-2)}の前を横切って絞り、そのまま${n(0)}の前もふさいで、まくる。`;const q=pth(c),bf=gapT.filter(z=>z<c),g=btw(c,ro.L[c].aim==='まくって差す'?B(c-1)+1:0);if(ro.L[c].aim==='まくって差す')return`${n(c-1)}より${tei(ld(c))}前に出て、${n(c-1)}をまくる。そこから${g?`${g}を差す。`:'内へ切り込んで差す。'}`;if(sq&&c===W)return`${n(W-1)}より${tei(l1(W,W-1))}前に出て、内の艇を絞る。${n(0)}を先に回らせてから、${g&&g!=='空いた最内'?`${g}へ`:'その内へ'}まくり差し。`;if(sq&&c===W+1&&ro.L[c].aim==='ついていく')return`${n(W)}が絞って内の艇が下がるので、そのすぐ後ろについていき、続いて差す。`;return press(c)+{
   nige:'先に1マークを回って逃げる。',swept:`${n(W)}に前をふさがれる。引き波の中で、内に残って粘る。`,flow:`先に回りにいくが、${flowW}外へふくらむ。`,
   makuri:`${inn.length>1?names(inn):n(0)}の前をふさいで、まくる。`,
   makuriF:l0(c,0)>.3&&e(c)<e(0)-.004?'スタートは届くが、そこから伸びが足りず、まくりきれない。外へ流れる。':l1(c,0)>.4?'前をのぞいて攻めるが、内の艇に合わされて外へ流れる。':'攻めにいくが、前に出きれず外へ流れる。',
@@ -787,11 +787,15 @@ const MS=2.8,D=285,TL=180,P0=230,END=D+TL+235,VW=380,VH=480;
 function simOf(it){if(it.a)return rep(res,it.a);const S=it.s,by=res.by,t=it.k.split('-').map(z=>by.indexOf(z-1)),st=by.map(b=>S.st[b]),w=t[0],lg=legs(race(),pr),on=c=>lg.on.includes(by[c]),l1=(a,b)=>((st[b]-st[a])+(lg.e[by[a]]-lg.e[by[b]]))*MPS;
  const mk=S.k[0]==='m'&&S.k!=='mz',cand=[2,3,4,5].filter(c=>on(c)&&c!==w&&(S.k!=='mz'||c<w)&&[...Array(c).keys()].filter(on).every(z=>l1(c,z)>=.45))[0];
  const rest=[0,1,2,3,4,5].filter(c=>!t.includes(c)).sort((a,b)=>pr.in3(S,by[b])-pr.in3(S,by[a]));
- return{st,att:mk?w:cand??-1,k:S.k,ord:[...t,...rest]}}
+ return{st,sq:!!S.sq,att:mk?w:S.sq?-1:cand??-1,k:S.k,ord:[...t,...rest]}}
 // 6艇それぞれの狙いを決める。攻める艇(A)が決まると、その外の艇の狙いも決まる
 const styOf=(b,c)=>{const a=rst(b,c+1);return!a||a[0]<5||a[3]+a[5]<2?'':a[3]>a[5]*1.3?'m':a[5]>a[3]*1.3?'s':''};
 function roles(x,r,G){const lg=legs(r,pr),on_=c=>lg.on.includes(res.by[c]),ovr=c=>on_(c)&&on_(c-1)&&((x.st[c-1]-x.st[c])+(lg.e[res.by[c]]-lg.e[res.by[c-1]]))*MPS>=.9;const W=x.ord[0],k=x.k,rank=[];x.ord.forEach((c,i)=>rank[c]=i);const mk=k==='m2'||k==='m3'||k==='ms',A=mk?W:x.att>0&&x.att!==W?x.att:-1,nm=c=>res.by[c]+1+'号艇',won=A===W;
  const L=Array.from({length:6},(_,c)=>{const sty=styOf(r.boats[res.by[c]],c),S=(aim,path,s2,s3)=>({c,aim,path,s2,s3,rank:rank[c],sty});
+  // 絞り: Wがすぐ内の2艇の前を横切る。締められた艇は下がり、すぐ外の艇は空いた道をついていく
+  if(x.sq){if(c===W)return S(k==='mz'?'絞りまくり差し':'絞りまくり',k==='mz'?'mz':'makuri',`${nm(c-1)}と${nm(c-2)}の前を横切って、内へ絞り込む`,k==='mz'?`${nm(0)}を先に行かせて、その内へ切り込む`:'前をふさいで先に回りきる');
+   if(c&&c>=W-2&&c<W)return S('絞られて下がる','squeeze',`${nm(W)}に前を横切られ、行き場がなくなって下がる`,rank[c]<3?'空いた内へ差し直す':'下がったまま、前が開くのを待つ');
+   if(c===W+1&&on_(c))return S('ついていく','mark',`${nm(W)}が絞って空いた道へ、すぐ後ろからついていく`,`${nm(W)}のすぐあとを差す`)}
   if(c===0){if(k==='nige')return S('逃げ','nige','1マークを先に回る位置をとる',A>0?`${nm(A)}を止めて先に回る`:'先に回って抜け出す');
    if(won)return S('先に回って抵抗','swept',`${nm(A)}に外からかぶせられる`,rank[0]<3?'引き波を受けながら内で残す':'引き波にのまれて下がる');
    return S('逃げ','flow','先に回りにいく',`外へふくらみ、${nm(W)}に内を${k==='mz'?'割られる':'差される'}`)}
@@ -824,24 +828,34 @@ function trOf(it){const x=simOf(it),r=race(),G=geoOf(r.venue),ro=roles(x,r,G),mn
  const sk=Math.min(380,40/(Math.max(...x.st)-mn||1)),KR=[-P0,0,D*.62,D,D+45,D+90,D+135,D+TL,D+TL+90,END],W=x.ord[0];
  // 1マークに着くまでは、攻める艇のほかは進入の並びを崩さない
  const ent=ro.L.map(o=>Math.min(PATH[o.path][0]*e,G.m1-3.5)),ln=[0,1,2,3,4,5].filter(c=>c!==ro.A||!ro.won);ln.forEach((c,i)=>{if(i)ent[c]=Math.max(ent[c],ent[ln[i-1]]+4)});for(let i=ln.length-1,lim=G.m1-3.5;i>=0;i--){ent[ln[i]]=Math.min(ent[ln[i]],lim);lim=ent[ln[i]]-4}
+ const lnR=c=>-G.sw+G.slit*(.13+.143*c),slR=c=>(x.st[c]-mn)*sk,Wl=slR(W)+(eM-lg.e[res.by[W]])*sk;if(x.sq){const m=ent[0];ent[W]=Math.min(G.m1-8,m+(x.k==='mz'?9:7));for(let c=1;c<W-2;c++)ent[c]=Math.min(ent[c],m+4.5);ent[W+1]=Math.min(G.m1-4,ent[W]+7);for(const c of[W-1,W-2])if(c>0)ent[c]=ent[W]-(W-1-c?3:0)}
  let tr=ro.L.map(o=>{const c=o.c,p=PATH[o.path],lane=-G.sw+G.slit*(.13+.143*c),en=ent[c],sl=(x.st[c]-mn)*sk,fin=o.rank*36,z=(eM-lg.e[res.by[c]])*sk,bk=o.rank?Math.max(-11,Math.min(16,(lg.av-lg.e[res.by[c]])*-420)):0,rc_=x.k==='nige'&&c>0&&['sashi','mz','second'].includes(o.path)?-13*Math.min(1,(reach(r,pr,c)?.p||0)/.4):0;
   let md=(lane+en)/2;if(o.path==='makuri'||o.path==='makuriF')md=lane*.55+en*.45;
   const out=v=>v>17?17+(v-17)*wd*(1+tail*.05):v,R=[lane,lane,md,en,en*.45+p[1]*.55,...p.slice(2,7).map(out)].map(v=>v*MS);
   const e0=sl*(c===W?.4:.7)+p[7]+(ro.won&&c<ro.A?10:0),lag=[c>=3?64+(c-3)*8:c*7+4,sl,sl+z,e0+z*(c===W?0:.45),...[.2,.42,.62,.82,.95,1].map((u,i)=>e0+(fin-e0)*u+bk*[.3,.8,1,.7,.25,0][i]+rc_*[.2,.8,1,.5,.1,0][i])];
-  const rr=[],qq=[];for(let i=0;i<GN;i++){const Q=-P0+i*DQ,l=mix(KR,lag,Q);qq.push(Q-l);rr.push(mix(KR,R,Q-l))}
+  let kr=KR;if(x.sq){const g=G.slit*.143,to=c===W?lnR(W-2)-g*.25:c===W+1?lnR(W-1)+g*.1:c>W+1?lane-g*.7:c>0&&c>=W-2?lane-(c===W-1?g*.15:g*.1):lane,back=c>0&&c>=W-2&&c<W?(c===W-1?52:46):0;
+   // スリットの直後から寄せ始め、直線の6割で寄せきる
+   kr=[-P0,20,D*.2,D*.42,D*.64,...KR.slice(3)];const v=lane+(to-lane)*.45;R.splice(0,3,...[lane,lane,c===W?lane+(to-lane)*.2:lane,c===W?lane+(to-lane)*.75:v,to].map(z=>z*MS));
+   const s0=sl,s1=sl+z,wb=u=>back?Math.max(s0+(s1-s0)*u,Wl+back*u+8):c===W+1?Math.min(Wl+40,Math.max(s0+(s1-s0)*u,Wl+18)):s0+(s1-s0)*u;lag.splice(0,3,lag[0],s0,back?Math.max(s0,slR(W)+back*.55):s0,wb(.8),wb(1));
+   const d0=lag[5];if(back)lag[5]=Math.max(d0,Wl+back+14);if(c===W+1)lag[5]=Math.max(d0,Wl+30)}
+  const rr=[],qq=[];for(let i=0;i<GN;i++){const Q=-P0+i*DQ,l=mix(kr,lag,Q);qq.push(Q-l);rr.push(mix(kr,R,Q-l))}
   return{...o,no:res.by[c]+1,nb:nobi(r.venue,r.boats[res.by[c]]),z,rk:lg.rk[res.by[c]],st:x.st[c],r:soft(soft(rr,9),7),q:soft(qq,8)}}).filter(o=>!gone.includes(o.no-1));
  // 重なりをほどく: 近い2艇を横へ押し分け、岸とブイの内側に収める。幅の狭い場ほど詰まる
  const hiS=(G.m1-3)*MS,hiB=(G.back-5)*MS;
  for(let k=0;k<7;k++){for(let i=0;i<GN;i++){for(let n=0;n<5;n++)for(let a=0;a<tr.length;a++)for(let b=a+1;b<tr.length;b++){const s=tr[a],t=tr[b],q=(s.q[i]+t.q[i])/2,tn=q>D-15&&q<D+TL,f=tn?Math.max(.3,Math.PI*(s.r[i]+t.r[i])/2/TL):1,dq=Math.abs(s.q[i]-t.q[i])*f,dr=t.r[i]-s.r[i],need=16.5*Math.sqrt(Math.max(0,1-(dq/33)**2));if(Math.abs(dr)<need){const m=(need-Math.abs(dr))/2,g=dr===0?(a<b?1:-1):Math.sign(dr);s.r[i]-=g*m;t.r[i]+=g*m}}
    for(const t of tr){const q=t.q[i];if(q>D-25)t.r[i]=Math.max(14.5,t.r[i]);t.r[i]=Math.min(q<D+30?hiS:hiB,t.r[i])}}
   if(k<6)for(const t of tr)t.r=soft(t.r,4)}
- return{x,tr,k:x.k,W,G,A:ro.A,won:ro.won,key:it.k}}
+ return{x,tr,sq:x.sq,k:x.k,W,G,A:ro.A,won:ro.won,key:it.k}}
 function pos(t,Q){const u=Math.max(0,Math.min(GN-1.001,(Q+P0)/DQ)),i=u|0,f=u-i,r=t.r[i]+(t.r[i+1]-t.r[i])*f,q=t.q[i]+(t.q[i+1]-t.q[i])*f-(Q<-P0?-P0-Q:0);
  if(q<D)return[r,D-q];if(q<D+TL){const a=(q-D)/TL*Math.PI;return[r*Math.cos(a),-r*Math.sin(a)]}return[-r,q-D-TL]}
 const COL={1:'#fff',2:'#15181a',3:'#e2303a',4:'#2a6fe0',5:'#ffd52e',6:'#15964d'},INK={1:'#111',2:'#fff',3:'#fff',4:'#fff',5:'#111',6:'#fff'};
 // 時間→位置。旋回中はゆっくり見せる
 const TQ=(()=>{const a=[];for(let i=0;i<=240;i++)a.push(mix([0,.15,.36,.74,1],[-P0+20,0,D-12,D+TL,END],i/240));return soft(a,7).map((v,i)=>i===240?END:v)})();
-const qAt=T=>{const u=Math.min(239.999,T*240),i=u|0;return TQ[i]+(TQ[i+1]-TQ[i])*(u-i)},tAt=Q=>{let i=0;while(i<240&&TQ[i]<Q)i++;return i/240};
+// 絞りのときは、スリットから1マークまでをゆっくり見せる
+const TQS=(()=>{const a=[];for(let i=0;i<=240;i++)a.push(mix([0,.11,.5,.8,1],[-P0+60,0,D-12,D+TL,END],i/240));return soft(a,7).map((v,i)=>i===240?END:v)})(),tqs=()=>shot?.sq?TQS:TQ;
+const qAt=T=>{const u=Math.min(239.999,T*240),i=u|0,a=tqs();return a[i]+(a[i+1]-a[i])*(u-i)},tAt=Q=>{let i=0;const a=tqs();while(i<240&&a[i]<Q)i++;return i/240};
+// 絞りの場面で艇に出す言葉
+const sqTag=(t,Q)=>{if(!shot.sq||Q<62||Q>D-8)return null;const W=shot.W;return t.c===W?['内へ絞る','#ffe14d']:t.c===W-1?(Q>D*.42?['行き場なし','#ffb3a6']:null):t.c===W+1&&Q>D*.36?['ついていく','#bff3ff']:t.c===0&&shot.k==='mz'&&Q>D*.62?['先に回る','#fff']:null},sqPath=()=>{const t=shot.tr.find(o=>o.c===shot.W),a=[];for(let q=24;q<=D*.72;q+=6)a.push(pos(t,q));return a};
 const PHS=[['起こし',-150],['スリット',0],['1M手前',D*.6],['旋回',D+62],['出口',D+TL],['バック',END]];
 const phOf=Q=>Q<-25?0:Q<70?1:Q<D-5?2:Q<D+130?3:Q<D+TL+80?4:5;
 const cam=Q=>{const k=[-P0,-40,D*.45,D-10,D+80,D+TL,END-40],e=Math.max(8,shot.G.m1*MS+12-VW/2/1.36);return{x:mix(k,[-32,-32,-30,e,e-4,-24,-32],Q),y:mix(k,[330,262,170,38,20,38,112],Q),z:mix(k,[1,1,1.02,1.36,1.36,1.24,1],Q)}};
@@ -875,7 +889,7 @@ const mid3=Q=>{let x=0,z=0,s=0;for(const o of[-24,-12,0,12,24])for(const t of sh
 function cam3(Q,as){const G=shot.G;
  if(vmode==='chase'){const t=shot.tr.find(t=>t.no===foc)||shot.tr.find(t=>t.rank===1)||shot.tr[0];let dx=0,dz=0;for(const o of[-14,-7,0,7,14]){const a=at3(t,Q+o-9),b=at3(t,Q+o+9);dx+=b[0]-a[0];dz+=b[1]-a[1]}const l=Math.hypot(dx,dz)||1,p=at3(t,Q);dx/=l;dz/=l;return{...look([p[0]-dx*16.5,8,p[1]-dz*16.5],[p[0]+dx*13,.4,p[1]+dz*13]),F:as<1?.92:.8}}
  // 中継: スタンドの上から、艇団を追って寄る
- const m=mid3(Q),bk=Math.max(0,Math.min(1,(Q-D-90)/150)),K=look([G.m1+15-bk*16,20-bk*3,m[1]*.7+12-bk*4],[m[0],.8,m[1]]);let mx=.05,my=.04;for(const o of[-30,-15,0,15,30])for(const t of shot.tr){const w=t.rank>3?1-bk*.45:1,p=at3(t,Q+o),d=v3.sub([p[0],1,p[1]],K.cp),z=Math.max(4,v3.dot(d,K.cf));mx+=Math.max(0,w*Math.abs(v3.dot(d,K.cr)/z)-mx)*.6;my+=Math.max(0,Math.abs(v3.dot(d,K.cu)/z)-my)*.6}
+ const m=mid3(Q),bk=Math.max(0,Math.min(1,(Q-D-90)/150)),sv=shot.sq?Math.max(0,Math.min(1,(Q-5)/50))*Math.max(0,Math.min(1,(D+25-Q)/60)):0,K=look([G.m1+15-bk*16-sv*6,20-bk*3+sv*22,m[1]*.7+12-bk*4+sv*4],[m[0],.8,m[1]]);let mx=.05,my=.04;for(const o of[-30,-15,0,15,30])for(const t of shot.tr){const w=t.rank>3?1-bk*.45:1,p=at3(t,Q+o),d=v3.sub([p[0],1,p[1]],K.cp),z=Math.max(4,v3.dot(d,K.cf));mx+=Math.max(0,w*Math.abs(v3.dot(d,K.cr)/z)-mx)*.6;my+=Math.max(0,Math.abs(v3.dot(d,K.cu)/z)-my)*.6}
  K.F=Math.max(.55,Math.min(3.4,.43*as/mx,.29/my));return K}
 const PUFF=(()=>{let c;return()=>{if(c)return c;c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d'),r=x.createRadialGradient(24,24,1,24,24,24);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.45,'rgba(246,252,255,.55)');r.addColorStop(1,'rgba(235,248,255,0)');x.fillStyle=r;x.fillRect(0,0,48,48);return c}})();
 const hsh=n=>{const v=Math.sin(n)*43758.5453;return v-Math.floor(v)};
@@ -899,6 +913,7 @@ function paint3(W,H,dp,Q){const G=shot.G,E=race().env,wv=E?Math.min(12,E.wv):2,c
   wall(xs+18,170,xs+18,-30,9,22,lc('#c4d2d8','#1d2833'));wall(xs+17.9,166,xs+17.9,-26,12,19,lc('#5e87a0','rgba(255,226,160,.8)'));poly([[xs+4,24,172],[xs+4,24,-32],[xs+20,23,-32],[xs+20,23,172]],lc('#dfe7ea','#38434e'))}
  // 水の上: スリット、引き波
  const zs=D/MS,xp=-G.sw;for(let x=xp;x<xs;x+=3)poly([[x,.03,zs-.12],[x+1.6,.03,zs-.12],[x+1.6,.03,zs+.12],[x,.03,zs+.12]],'rgba(255,255,255,.8)');
+ if(shot.sq&&Q>20&&Q<D+20){const a=sqPath().map(p=>[p[0]/MS,p[1]/MS]);for(let i=1;i<a.length;i++){const[p,q]=[a[i-1],a[i]],l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,nx=-(q[1]-p[1])/l*1.1,nz=(q[0]-p[0])/l*1.1;poly([[p[0]-nx,.05,p[1]-nz],[q[0]-nx,.05,q[1]-nz],[q[0]+nx,.05,q[1]+nz],[p[0]+nx,.05,p[1]+nz]],'rgba(255,196,40,.6)')}const e=a[a.length-1],b=a[a.length-4],l=Math.hypot(e[0]-b[0],e[1]-b[1])||1,ux=(e[0]-b[0])/l,uz=(e[1]-b[1])/l;poly([[e[0]+ux*5,.05,e[1]+uz*5],[e[0]-uz*3,.05,e[1]+ux*3],[e[0]+uz*3,.05,e[1]-ux*3]],'rgba(255,196,40,.75)')}
  for(const t of shot.tr){const N=34,st=5.5,P=[];for(let j=0;j<=N;j++)P.push(at3(t,Q-j*st-6));for(let j=N-1;j>=0;j--){const a=P[j+1],b=P[j],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.05)continue;const nx=-dz/l,nz=dx/l,w0=.7+j*.13,w1=.7+(j+1)*.13,u=1-j/N;
    poly([[a[0]-nx*w1,.02,a[1]-nz*w1],[b[0]-nx*w0,.02,b[1]-nz*w0],[b[0]+nx*w0,.02,b[1]+nz*w0],[a[0]+nx*w1,.02,a[1]+nz*w1]],`rgba(232,247,250,${.2*u*u+.04*u})`);
    for(const s of[-1,1])poly([[a[0]+s*nx*w1*1.45,.03,a[1]+s*nz*w1*1.45],[b[0]+s*nx*w0*1.45,.03,b[1]+s*nz*w0*1.45],[b[0]+s*nx*w0*1.2,.03,b[1]+s*nz*w0*1.2],[a[0]+s*nx*w1*1.2,.03,a[1]+s*nz*w1*1.2]],`rgba(255,255,255,${.5*u*u})`)}}
@@ -934,7 +949,7 @@ function paint3(W,H,dp,Q){const G=shot.G,E=race().env,wv=E?Math.min(12,E.wv):2,c
  const pl=shot.tr.map(t=>{const p=at3(t,Q),c=cs([p[0],4.3,p[1]]);return{t,c,p:c[2]>5?pj(c):null}}).filter(x=>x.p).sort((a,b)=>a.p[0]-b.p[0]),put=[];
  for(const x of pl){let[y0,y1]=[x.p[0],x.p[1]];while(put.some(o=>Math.abs(o[0]-y0)<22&&Math.abs(o[1]-y1)<22))y1-=8;put.push([y0,y1]);x.q=[y0,y1]}
  for(const{t,q}of pl){g.fillStyle=COL[t.no];g.strokeStyle=t.no===2?'#9fb6bb':'rgba(0,0,0,.45)';g.lineWidth=1.2;g.beginPath();g.roundRect(q[0]-9.5,q[1]-9.5,19,19,4);g.fill();g.stroke();g.fillStyle=INK[t.no];g.font='900 14px '+FT;g.textAlign='center';g.textBaseline='middle';g.fillText(t.no,q[0],q[1]+.5);g.textBaseline='alphabetic'}
- const tg=[];for(const{t,q}of pl)if(Q>-30&&Q<60){text(st2(t.st),q[0]+22,q[1]+5,'#fff',13)}else if(Q>D*.55&&Q<D+TL+20&&(t.c===shot.W||t.c===shot.A||t.path==='mz'&&shot.A>0&&Q>D-10)){g.font='900 14px '+FT;const nm=t.no+' '+t.aim,w=g.measureText(nm).width/2+3,x=Math.max(w+4,Math.min(W-w-4,q[0]));let y=q[1]-16;while(put.some(o=>o!==q&&Math.abs(o[0]-x)<w+10&&Math.abs(o[1]-y+5)<17)||tg.some(o=>Math.abs(o[0]-x)<w+o[2]&&Math.abs(o[1]-y)<17))y-=6;tg.push([x,y,w]);text(nm,x,y,t.c===shot.W?'#ffe14d':t.c===shot.A?'#ffb3a6':'#bff3ff',14)}
+ const tg=[];for(const{t,q}of pl)if(Q>-30&&Q<60){text(st2(t.st),q[0]+22,q[1]+5,'#fff',13)}else if(sqTag(t,Q)){const s=sqTag(t,Q),z=t.c===shot.W?16:13;g.font=`900 ${z}px ${FT}`;const w=g.measureText(s[0]).width/2+3,x=Math.max(w+4,Math.min(W-w-4,q[0]));let y=q[1]-15;while(put.some(o=>o!==q&&Math.abs(o[0]-x)<w+10&&Math.abs(o[1]-y+5)<17)||tg.some(o=>Math.abs(o[0]-x)<w+o[2]&&Math.abs(o[1]-y)<17))y-=6;tg.push([x,y,w]);text(s[0],x,y,s[1],z)}else if(Q>(shot.sq?D-8:D*.55)&&Q<D+TL+20&&(t.c===shot.W||t.c===shot.A||t.path==='mz'&&shot.A>0&&Q>D-10)){g.font='900 14px '+FT;const nm=t.no+' '+t.aim,w=g.measureText(nm).width/2+3,x=Math.max(w+4,Math.min(W-w-4,q[0]));let y=q[1]-16;while(put.some(o=>o!==q&&Math.abs(o[0]-x)<w+10&&Math.abs(o[1]-y+5)<17)||tg.some(o=>Math.abs(o[0]-x)<w+o[2]&&Math.abs(o[1]-y)<17))y-=6;tg.push([x,y,w]);text(nm,x,y,t.c===shot.W?'#ffe14d':t.c===shot.A?'#ffb3a6':'#bff3ff',14)}
  function text(s,x,y,c,z){g.font=`900 ${z}px ${FT}`;g.textAlign='center';g.lineWidth=3.6;g.lineJoin='round';g.strokeStyle='rgba(3,16,24,.85)';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)}}
 
 function windBox(){const E=race().env;if(!E)return;const u=envOf(E),L=Math.hypot(u.tail,u.cross);g.fillStyle='rgba(2,10,16,.72)';g.beginPath();g.roundRect(10,10,108,44,6);g.fill();g.fillStyle='#f3f8fb';g.font='700 13px '+FT;g.textAlign='left';g.fillText(windTx(E),40,29);g.fillText('波 '+E.wv+'cm',40,46);
@@ -955,6 +970,7 @@ function paint(){if(!shot||!cv.clientWidth)return;const w=cv.clientWidth,h=cv.cl
  if(Q<D-20){g.strokeStyle='rgba(255,255,255,.38)';g.lineWidth=1.2;g.setLineDash([3,5]);g.beginPath();g.moveTo(xp,D);g.lineTo(xp,0);g.stroke();g.beginPath();g.moveTo(0,0);g.lineTo(xs,0);g.stroke();
   txt(G.m1+'m',xs/2,-7,'#9fe9ff');if(G.swTx)txt('振り'+G.swTx,xp-6,22,'#9fe9ff',13,'right')}
  g.setLineDash([]);g.fillStyle='#fff';g.fillRect(xp-3,D-9,6,18);g.fillStyle='#e2303a';g.fillRect(xp-3,D-3,6,6);if(Q<150)txt('スリット',xp-9,D+5,'#fff',13,'right');
+ if(shot.sq&&Q>20&&Q<D+20){const a=sqPath(),e=a[a.length-1],b=a[a.length-4],an=Math.atan2(e[1]-b[1],e[0]-b[0]);g.strokeStyle=g.fillStyle='rgba(255,196,40,.62)';g.lineWidth=7;g.lineJoin='round';g.beginPath();a.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();g.beginPath();g.moveTo(e[0]+Math.cos(an)*15,e[1]+Math.sin(an)*15);g.lineTo(e[0]+Math.cos(an+2.2)*12,e[1]+Math.sin(an+2.2)*12);g.lineTo(e[0]+Math.cos(an-2.2)*12,e[1]+Math.sin(an-2.2)*12);g.fill()}
  g.lineCap='round';for(const t of shot.tr){for(let j=30;j>0;j--){const a=pos(t,Q-j*4.2),b=pos(t,Q-(j-1)*4.2),f=1-j/31;g.strokeStyle=`rgba(190,240,255,${.15*f})`;g.lineWidth=5+j*.7;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();g.strokeStyle=`rgba(245,253,255,${.5*f})`;g.lineWidth=2+j*.13;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
   const tn=Q>D-10&&Q<D+TL+60?1:.35;for(let n=0;n<14;n++){const p=pos(t,Q-6-n*3),h=Math.sin(n*12.9+t.c*78.2+Math.floor(Q/4)*3.7)*43758.5,v=h-Math.floor(h),w2=(v-.5)*(11+n*2);g.fillStyle=`rgba(255,255,255,${tn*(.75-n*.045)})`;g.beginPath();g.arc(p[0]+w2,p[1]+(v*7%1-.5)*(8+n),.7+v*1.2,0,7);g.fill()}}
  g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(3,4,9,6.5,0,0,7);g.fill();for(const[c,rr]of[['#ff6a1f',7.5],['#fff',4.6],['#ff6a1f',1.9]]){g.fillStyle=c;g.beginPath();g.arc(0,0,rr,0,7);g.fill()}
@@ -963,16 +979,16 @@ function paint(){if(!shot||!cv.clientWidth)return;const w=cv.clientWidth,h=cv.cl
   const hull=(c,dx,dy)=>{g.fillStyle=c;g.beginPath();g.moveTo(dx,dy-18);g.quadraticCurveTo(dx+8,dy-8,dx+9,dy+3);g.lineTo(dx+8,dy+15);g.lineTo(dx-8,dy+15);g.lineTo(dx-9,dy+3);g.quadraticCurveTo(dx-8,dy-8,dx,dy-18);g.fill()};
   hull('rgba(0,20,28,.35)',3,4);hull(COL[t.no],0,0);g.strokeStyle=t.no===2?'#9fb6bb':'rgba(0,0,0,.35)';g.lineWidth=1.2;g.stroke();g.fillStyle='#27343a';g.fillRect(-3,14,6,5);
   g.rotate(-a-Math.PI/2);g.fillStyle=INK[t.no];g.font='900 14px '+FT;g.textAlign='center';g.textBaseline='middle';g.fillText(t.no,0,1);g.textBaseline='alphabetic';g.restore()}
- const ps=shot.tr.map(t=>pos(t,Q)),tags=[];for(const t of shot.tr){const p=pos(t,Q);if(Q>-30&&Q<75)txt(st2(t.st),p[0],p[1]-22,'#fff',13);if(Q>=75&&Q<D*.55&&t.nb)txt('伸び'+t.nb,p[0],p[1]-22,t.rk<=2?'#ffe14d':'#cfe9f3',12);
+ const ps=shot.tr.map(t=>pos(t,Q)),tags=[];for(const t of shot.tr){const p=pos(t,Q);if(Q>-30&&Q<75)txt(st2(t.st),p[0],p[1]-22,'#fff',13);const sg=sqTag(t,Q);if(sg){const o=t.c===shot.W?[0,-24,'center']:t.c===0?[-14,4,'right']:t.c===shot.W-1?[0,36,'center']:shot.W<4?[4,36,'center']:[14,4,'left'];txt(sg[0],p[0]+o[0],p[1]+o[1],sg[1],t.c===shot.W?15:13,o[2])}else if(!shot.sq&&Q>=75&&Q<D*.55&&t.nb)txt('伸び'+t.nb,p[0],p[1]-22,t.rk<=2?'#ffe14d':'#cfe9f3',12);
   // 主役の艇だけ、動きの名前を出す。ほかの艇に重ならない場所を選ぶ
-  if(Q>D*.55&&Q<D+TL+20&&(t.c===shot.W||t.c===shot.A||t.path==='mz'&&shot.A>0&&Q>D-10)){g.font=`700 ${14/z}px ${FT}`;const hw=g.measureText(t.no+' '+t.aim).width/2+3,cand=[[0,-26],[0,34],[hw+15,5],[-hw-15,5],[hw+8,-24],[-hw-8,-24],[0,-44],[0,50]],bad=([dx,dy])=>{let n=0;for(const u of ps)if(Math.abs(u[0]-p[0]-dx)<hw+9&&Math.abs(u[1]-p[1]-dy+5)<20)n++;for(const u of tags)if(Math.abs(u[0]-p[0]-dx)<hw+u[2]&&Math.abs(u[1]-p[1]-dy)<16)n+=2;if(p[0]+dx+hw>xs+30)n++;return n};
+  if(Q>(shot.sq?D-8:D*.55)&&Q<D+TL+20&&(t.c===shot.W||t.c===shot.A||t.path==='mz'&&shot.A>0&&Q>D-10)){g.font=`700 ${14/z}px ${FT}`;const hw=g.measureText(t.no+' '+t.aim).width/2+3,cand=[[0,-26],[0,34],[hw+15,5],[-hw-15,5],[hw+8,-24],[-hw-8,-24],[0,-44],[0,50]],bad=([dx,dy])=>{let n=0;for(const u of ps)if(Math.abs(u[0]-p[0]-dx)<hw+9&&Math.abs(u[1]-p[1]-dy+5)<20)n++;for(const u of tags)if(Math.abs(u[0]-p[0]-dx)<hw+u[2]&&Math.abs(u[1]-p[1]-dy)<16)n+=2;if(p[0]+dx+hw>xs+30)n++;return n};
    let b=t.tg??0,m=bad(cand[b]);if(m)cand.forEach((o,i)=>{const v=bad(o);if(v<m){m=v;b=i}});t.tg=b;const o=cand[b];tags.push([p[0]+o[0],p[1]+o[1],hw]);txt(t.no+' '+t.aim,p[0]+o[0],p[1]+o[1],t.c===shot.W?'#ffe14d':t.c===shot.A?'#ffb3a6':'#bff3ff',14)}}
  g.setTransform(dp,0,0,dp,0,0);windBox();ui(Q)}
 const STEP=(t,ph)=>{const s=shot.x.st,d=t.c?s[t.c-1]-s[t.c]:0;return ph===0?(t.c<3?'スローから起こす':t.c===3?'カドから助走をつける':'ダッシュで助走をつける'):ph===1?`ST${st2(t.st)}　${t.c===0?(s[0]-Math.min(...s)>.05?'少し遅れる':'遅れずに出る'):d>.04?'内の艇より前に出る':d<-.04?'内の艇より遅れる':'内の艇と横並び'}`:ph===2?t.s2+(t.rk===1?'。伸びは一番':t.rk===2?'。伸びは2番目':t.rk>=shot.tr.length?'。伸びは一番弱い':''):ph===3?(shot.sty?.b[t.c]?.t||t.s3):ph===4?(shot.sty?.b[t.c]?.a||t.s3):`${t.rank+1}番手でバックへ`};
 function caption(ph){const{x,k,W,key,A,won,G}=shot,n=c=>(res.by[c]+1)+'号艇',f=x.st.indexOf(Math.min(...x.st));
  const s=[shot.sty?.w?shot.sty.w:`内の3艇はスロー、外の3艇はダッシュで助走します。`+(G.sw>=12&&G.swTx?`1マークがスタンド側へ${G.swTx}寄っているので、内の艇は斜めに走ります。`:''),
   A>0?`${n(A)}（${A+1}コース）がST${st2(x.st[A])}で、内へ攻めに出ます。`:`内をのみ込むほど抜けた艇はなし。一番早いのは${n(f)}のST${st2(x.st[f])}です。`,
-  A>0?`${n(A)}が内へ寄せ、外の艇はその動きに合わせて構えます。`+(G.narrow?'水面が狭いので、全艇が窮屈になります。':''):`${n(0)}が先に回る形。外の艇はそれぞれ差し場を探します。`+(G.narrow?'水面が狭く、艇の間が詰まります。':''),
+  shot.sq?`${n(W)}が${n(W-1)}と${n(W-2)}の前を横切って、内へ絞り込みます。`:A>0?`${n(A)}が内へ寄せ、外の艇はその動きに合わせて構えます。`+(G.narrow?'水面が狭いので、全艇が窮屈になります。':''):`${n(0)}が先に回る形。外の艇はそれぞれ差し場を探します。`+(G.narrow?'水面が狭く、艇の間が詰まります。':''),
   {nige:`${n(0)}が先に回って逃げます。`+(A>0?`${n(A)}の攻めは届きません。`:''),s2:`${n(0)}が外へふくらんだところを、${n(1)}が内から差します。`,m2:`${n(1)}が${n(0)}の外からかぶせてまくります。`,m3:`${n(2)}が内の2艇をまとめてまくります。`,ms:`${n(W)}が内へ絞りながら、まとめてまくります。`,mz:`${A>0?n(A)+'の攻めで空いたところに、':''}${n(W)}がまくり差しで入ります。`,s4:`${n(W)}が外から内へ切り込んで差します。`}[k],
   `${n(W)}が先頭で立ち上がり、${n(x.ord[1])}と${n(x.ord[2])}が追います。`,`バックで ${key} の隊形。決まり手は${KM[k]}です。`][ph];
  $('cap').textContent=shot.sty&&ph>0&&ph<5?shot.sty.s[ph-1]+(ph===3&&shot.sty.r?' '+shot.sty.r.split('。')[0]+'。':''):s;document.querySelectorAll('[data-ph]').forEach((b,i)=>b.setAttribute('aria-pressed',i===ph));
@@ -1113,7 +1129,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='dcef1e510a'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='9f22d2c8d9'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
