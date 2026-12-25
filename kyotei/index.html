@@ -979,7 +979,7 @@ function paint(){if(!shot||!cv.clientWidth)return;const w=cv.clientWidth,h=cv.cl
   const hull=(c,dx,dy)=>{g.fillStyle=c;g.beginPath();g.moveTo(dx,dy-18);g.quadraticCurveTo(dx+8,dy-8,dx+9,dy+3);g.lineTo(dx+8,dy+15);g.lineTo(dx-8,dy+15);g.lineTo(dx-9,dy+3);g.quadraticCurveTo(dx-8,dy-8,dx,dy-18);g.fill()};
   hull('rgba(0,20,28,.35)',3,4);hull(COL[t.no],0,0);g.strokeStyle=t.no===2?'#9fb6bb':'rgba(0,0,0,.35)';g.lineWidth=1.2;g.stroke();g.fillStyle='#27343a';g.fillRect(-3,14,6,5);
   g.rotate(-a-Math.PI/2);g.fillStyle=INK[t.no];g.font='900 14px '+FT;g.textAlign='center';g.textBaseline='middle';g.fillText(t.no,0,1);g.textBaseline='alphabetic';g.restore()}
- const ps=shot.tr.map(t=>pos(t,Q)),tags=[];for(const t of shot.tr){const p=pos(t,Q);if(Q>-30&&Q<75)txt(st2(t.st),p[0],p[1]-22,'#fff',13);const sg=sqTag(t,Q);if(sg){const o=t.c===shot.W?[0,-24,'center']:t.c===0?[-14,4,'right']:t.c===shot.W-1?[0,36,'center']:shot.W<4?[4,36,'center']:[14,4,'left'];txt(sg[0],p[0]+o[0],p[1]+o[1],sg[1],t.c===shot.W?15:13,o[2])}else if(!shot.sq&&Q>=75&&Q<D*.55&&t.nb)txt('伸び'+t.nb,p[0],p[1]-22,t.rk<=2?'#ffe14d':'#cfe9f3',12);
+ const ps=shot.tr.map(t=>pos(t,Q)),tags=[];for(const t of shot.tr){const p=pos(t,Q);if(Q>-30&&Q<75)txt(st2(t.st),p[0],p[1]-22,'#fff',13);const sg=sqTag(t,Q);if(sg){const o=t.c===shot.W?[0,-24,'center']:t.c===0?[-14,4,'right']:t.c===shot.W-1?[0,36,'center']:shot.W<4?[12,-24,'center']:[14,4,'left'];txt(sg[0],p[0]+o[0],p[1]+o[1],sg[1],t.c===shot.W?15:13,o[2])}else if(!shot.sq&&Q>=75&&Q<D*.55&&t.nb)txt('伸び'+t.nb,p[0],p[1]-22,t.rk<=2?'#ffe14d':'#cfe9f3',12);
   // 主役の艇だけ、動きの名前を出す。ほかの艇に重ならない場所を選ぶ
   if(Q>(shot.sq?D-8:D*.55)&&Q<D+TL+20&&(t.c===shot.W||t.c===shot.A||t.path==='mz'&&shot.A>0&&Q>D-10)){g.font=`700 ${14/z}px ${FT}`;const hw=g.measureText(t.no+' '+t.aim).width/2+3,cand=[[0,-26],[0,34],[hw+15,5],[-hw-15,5],[hw+8,-24],[-hw-8,-24],[0,-44],[0,50]],bad=([dx,dy])=>{let n=0;for(const u of ps)if(Math.abs(u[0]-p[0]-dx)<hw+9&&Math.abs(u[1]-p[1]-dy+5)<20)n++;for(const u of tags)if(Math.abs(u[0]-p[0]-dx)<hw+u[2]&&Math.abs(u[1]-p[1]-dy)<16)n+=2;if(p[0]+dx+hw>xs+30)n++;return n};
    let b=t.tg??0,m=bad(cand[b]);if(m)cand.forEach((o,i)=>{const v=bad(o);if(v<m){m=v;b=i}});t.tg=b;const o=cand[b];tags.push([p[0]+o[0],p[1]+o[1],hw]);txt(t.no+' '+t.aim,p[0]+o[0],p[1]+o[1],t.c===shot.W?'#ffe14d':t.c===shot.A?'#ffb3a6':'#bff3ff',14)}}
@@ -1129,7 +1129,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='9f22d2c8d9'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='3bd978ec9e'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
