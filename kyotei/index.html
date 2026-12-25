@@ -75,6 +75,11 @@ header h1{position:absolute;left:max(16px,calc(50% - 534px));top:14px;margin:0;f
 #cv{width:100%;aspect-ratio:380/480;display:block;border-radius:8px;border:1px solid var(--line)}
 #sc{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}#sc button{flex:none;line-height:1.25;text-align:left}#sc small{display:block;font-weight:500}
 #cap{min-height:3.2em;margin:10px 0;font-weight:700}#seek{width:100%;padding:0;accent-color:var(--cy);border:0;background:none}
+.ky{margin-left:8px;font:italic 800 17px/1 var(--num);padding:2px 6px;border-radius:4px;background:#20394c}.kA1{background:#f3c22b;color:#171200}.kA2{background:#cfdbe2;color:#111}.gs{color:var(--mut)}
+.od{flex-wrap:nowrap;margin-top:-4px}.od>*{flex:1;text-align:center;padding:10px 6px;border:1px solid var(--cy);border-radius:6px;color:var(--cy);font-weight:900;font-size:15px;line-height:1.4;text-decoration:none;background:none}#odt{width:100%;height:80px;margin-top:8px}.hw{padding-left:1.3em;margin:8px 0;line-height:1.7}
+.vw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.vw button{padding:6px 2px;font-weight:700}.vw [aria-pressed=true]{background:var(--cy);color:#04141c;border-color:var(--cy)}#sim.t3 #cv{aspect-ratio:380/400}#role li{cursor:pointer}
+.lock{overflow:hidden}#sim.full{position:fixed;inset:0;z-index:40;background:#04080d;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom))}#sim.full #cv{flex:1;min-height:0;aspect-ratio:auto}#sim.full .ph{grid-template-columns:repeat(6,1fr);gap:5px}#sim.full .ph button{padding:4px 0;font-size:13px}#sim.full #cap{min-height:2.9em;margin:8px 0 4px}#sim.full #next{display:none}
+@media(orientation:landscape) and (max-height:520px){#sim.full .ph,#sim.full #seek{display:none}#sim.full #cap{min-height:0;margin:4px 0}#sim.full .vw{position:absolute;right:16px;top:14px;width:270px;z-index:1;opacity:.85}#sim.full{padding-inline:max(10px,env(safe-area-inset-left))}}
 #role{list-style:none;margin:0;padding:0}#role li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line)}#role b{display:block;line-height:1.35}#role span span,#role div span{display:block;font-size:14px;line-height:1.4;color:var(--mut)}#role em{font:italic 800 20px/1 var(--num)}#role .w{background:linear-gradient(90deg,rgba(255,225,77,.16),transparent)}#role .w b{color:#ffe14d}#role .a{background:linear-gradient(90deg,rgba(255,74,52,.18),transparent)}.ph [aria-pressed=true]{background:var(--cy);color:#04141c;border-color:var(--cy)}.vf.g3{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));margin-top:8px}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .exr{display:grid;grid-template-columns:56px repeat(6,minmax(0,1fr));gap:4px;align-items:center;text-align:center;padding:4px 0}.exr>span:first-child{text-align:left;font-size:14px;color:var(--mut)}.exr .b{width:100%}.exr b{font:600 19px/1.2 var(--num)}.exr b.hi{color:var(--cy)}#exb{padding:10px 12px;margin-top:12px}
@@ -84,12 +89,16 @@ header h1{position:absolute;left:max(16px,calc(50% - 534px));top:14px;margin:0;f
 .ri{display:grid;grid-template-columns:28px minmax(0,1fr) 62px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.ri small{display:block;color:var(--mut);font-size:13px;line-height:1.4}.ty{margin-left:8px;font-size:13px;font-weight:900;color:var(--cy)}.gr{font:italic 800 29px/1 var(--num);text-align:center}.gr i{display:block;font:500 13px/1.3 "Zen Kaku Gothic New",sans-serif;color:var(--mut)}.gS{color:#ffd91f}.gA{color:var(--or)}.gB{color:var(--cy)}.gD{color:var(--mut)}
 </style>
 <div id="mainp" class="pan"></div>
+<div id="odo"><div class="row od"><a id="oda" target="_blank" rel="noopener">公式オッズを開く</a><button id="odp">コピーした表を入れる</button></div><textarea id="odt" hidden aria-label="オッズ表の貼り付け"></textarea><p id="odm" class="mut" aria-live="polite">公式の3連単オッズを入れると、金額が正確になります。</p>
+<details><summary>ワンタップで入れられるようにする（最初だけ設定）</summary><ol class="hw"><li>下のボタンでコピーします。</li><li>このページをSafariのブックマークに追加します。</li><li>そのブックマークを編集して、名前を「オッズ取込」に、URLをコピーしたものに入れ替えます。</li><li>公式の3連単オッズの画面で、そのブックマークを押します。この画面に戻り、120通りが全部入ります。</li></ol><button id="odb" style="width:100%">登録用のURLをコピー</button></details></div>
 <div class="two"><div>
+<div id="sim"><div class="vw" role="group" aria-label="見え方"><button data-vw="tv">中継</button><button data-vw="chase">追走</button><button data-vw="top">真上</button><button id="fs">全画面</button></div>
 <canvas id="cv" role="img" aria-label="スリットから1マーク、バックまでの展開アニメーション"></canvas>
 <p id="cap" aria-live="polite"></p>
 <input type="range" id="seek" min="0" max="1000" value="0" aria-label="再生位置">
 <div class="ph"><button data-ph="0">起こし</button><button data-ph="1">スリット</button><button data-ph="2">1M手前</button><button data-ph="3">旋回</button><button data-ph="4">出口</button><button data-ph="5">バック</button></div>
 <div class="row" style="margin-top:8px"><button id="play" class="go" style="flex:1">再生</button><button id="slow" aria-pressed="false">スロー</button><button id="next">次の買い目</button></div>
+</div>
 <h2>各艇の動き</h2><ol id="role"></ol><p id="foll" class="mut"></p>
 <div id="exb" class="pan" hidden></div><p id="exn" class="mut" hidden>展示の数字はまだ出ていません。出ると自動で入ります。</p>
 <div id="vinfo"></div>
@@ -129,7 +138,7 @@ header h1{position:absolute;left:max(16px,calc(50% - 534px));top:14px;margin:0;f
 .bet input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--cy);margin:auto}.bet .n{display:flex;gap:3px;flex-wrap:wrap;align-items:center}.bet .o{padding:4px;text-align:center;width:100%}.bet .y{text-align:right;font:italic 800 20px/1 var(--num)}.bet small{width:100%;color:var(--mut);font-size:13px}
 </style>
 <h2 id="beth" style="margin-top:18px">買い目</h2>
-<p class="mut">「約97」のような薄い数字は、過去の配当から計算した目安のオッズです。どれが当たっても同じくらい戻る配分にしています。本物のオッズを入れると、その数字で計算し直します。</p>
+<p class="mut">「約97」のような薄い数字は、過去の配当から計算した目安のオッズです。「予想」で公式オッズを入れると、ここも本物の数字になります。どれが当たっても同じくらい戻る配分にしています。本物のオッズを入れると、その数字で計算し直します。</p>
 <div class="row"><label>予算 <input id="bud" inputmode="numeric" value="2000" style="width:100px"> 円</label><select id="cnt" aria-label="表示する点数"><option value="4">4点</option><option value="8" selected>8点</option><option value="12">12点</option><option value="20">20点</option></select></div>
 <p><a id="oddl" target="_blank" rel="noopener" style="display:block;text-align:center;padding:10px;border:1px solid var(--cy);border-radius:6px;color:var(--cy);font-weight:900;text-decoration:none">公式で今のオッズを見る</a></p>
 <div id="bets"></div>
@@ -483,7 +492,7 @@ function drawHits(){const d=cards.map((c,i)=>({c,i,s:scan[ck(c)]})).filter(x=>x.
 const sig=c=>(STATS?1:0)+c.b.map(b=>[b.win,b.motor,b.avg,b.f,b.ex,b.time,b.tilt,b.course].join()).join('|')+JSON.stringify(c.env);let sj=0;
 function scanAll(){const job=++sj,q=cards.filter(c=>scan[ck(c)]?.sig!==sig(c));let i=0;const step=()=>{if(job!==sj)return;const t=performance.now();while(i<q.length&&performance.now()-t<24){const c=q[i++],p=predict(mk(c));scan[ck(c)]={ana:p.ana,w:p.w,main:p.main,sub:p.sub,mb:p.mb,sig:sig(c)}}if(i<q.length)setTimeout(step,4);else drawCards()};step()}
 function scanRe(){for(const r of Object.values(races)){const c=cards.find(x=>same(r,x));if(c)fill(r,c)}if(cards.length){scanAll();drawForm();calc()}}
-function setCards(a){cards=a;if(cur==='sample'){const n=a.filter(c=>!past(c)).sort((x,y)=>x.close.localeCompare(y.close))[0]||a[a.length-1];const id=uid();races[id]=mk(n);cur=id;all()}else{drawCards();drawMain()}scanAll()}
+function setCards(a){cards=a;setTimeout(applyPend);if(cur==='sample'){const n=a.filter(c=>!past(c)).sort((x,y)=>x.close.localeCompare(y.close))[0]||a[a.length-1];const id=uid();races[id]=mk(n);cur=id;all()}else{drawCards();drawMain()}scanAll()}
 setInterval(()=>{if(cards.length&&!document.hidden)drawCards()},30e3);
 $('ov').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('ov').scrollLeft;ovn=b.dataset.v;drawCards();$('ov').scrollLeft=x};
 $('or').onclick=$('hot').onclick=$('nxt').onclick=$('hits').onclick=e=>{const b=e.target.closest('button');if(b)openCard(cards[+b.dataset.r])};
@@ -503,18 +512,18 @@ const feeds=new Set();function watch(date){if(!store||!store.db.collection||feed
 let ct;const calcLater=()=>{clearTimeout(ct);ct=setTimeout(calc,250)};
 function calc(){const r=race(),c=r.course.map(Number),ok=new Set(c).size===6&&c.every(x=>x>=1&&x<=6);const q={...r,course:ok?c:null};pr=predict(r);res=run(q,PN);resX=r.boats.every(b=>pst(b.ex)!=null)?run(q,3000,true):null;drawEx(r);pickScn()}
 function drawMain(){if(!pr)return;const r=race();if(r.sample){$('mainp').innerHTML='<p>「レース」からレースを選んでください。</p>';return}
- const c=cards.find(x=>same(r,x)),nm=b=>esc(r.boats[b-1].name||b+'号艇'),row=x=>`<li class="${c?.res===x.k?'won':''}">${combo(x.k)}<b>${c?.res===x.k?'的中 '+yen(+c.pay||0):man(x.h)}</b></li>`;
+ const c=cards.find(x=>same(r,x)),nm=b=>esc(r.boats[b-1].name||b+'号艇'),od=r.odds||{},amt=x=>{const o=pn(od[x.k]);return o?yen(Math.round(o*100)):`<span class="gs">${man(x.h)}</span>`},row=x=>`<li class="${c?.res===x.k?'won':''}">${combo(x.k)}<b>${c?.res===x.k?'的中 '+yen(+c.pay||0):amt(x)}</b></li>`;
  const own_=c&&mk(c),chg=own_&&r.boats.some((b,i)=>ITEMS.some(([k])=>k!=='course'&&(b[k]??'')!==(own_.boats[i][k]??''))),kd=(()=>{const n={};for(const x of res.sims)if(res.by[x.ord[0]]===pr.w-1)n[KM[x.k]]=(n[KM[x.k]]||0)+1;return pr.kind=Object.entries(n).sort((a,b)=>b[1]-a[1])[0]?.[0]||''})(),jd=c?.res?judge(pr,c.res):0;
  $('mainp').className='pan'+(pr.ana?' anap':'');
  $('mainp').innerHTML=(c?.res?`<div class="rs h${jd}"><span>結果 ${combo(c.res)}</span><b>${yen(+c.pay||0)}${c.tech?'・'+esc(c.tech):''}</b>${hitTag(jd)}</div>`:'')+
  `<h2>${pr.ana?'穴予想':'本線'}　${pr.w}号艇の${kd}</h2><div class="mk">${(pr.ana?['軸','相手','相手','相手']:['◎','○','▲','△']).map((m,i)=>`<span>${m}${chip(pr.marks[i])}<small>${nm(pr.marks[i])}</small></span>`).join('')}</div>`+
  (pr.ana?`<h3>穴の8点</h3><ol class="an">${pr.main.map(row).join('')}</ol>`:`<div class="ms"><div><h3>本線 4点</h3><ol>${pr.main.map(row).join('')}</ol></div><div><h3>押さえ 4点</h3><ol>${pr.sub.map(row).join('')}</ol></div></div>`)+
- `<p class="mut">${pr.ana?`万舟になる確率を${(pr.mb*100).toFixed(0)}%と見ているので、高配当だけを狙います。`:`万舟になる確率は${(pr.mb*100).toFixed(0)}%。`}${absent(r).length?`<b>${absent(r).map(i=>i+1).join('・')}号艇は展示の数字がないため、欠場とみて外しました。公式で確認してください。</b>`:''}右は配当の目安です。${r.boats.every(b=>pst(b.ex)!=null)?'展示を入れています。':'展示前なので、展示が出ると変わることがあります。'}${chg?'自分で入れた数字も使っています。':''}</p>`;drawInfo(r)}
+ `<p class="mut">${pr.ana?`万舟になる確率を${(pr.mb*100).toFixed(0)}%と見ているので、高配当だけを狙います。`:`万舟になる確率は${(pr.mb*100).toFixed(0)}%。`}${absent(r).length?`<b>${absent(r).map(i=>i+1).join('・')}号艇は展示の数字がないため、欠場とみて外しました。公式で確認してください。</b>`:''}${Object.keys(od).length>=60?`右は公式オッズ${r.oddsAt?`（${esc(r.oddsAt)}時点）`:''}で100円買ったときの払戻です。`:'「約」の金額は過去の配当からの予想で、実際の払戻とはずれます。'}${r.boats.every(b=>pst(b.ex)!=null)?'展示を入れています。':'展示前なので、展示が出ると変わることがあります。'}${chg?'自分で入れた数字も使っています。':''}</p>`;$('odo').hidden=!!c?.res;if($('odo').dataset.r!==cur){$('odo').dataset.r=cur;$('odt').hidden=true;$('odm').textContent=Object.keys(od).length?'':'公式の3連単オッズを入れると、金額が正確になります。'}const j=JN[r.venue];if(j)$('oda').href=oddsURL(r);drawInfo(r)}
 // 会場・風・選手の特徴
 function drawInfo(r){const v=VS[r.venue],A=Object.values(VS),av=i=>A.reduce((a,x)=>a+x[i],0)/A.length,cm=(x,i,hi,lo)=>x>av(i)*1.08?hi:x<av(i)*.92?lo:'平均くらい',e=r.env;
  $('vinfo').innerHTML=v?`<h2>${esc(r.venue)}の特徴</h2><div class="vf">${[['1コース1着',1,'インが強い','インが弱い'],['まくり',2,'まくりが多い','まくりは少なめ'],['差し・まくり差し',3,'差しが決まる','差しは少なめ'],['万舟',4,'荒れやすい','堅め']].map(([t,i,h,l])=>`<div><span>${t}</span><b>${v[i].toFixed(0)}<i>%</i></b><span>${cm(v[i],i,h,l)}</span></div>`).join('')}</div><p class="mut">今の水面：${e?`${windTx(e)}、波${e.wv}cm`:'風と波は展示のころに入ります'}</p>`+(()=>{const G=geoOf(r.venue),w=Object.values(GEO).filter(x=>x[1]<G.m1).length,q=Object.values(GEO).filter(x=>x[1]===G.m1).length;return`<div class="vf g3"><div><span>1マーク〜スタンド</span><b>${G.m1}<i>m</i></b><span>${w===0?'24場で一番狭い':w<8?'狭いほう':w+q>=17?'広いほう':'平均くらい'}</span></div>${G.swTx?`<div><span>1マークの振り</span><b>${parseFloat(G.swTx)}<i>m</i></b><span>${G.sw>=15?'内は斜めに走る':G.sw>=10?'ふつう':'内がまっすぐ走れる'}</span></div>`:''}${G.backTx?`<div><span>1マーク〜対岸</span><b>${parseFloat(G.backTx)}<i>m</i></b><span>${G.back<=75?'全艇が窮屈':G.back>=108?'広く握って回れる':'平均くらい'}</span></div>`:''}</div><p class="mut">幅は公開されている資料の数字です。改修で変わっていることがあります。</p>`})():'';
  const ty=(a,c)=>{if(!a||a[0]<5)return'データ少なめ';if(c===1)return a[4]/a[0]>=.6?'逃げ信頼':a[4]/a[0]<.4?'逃げ不安':'逃げ並';const w=a[3]+a[5];return w<2?'勝ち少なめ':a[3]>a[5]*1.3?'まくり型':a[5]>a[3]*1.3?'差し型':'自在型'};
- $('rinfo').innerHTML=STATS?`<h2>選手の特徴</h2><p class="mut">この1年、今回と同じコースに入ったときの成績です。</p>`+r.boats.map((b,i)=>{const c=+r.course[i]||i+1,a=rst(b,c),m=b.mp;return`<div class="ri">${chip(i+1)}<div><b>${esc(b.name||i+1+'号艇')}</b><span class="ty">${ty(a,c)}</span><small>${a?`${a[0]}走　1着${a[4]}回${c>1?`（まくり${a[3]}・差し${a[5]}）`:''}　ST${a[2]?st2(a[1]/a[2]):'—'}`:'このコースのデータなし'}</small></div><span class="gr g${esc(m||'')}"><i>モーター</i>${esc(m||'—')}</span></div>`}).join(''):''}
+ $('rinfo').innerHTML=STATS?`<h2>選手の特徴</h2><p class="mut">この1年、今回と同じコースに入ったときの成績です。</p>`+r.boats.map((b,i)=>{const c=+r.course[i]||i+1,a=rst(b,c),m=b.mp;return`<div class="ri">${chip(i+1)}<div><b>${esc(b.name||i+1+'号艇')}</b>${b.kyu?`<span class="ky k${esc(b.kyu)}">${esc(b.kyu)}</span>`:''}<span class="ty">${ty(a,c)}</span><small>${a?`${a[0]}走　1着${a[4]}回${c>1?`（まくり${a[3]}・差し${a[5]}）`:''}　ST${a[2]?st2(a[1]/a[2]):'—'}`:'このコースのデータなし'}</small></div><span class="gr g${esc(m||'')}"><i>モーター</i>${esc(m||'—')}</span></div>`}).join(''):''}
 function drawEx(r){const has=r.boats.some(b=>b.ex||b.time);$('exb').hidden=!has;$('exn').hidden=has;if(!has)return;const row=(l,k,f,hi)=>{const v=r.boats.map(b=>f(b[k])),ok=v.filter(x=>x!=null),m=ok.length>1?hi(ok):null;return`<div class="exr"><span>${l}</span>${r.boats.map((b,i)=>`<b class="${m!=null&&v[i]===m?'hi':''}">${esc(b[k]||'—')}</b>`).join('')}</div>`},mn=a=>Math.min(...a);
  $('exb').innerHTML=`<div class="exr"><span>展示</span>${[1,2,3,4,5,6].map(chip).join('')}</div>`+row('ST','ex',pst,mn)+row('タイム','time',pn,mn)+row('チルト','tilt',pn,a=>{const x=Math.max(...a);return x>0?x:null})}
 function pickScn(){if(scn==='ex'&&!resX)scn='all';const A=pr;if(scn==='ex'){vw=view(resX,'all');const m=Object.fromEntries(A.list.map(x=>[x.k,x.p]));vw.list.forEach(x=>x.pa=m[x.k]||0)}else{vw=view(res,scn);if(!vw.n){scn='all';vw=view(res,scn)}}
@@ -587,10 +596,106 @@ const PHS=[['起こし',-150],['スリット',0],['1M手前',D*.72],['旋回',D+
 const phOf=Q=>Q<-25?0:Q<70?1:Q<D-5?2:Q<D+130?3:Q<D+TL+80?4:5;
 const cam=Q=>{const k=[-P0,-40,D*.45,D-10,D+80,D+TL,END-40],e=Math.max(8,shot.G.m1*MS+12-VW/2/1.36);return{x:mix(k,[-32,-32,-30,e,e-4,-24,-32],Q),y:mix(k,[330,262,170,38,20,38,112],Q),z:mix(k,[1,1,1.02,1.36,1.36,1.24,1],Q)}};
 let T=.15,run_=false,last=0,lastPh=-1;const cv=$('cv'),g=cv.getContext('2d'),FT='"Zen Kaku Gothic New",sans-serif';
-function paint(){if(!shot||!cv.clientWidth)return;const w=cv.clientWidth,dp=Math.min(3,devicePixelRatio||1),k=w*dp/VW;if(cv.width!==Math.round(w*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(w*dp*VH/VW)}
+let vmode='tv',foc=0;try{vmode=localStorage.getItem('simview')||'tv'}catch(e){}
+// ---- 立体表示。座標はメートル: x=スタンド側が+, y=高さ, z=手前(スリット側)が+。船は見やすいよう大きめに描く ----
+const GLV=(()=>{let c,gl,U,ok=null;const init=()=>{try{c=document.createElement('canvas');gl=c.getContext('webgl',{antialias:false,preserveDrawingBuffer:true});if(!gl)return false;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o},p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 R;uniform vec3 cp,cr,cu,cf;uniform float F,tm,wv,nt;
+  float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+  vec3 sky(vec3 d){float y=max(d.y,0.);vec3 a=mix(vec3(.80,.88,.92),vec3(.22,.48,.74),pow(min(y*1.7,1.),.55));float c=smoothstep(.45,.8,ns(d.xz/(y+.12)*1.1)*.65+ns(d.xz/(y+.12)*2.6)*.35);a=mix(a,vec3(.95,.97,.98),c*.55*smoothstep(.02,.2,y));
+   vec3 n=mix(vec3(.16,.20,.30),vec3(.015,.03,.08),pow(min(y*2.,1.),.5));return mix(a,n,nt);}
+  float ht(vec2 p){float w=0.;w+=ns(p*.55+vec2(tm*.5,tm*.7))*1.;w+=ns(p*1.25+vec2(-tm*.8,tm*.9))*.5;w+=ns(p*2.9+vec2(tm*1.3,-tm*.6))*.24;w+=ns(p*6.3-vec2(tm*1.1,tm))*.1;return w;}
+  void main(){vec2 u=(gl_FragCoord.xy-.5*R)/R.y;vec3 d=normalize(cf*F+cr*u.x+cu*u.y);if(d.y>-.0012){gl_FragColor=vec4(sky(d),1.);return;}
+   float t=cp.y/-d.y;vec3 p=cp+d*t;float fd=exp(-t*.011),am=(.10+.022*wv)*fd,e=.05+t*.004;float h=ht(p.xz);vec2 g=vec2(ht(p.xz+vec2(e,0.))-h,ht(p.xz+vec2(0.,e))-h)/e*am;
+   vec3 n=normalize(vec3(-g.x,1.,-g.y)),r=reflect(d,n);r.y=abs(r.y);float fr=.03+.97*pow(1.-max(dot(-d,n),0.),5.);
+   vec3 deep=mix(mix(vec3(.02,.17,.22),vec3(.05,.30,.34),h*.45),vec3(.008,.035,.065),nt);vec3 col=mix(deep,sky(r)*mix(.9,1.,nt),min(fr,.72));
+   vec3 L=normalize(vec3(.35,.42,-.6));col+=mix(vec3(1.,.95,.8),vec3(.9,.92,1.),nt)*pow(max(dot(r,L),0.),mix(220.,60.,nt))*mix(1.1,.35,nt);
+   col+=vec3(.7,.8,.85)*smoothstep(1.32,1.6,h+wv*.018)*.22*fd*(1.-nt*.6);
+   gl_FragColor=vec4(mix(col,sky(vec3(d.x,.01,d.z)),1.-exp(-t*.0022)),1.);}`));
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw 'link';gl.useProgram(p);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  U=Object.fromEntries(['R','cp','cr','cu','cf','F','tm','wv','nt'].map(n=>[n,gl.getUniformLocation(p,n)]));return true}catch(e){return false}};
+ return(w,h,K,tm,wv,nt)=>{if(ok===null)ok=init();if(!ok||gl.isContextLost())return null;if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);gl.uniform2f(U.R,w,h);for(const n of['cp','cr','cu','cf'])gl.uniform3fv(U[n],K[n]);gl.uniform1f(U.F,K.F);gl.uniform1f(U.tm,tm);gl.uniform1f(U.wv,wv);gl.uniform1f(U.nt,nt);gl.drawArrays(gl.TRIANGLES,0,3);return c}})();
+const v3={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm:a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]}};
+const at3=(t,Q)=>{const p=pos(t,Q);return[p[0]/MS,p[1]/MS]};
+const look=(cp,tg)=>{const cf=v3.nrm(v3.sub(tg,cp)),cr=v3.nrm(v3.cross(cf,[0,1,0]));return{cp,cf,cr,cu:v3.cross(cr,cf)}};
+const RGB={1:[240,244,246],2:[38,42,46],3:[222,38,48],4:[36,100,220],5:[252,208,30],6:[18,150,74]};
+const mid3=Q=>{let x=0,z=0,s=0;for(const o of[-24,-12,0,12,24])for(const t of shot.tr){const p=at3(t,Q+o),w=1/(1+t.rank*.3);x+=p[0]*w;z+=p[1]*w;s+=w}return[x/s,z/s]};
+function cam3(Q,as){const G=shot.G;
+ if(vmode==='chase'){const t=shot.tr.find(t=>t.no===foc)||shot.tr.find(t=>t.rank===1)||shot.tr[0];let dx=0,dz=0;for(const o of[-14,-7,0,7,14]){const a=at3(t,Q+o-9),b=at3(t,Q+o+9);dx+=b[0]-a[0];dz+=b[1]-a[1]}const l=Math.hypot(dx,dz)||1,p=at3(t,Q);dx/=l;dz/=l;return{...look([p[0]-dx*16.5,8,p[1]-dz*16.5],[p[0]+dx*13,.4,p[1]+dz*13]),F:as<1?.92:.8}}
+ // 中継: スタンドの上から、艇団を追って寄る
+ const m=mid3(Q),bk=Math.max(0,Math.min(1,(Q-D-90)/150)),K=look([G.m1+15-bk*16,20-bk*3,m[1]*.7+12-bk*4],[m[0],.8,m[1]]);let mx=.05,my=.04;for(const o of[-30,-15,0,15,30])for(const t of shot.tr){const w=t.rank>3?1-bk*.45:1,p=at3(t,Q+o),d=v3.sub([p[0],1,p[1]],K.cp),z=Math.max(4,v3.dot(d,K.cf));mx+=Math.max(0,w*Math.abs(v3.dot(d,K.cr)/z)-mx)*.6;my+=Math.max(0,Math.abs(v3.dot(d,K.cu)/z)-my)*.6}
+ K.F=Math.max(.55,Math.min(3.4,.43*as/mx,.29/my));return K}
+const PUFF=(()=>{let c;return()=>{if(c)return c;c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d'),r=x.createRadialGradient(24,24,1,24,24,24);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.45,'rgba(246,252,255,.55)');r.addColorStop(1,'rgba(235,248,255,0)');x.fillStyle=r;x.fillRect(0,0,48,48);return c}})();
+const hsh=n=>{const v=Math.sin(n)*43758.5453;return v-Math.floor(v)};
+function paint3(W,H,dp,Q){const G=shot.G,E=race().env,wv=E?Math.min(12,E.wv):2,cl=cards.find(c=>same(race(),c))?.close||'',nt=cl>='16:50'?1:0,K=cam3(Q,W/H),f=K.F*H,tm=T*13;
+ g.setTransform(dp,0,0,dp,0,0);const q=Math.min(1,1.15/dp)*dp,gc=GLV(Math.round(W*q),Math.round(H*q),K,tm,wv,nt);
+ if(gc)g.drawImage(gc,0,0,W,H);else{const hy=H/2+K.cf[1]/Math.hypot(K.cf[0],K.cf[2])*f,b=g.createLinearGradient(0,0,0,H);b.addColorStop(0,nt?'#071021':'#5f9cc8');b.addColorStop(Math.max(0,Math.min(.98,hy/H)),nt?'#202b40':'#cfe0ea');b.addColorStop(Math.max(0,Math.min(1,hy/H+.01)),'#2a6272');b.addColorStop(1,'#0a3340');g.fillStyle=b;g.fillRect(0,0,W,H)}
+ const cs=p=>{const d=v3.sub(p,K.cp);return[v3.dot(d,K.cr),v3.dot(d,K.cu),v3.dot(d,K.cf)]},pj=c=>[W/2+c[0]/c[2]*f,H/2-c[1]/c[2]*f],NZ=.4;
+ const poly=(ps,fill)=>{const c=ps.map(cs);let o=[];for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length];if(a[2]>NZ)o.push(a);if((a[2]>NZ)!==(b[2]>NZ)){const u=(NZ-a[2])/(b[2]-a[2]);o.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,NZ])}}if(o.length<3)return;o=o.map(pj);if(o.every(p=>p[0]<-40)||o.every(p=>p[0]>W+40)||o.every(p=>p[1]<-40)||o.every(p=>p[1]>H+40))return;g.fillStyle=fill;g.beginPath();o.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill()};
+ const wall=(x0,z0,x1,z1,y0,y1,c)=>poly([[x0,y0,z0],[x1,y0,z1],[x1,y1,z1],[x0,y1,z0]],c),lc=(d,n)=>nt?n:d;
+ // 景色: 対岸の建物と木、奥の岸、スタンド
+ const xb=-G.back,xs=G.m1,zN=-Math.min(95,Math.max(62,G.back*.8)),zS=250;
+ const far=[];for(let i=0;i<26;i++){const z=zS-i*14,h=5+hsh(i*7.3)*13;far.push([xb-26,z,xb-26,z-12,h,i])}for(let i=0;i<16;i++){const x=xb-20+i*14,h=5+hsh(i*3.1+9)*15;far.push([x,zN-24,x+12.5,zN-24,h,i+40])}
+ for(const[a,b,c,d,h,i]of far){wall(a,b,c,d,0,h,lc(i%3?'#8fa5b2':'#a3b3bb',i%3?'#141c2b':'#1a2334'));for(let y=2;y<h-1.5;y+=2.6)for(let u=.12;u<.85;u+=.22){const on=hsh(i*13+y*5+u*31)>.45,X=a+(c-a)*u,Z=b+(d-b)*u,X2=a+(c-a)*(u+.13),Z2=b+(d-b)*(u+.13);if(nt&&!on)continue;poly([[X,y,Z],[X2,y,Z2],[X2,y+1.2,Z2],[X,y+1.2,Z]],nt?'rgba(255,214,140,.75)':'rgba(70,98,116,.55)')}}
+ const tree=(x,z,r,i)=>{const c=cs([x,r*.8,z]);if(c[2]<3)return;const p=pj(c),s=r*f/c[2];if(p[0]<-s||p[0]>W+s)return;g.fillStyle=lc(i%2?'#4d6f58':'#3f624e','#0e1a19');g.beginPath();g.ellipse(p[0],p[1],s*1.15,s,0,0,7);g.fill()};
+ for(let i=0;i<44;i++)tree(xb-13,zS-i*8,2.6+hsh(i)*1.8,i);for(let i=0;i<34;i++)tree(xb-8+i*7,zN-12,2.6+hsh(i+77)*1.9,i);
+ const AD=['#1767c9','#e8eef1','#d9313c','#f3c22b','#148a52','#e8eef1'];
+ for(let i=0;i<22;i++){const z=zS-i*16;wall(xb,z,xb,z-16,0,1.1,lc('#9aa7ac','#3a444c'));wall(xb-.2,z-1,xb-.2,z-15,1.1,2.9,nt?`color-mix(in srgb,${AD[i%6]} 62%,#000)`:AD[i%6])}
+ for(let i=0,n=Math.ceil((xs-xb+40)/14);i<n;i++){const x=xb+i*14;wall(x,zN,x+14,zN,0,1.1,lc('#9aa7ac','#3a444c'));wall(x+1,zN-.2,x+13,zN-.2,1.1,2.9,nt?`color-mix(in srgb,${AD[(i+2)%6]} 62%,#000)`:AD[(i+2)%6])}
+ if(vmode!=='tv'){for(let i=0;i<20;i++){const z=zS-i*17;wall(xs,z,xs,z-17,0,1.5,lc(i%2?'#aab4b8':'#a0abb0','#39434b'))}
+  for(let r=0;r<9;r++){const x=xs+4+r*1.5,y=1.5+r*1.05;poly([[x,y,170],[x,y,-30],[x+1.5,y,-30],[x+1.5,y,170]],lc('#7d8a91','#2a333b'));wall(x,170,x,-30,y-1.05,y,lc('#93a0a6','#343e47'));for(let z=-26;z<168;z+=3.4){const h=hsh(r*91+z*3.7);if(h>.42)wall(x+.3,z,x+.3,z+1.1,y,y+1.1,['#c9493f','#3f6fb0','#e4e6e2','#39424a','#d6b04a'][Math.floor(h*50)%5])}}
+  wall(xs+18,170,xs+18,-30,9,22,lc('#c4d2d8','#1d2833'));wall(xs+17.9,166,xs+17.9,-26,12,19,lc('#5e87a0','rgba(255,226,160,.8)'));poly([[xs+4,24,172],[xs+4,24,-32],[xs+20,23,-32],[xs+20,23,172]],lc('#dfe7ea','#38434e'))}
+ // 水の上: スリット、引き波
+ const zs=D/MS,xp=-G.sw;for(let x=xp;x<xs;x+=3)poly([[x,.03,zs-.12],[x+1.6,.03,zs-.12],[x+1.6,.03,zs+.12],[x,.03,zs+.12]],'rgba(255,255,255,.8)');
+ for(const t of shot.tr){const N=34,st=5.5,P=[];for(let j=0;j<=N;j++)P.push(at3(t,Q-j*st-6));for(let j=N-1;j>=0;j--){const a=P[j+1],b=P[j],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.05)continue;const nx=-dz/l,nz=dx/l,w0=.7+j*.13,w1=.7+(j+1)*.13,u=1-j/N;
+   poly([[a[0]-nx*w1,.02,a[1]-nz*w1],[b[0]-nx*w0,.02,b[1]-nz*w0],[b[0]+nx*w0,.02,b[1]+nz*w0],[a[0]+nx*w1,.02,a[1]+nz*w1]],`rgba(232,247,250,${.2*u*u+.04*u})`);
+   for(const s of[-1,1])poly([[a[0]+s*nx*w1*1.45,.03,a[1]+s*nz*w1*1.45],[b[0]+s*nx*w0*1.45,.03,b[1]+s*nz*w0*1.45],[b[0]+s*nx*w0*1.2,.03,b[1]+s*nz*w0*1.2],[a[0]+s*nx*w1*1.2,.03,a[1]+s*nz*w1*1.2]],`rgba(255,255,255,${.5*u*u})`)}}
+ const it=[],add=(p,fn)=>{const c=cs(p);if(c[2]>.8)it.push([c[2],fn,c])};
+ // ブイ: 1マークとセンターポール
+ const lathe=(x,z,pr,cols)=>{const N=14;for(let k=0;k<pr.length-1;k++)for(let i=0;i<N;i++){const a=i/N*6.2832,b=(i+1)/N*6.2832,m=(a+b)/2;if((K.cp[0]-x)*Math.cos(m)+(K.cp[2]-z)*Math.sin(m)<0)continue;const s=(.72+.28*Math.cos(m-1))*(nt?.8:1),c=cols[k];poly([[x+Math.cos(a)*pr[k][0],pr[k][1],z+Math.sin(a)*pr[k][0]],[x+Math.cos(b)*pr[k][0],pr[k][1],z+Math.sin(b)*pr[k][0]],[x+Math.cos(b)*pr[k+1][0],pr[k+1][1],z+Math.sin(b)*pr[k+1][0]],[x+Math.cos(a)*pr[k+1][0],pr[k+1][1],z+Math.sin(a)*pr[k+1][0]]],`rgb(${c.map(v=>v*s|0)})`)}};
+ add([0,1,0],()=>lathe(0,0,[[1.35,-.1],[1.5,.5],[1.15,1.1],[.95,1.9],[.62,2.6],[.3,3.2],[.02,3.4]],[[255,106,31],[250,250,250],[255,106,31],[250,250,250],[255,106,31],[255,106,31]]));
+ add([xp,1,zs],()=>lathe(xp,zs,[[.5,-.1],[.45,1.2],[.4,2.4],[.35,3.6],[.02,3.8]],[[226,48,58],[250,250,250],[226,48,58],[226,48,58]]));
+ // 艇
+ const Lg=v3.nrm([.4,.8,-.35]),puff=PUFF();
+ for(const t of shot.tr){const p=at3(t,Q),a=at3(t,Q-5),b=at3(t,Q+5);let dx=b[0]-a[0],dz=b[1]-a[1];const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const a2=at3(t,Q-16),b2=at3(t,Q+16),h1=Math.atan2(p[1]-a2[1],p[0]-a2[0]),h2=Math.atan2(b2[1]-p[1],b2[0]-p[0]);let tw=h1-h2;tw=Math.atan2(Math.sin(tw),Math.cos(tw));const tn=Math.max(0,Math.min(1,tw/.35));
+  const roll=-tn*.2,pit=.05-tn*.03+Math.sin(tm*2.3+t.c*2)*.006*(1+wv*.35),hb=.06+Math.abs(Math.sin(tm*1.9+t.c))*.02*wv,cR=Math.cos(roll),sR=Math.sin(roll),sc=1.12;
+  // 船の座標(前u, 右v, 上h) → 世界
+  const w=(u,v,h)=>{u*=sc;v*=sc;h*=sc;const V=v*cR-h*sR,Y=v*sR+h*cR+u*pit+hb;return[p[0]+dx*u-dz*V,Y,p[1]+dz*u+dx*V]};
+  add([p[0],.8,p[1]],c=>{if(c[2]<(vmode==='chase'?5:2))return;const col=RGB[t.no],F=[],face=(pts,k,amb=0)=>{const q=pts.map(o=>w(...o)),n=v3.nrm(v3.cross(v3.sub(q[1],q[0]),v3.sub(q[2],q[0]))),s=(.5+amb+.5*Math.abs(v3.dot(n,Lg)))*(nt?.82:1);F.push([Math.max(...q.map(x=>cs(x)[2]))*.4+q.reduce((s,x)=>s+cs(x)[2],0)/q.length*.6,q,`rgb(${k.map(v=>Math.min(255,v*s)|0)})`])};
+   poly([[3.3,0],[1,1.5],[-3,1.3],[-3,-1.3],[1,-1.5]].map(o=>{const q=w(o[0],o[1],0);return[q[0]+.5,.04,q[2]+.3]}),'rgba(0,18,28,.38)');
+   const top=[[3.5,0,.95],[2.1,.62,.98],[.9,1.02,.9],[.1,1.32,.66],[-2.9,1.14,.56],[-2.9,-1.14,.56],[.1,-1.32,.66],[.9,-1.02,.9],[2.1,-.62,.98]],bt=[[2.9,0,.35],[1.8,.45,.1],[.8,.9,0],[0,1.2,0],[-2.9,1.05,0],[-2.9,-1.05,0],[0,-1.2,0],[.8,-.9,0],[1.8,-.45,.1]];
+   const box=(u0,u1,v0,v1,h0,h1,k,lean=0,la=0)=>{const P=(u,v,h)=>[u+(h-h0)*lean,v+(h-h0)*la,h];face([P(u0,v0,h1),P(u1,v0,h1),P(u1,v1,h1),P(u0,v1,h1)],k,.1);face([P(u1,v0,h0),P(u1,v1,h0),P(u1,v1,h1),P(u1,v0,h1)],k);face([P(u0,v0,h0),P(u0,v1,h0),P(u0,v1,h1),P(u0,v0,h1)],k);face([P(u0,v0,h0),P(u1,v0,h0),P(u1,v0,h1),P(u0,v0,h1)],k);face([P(u0,v1,h0),P(u1,v1,h0),P(u1,v1,h1),P(u0,v1,h1)],k)};
+   for(let i=0;i<9;i++){const j=(i+1)%9;face([top[i],top[j],bt[j],bt[i]],i%9===4?[60,64,68]:col.map(v=>v*.86+20))}
+   face(top,[246,248,249].map((v,i)=>t.no===1?v:v*.28+col[i]*.72),.12);const st=F.length;
+   box(.55,2,-.5,.5,.9,1.22,t.no===2?[70,76,82]:col,.0);face([[-2,.62,.72],[.5,.62,.94],[.5,-.62,.94],[-2,-.62,.72]],[34,38,42]);
+   box(-3.45,-2.85,-.3,.3,.35,1.42,[44,48,52]);box(-3.4,-2.9,-.24,.24,1.42,1.62,[196,60,44]);
+   // 選手。旋回中は立って内へ体を倒す
+   const up=tn*.38,ln=-tn*.55;box(-1.75,-.95,-.36,.36,.75,1.12+up,[38,42,48],.1,ln*.5);box(-1.45,-.75,-.36,.36,1.1+up,1.86+up*.8,t.no===2?[52,56,62]:col,.95-tn*.3,ln);
+   box(-.35,.55,-.46,-.32,1.18,1.34+up*.5,col.map(v=>v*.9),.1);box(-.35,.55,.32,.46,1.18,1.34+up*.5,col.map(v=>v*.9),.1);
+   const he=w(.1-tn*.25,ln*.9+(tn?-.12:0),2.08+up*.95),hc=cs(he),d0=F.slice(0,st).sort((a,b)=>b[0]-a[0]),d1=F.slice(st).sort((a,b)=>b[0]-a[0]);
+   for(const x of[...d0,...d1])poly(x[1],x[2]);
+   if(hc[2]>.5){const q=pj(hc),r=.37*sc*f/hc[2],k=g.createRadialGradient(q[0]-r*.3,q[1]-r*.4,r*.1,q[0],q[1],r);k.addColorStop(0,'#fff');k.addColorStop(1,nt?'#8f9ba3':'#b9c4ca');g.fillStyle=k;g.beginPath();g.arc(q[0],q[1],r,0,7);g.fill();const fw=v3.dot([dx,0,dz],K.cr);g.fillStyle=`rgb(${col})`;g.beginPath();g.ellipse(q[0],q[1]-r*.45,r*.72,r*.28,0,0,7);g.fill();if(v3.dot([dx,0,dz],K.cf)<.75){g.fillStyle='#1b2329';g.beginPath();g.ellipse(q[0]+fw*r*.45,q[1]+r*.12,r*.55,r*.3,0,0,7);g.fill()}}});
+  // しぶき
+  const pw=.75+tn*.8,sd=Math.floor(tm*9);for(let n=0;n<30;n++){const s=at3(t,Q-8.5-n*2.3),r1=hsh(n*17.3+t.c*71+sd*3.1),r2=hsh(n*9.7+t.c*37+sd*5.7),u=n/30,out=tn*(.4+r1)*2.2*u,Y=(.35+r2*1.5*Math.sin(Math.PI*Math.min(1,u*1.25+.12)))*pw,X=s[0]+(r1-.5)*(1.3+u*2.6)-dz*out,Z=s[1]+(r2-.5)*(1.3+u*2.6)+dx*out;add([X,Y,Z],c=>{if(c[2]<(vmode==='chase'?6.5:2))return;const q=pj(c),z=(.42+u*1.05)*pw*f/c[2];g.globalAlpha=(nt?.42:.55)*(1-u)*(1-u*.3);g.drawImage(puff,q[0]-z,q[1]-z,z*2,z*2);g.globalAlpha=1})}}
+ it.sort((a,b)=>b[0]-a[0]);for(const x of it)x[1](x[2]);
+ // 艇番と動きの名札
+ const pl=shot.tr.map(t=>{const p=at3(t,Q),c=cs([p[0],4.3,p[1]]);return{t,c,p:c[2]>5?pj(c):null}}).filter(x=>x.p).sort((a,b)=>a.p[0]-b.p[0]),put=[];
+ for(const x of pl){let[y0,y1]=[x.p[0],x.p[1]];while(put.some(o=>Math.abs(o[0]-y0)<22&&Math.abs(o[1]-y1)<22))y1-=8;put.push([y0,y1]);x.q=[y0,y1]}
+ for(const{t,q}of pl){g.fillStyle=COL[t.no];g.strokeStyle=t.no===2?'#9fb6bb':'rgba(0,0,0,.45)';g.lineWidth=1.2;g.beginPath();g.roundRect(q[0]-9.5,q[1]-9.5,19,19,4);g.fill();g.stroke();g.fillStyle=INK[t.no];g.font='900 14px '+FT;g.textAlign='center';g.textBaseline='middle';g.fillText(t.no,q[0],q[1]+.5);g.textBaseline='alphabetic'}
+ const tg=[];for(const{t,q}of pl)if(Q>-30&&Q<60){text(st2(t.st),q[0]+22,q[1]+5,'#fff',13)}else if(Q>D*.55&&Q<D+TL+20&&(t.c===shot.W||t.c===shot.A||t.path==='mz'&&shot.A>0&&Q>D-10)){g.font='900 14px '+FT;const nm=t.no+' '+t.aim,w=g.measureText(nm).width/2+3,x=Math.max(w+4,Math.min(W-w-4,q[0]));let y=q[1]-16;while(put.some(o=>o!==q&&Math.abs(o[0]-x)<w+10&&Math.abs(o[1]-y+5)<17)||tg.some(o=>Math.abs(o[0]-x)<w+o[2]&&Math.abs(o[1]-y)<17))y-=6;tg.push([x,y,w]);text(nm,x,y,t.c===shot.W?'#ffe14d':t.c===shot.A?'#ffb3a6':'#bff3ff',14)}
+ function text(s,x,y,c,z){g.font=`900 ${z}px ${FT}`;g.textAlign='center';g.lineWidth=3.6;g.lineJoin='round';g.strokeStyle='rgba(3,16,24,.85)';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)}}
+
+function windBox(){const E=race().env;if(!E)return;const u=envOf(E),L=Math.hypot(u.tail,u.cross);g.fillStyle='rgba(2,10,16,.72)';g.beginPath();g.roundRect(10,10,108,44,6);g.fill();g.fillStyle='#f3f8fb';g.font='700 13px '+FT;g.textAlign='left';g.fillText(windTx(E),40,29);g.fillText('波 '+E.wv+'cm',40,46);
+  if(L>.05){let a=Math.atan2(-u.cross/L,u.tail/L);if(vmode==='tv')a+=Math.PI/2;g.save();g.translate(25,32);g.rotate(a);g.strokeStyle='#22d2ff';g.lineWidth=2.6;g.beginPath();g.moveTo(0,10);g.lineTo(0,-10);g.moveTo(-5,-4);g.lineTo(0,-10);g.lineTo(5,-4);g.stroke();g.restore()}}
+function ui(Q){$('seek').value=T*1000;const ph=phOf(Q);if(ph!==lastPh){lastPh=ph;caption(ph)}}
+function paint(){if(!shot||!cv.clientWidth)return;const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(vmode==='top'?3:2,devicePixelRatio||1),pw=Math.round(w*dp),ph_=Math.round(h*dp);if(cv.width!==pw||cv.height!==ph_){cv.width=pw;cv.height=ph_}
+ if(vmode!=='top'){const Q=qAt(T);paint3(w,h,dp,Q);g.setTransform(dp,0,0,dp,0,0);windBox();ui(Q);return}
+ const k=Math.min(w/VW,h/VH)*dp;
  const G=shot.G,Q=qAt(T),C=cam(Q),z=C.z,E=race().env,wvh=E?Math.min(12,E.wv):2,wt=E?envOf(E).tail:0,txt=(s,x,y,col='#fff',sz=13,al='center')=>{g.font=`700 ${sz/z}px ${FT}`;g.textAlign=al;g.lineWidth=3.5/z;g.strokeStyle='rgba(3,16,24,.8)';g.lineJoin='round';g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y)};
- g.setTransform(k,0,0,k,0,0);const bg=g.createLinearGradient(0,0,250,VH);bg.addColorStop(0,'#0b5a78');bg.addColorStop(.55,'#063247');bg.addColorStop(1,'#041722');g.fillStyle=bg;g.fillRect(0,0,VW,VH);
- g.setTransform(k*z,0,0,k*z,k*(VW/2-C.x*z),k*(VH/2-C.y*z));
+ g.setTransform(1,0,0,1,0,0);const bg=g.createLinearGradient(0,0,pw*.6,ph_);bg.addColorStop(0,'#0b5a78');bg.addColorStop(.55,'#063247');bg.addColorStop(1,'#041722');g.fillStyle=bg;g.fillRect(0,0,pw,ph_);
+ g.setTransform(k*z,0,0,k*z,pw/2-C.x*z*k,ph_/2-C.y*z*k);
  const amp=2+wvh*.75;for(let i=0;i<120;i++){const x=(i*83)%470-260,y=((i*61+T*(60*(i%3+1))*(wt>0?-1:1))%820+820)%820-200;g.strokeStyle=`rgba(160,235,255,${.07+(i%4)*.035+wvh*.008})`;g.lineWidth=1.1+wvh*.07;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+8,y-amp,x+16,y);g.quadraticCurveTo(x+24,y+amp,x+32,y);g.stroke()}
  // 岸。スタンド側と対岸
  const xs=G.m1*MS,xb=-G.back*MS,bank=(x,d)=>{g.fillStyle='#3a4750';g.fillRect(d>0?x:x-200,-300,200,1000);g.fillStyle='#202b33';g.fillRect(d>0?x+6:x-206,-300,200,1000);g.strokeStyle='#b9c7ce';g.lineWidth=1.6;g.beginPath();g.moveTo(x,-300);g.lineTo(x,700);g.stroke();g.fillStyle='#ff6a1f';for(let y=-290;y<700;y+=40)g.fillRect(x-1.5,y,3,9)};
@@ -610,12 +715,9 @@ function paint(){if(!shot||!cv.clientWidth)return;const w=cv.clientWidth,dp=Math
   g.rotate(-a-Math.PI/2);g.fillStyle=INK[t.no];g.font='900 14px '+FT;g.textAlign='center';g.textBaseline='middle';g.fillText(t.no,0,1);g.textBaseline='alphabetic';g.restore()}
  const ps=shot.tr.map(t=>pos(t,Q)),tags=[];for(const t of shot.tr){const p=pos(t,Q);if(Q>-30&&Q<75)txt(st2(t.st),p[0],p[1]-22,'#fff',13);
   // 主役の艇だけ、動きの名前を出す。ほかの艇に重ならない場所を選ぶ
-  if(Q>D*.55&&Q<D+TL+20&&(t.c===shot.W||t.c===shot.A||t.path==='mz'&&shot.A>0&&Q>D-10)){g.font=`700 ${14/z}px ${FT}`;const hw=g.measureText(t.aim).width/2+3,cand=[[0,-26],[0,34],[hw+15,5],[-hw-15,5],[hw+8,-24],[-hw-8,-24],[0,-44],[0,50]],bad=([dx,dy])=>{let n=0;for(const u of ps)if(Math.abs(u[0]-p[0]-dx)<hw+9&&Math.abs(u[1]-p[1]-dy+5)<20)n++;for(const u of tags)if(Math.abs(u[0]-p[0]-dx)<hw+u[2]&&Math.abs(u[1]-p[1]-dy)<16)n+=2;if(p[0]+dx+hw>xs+30)n++;return n};
-   let b=t.tg??0,m=bad(cand[b]);if(m)cand.forEach((o,i)=>{const v=bad(o);if(v<m){m=v;b=i}});t.tg=b;const o=cand[b];tags.push([p[0]+o[0],p[1]+o[1],hw]);txt(t.aim,p[0]+o[0],p[1]+o[1],t.c===shot.W?'#ffe14d':t.c===shot.A?'#ffb3a6':'#bff3ff',14)}}
- g.setTransform(k,0,0,k,0,0);
- if(E){const u=envOf(E),L=Math.hypot(u.tail,u.cross);g.fillStyle='rgba(2,10,16,.72)';g.beginPath();g.roundRect(10,10,108,44,6);g.fill();g.fillStyle='#f3f8fb';g.font='700 13px '+FT;g.textAlign='left';g.fillText(windTx(E),40,29);g.fillText('波 '+E.wv+'cm',40,46);
-  if(L>.05){g.save();g.translate(25,32);g.rotate(Math.atan2(-u.cross/L,u.tail/L));g.strokeStyle='#22d2ff';g.lineWidth=2.6;g.beginPath();g.moveTo(0,10);g.lineTo(0,-10);g.moveTo(-5,-4);g.lineTo(0,-10);g.lineTo(5,-4);g.stroke();g.restore()}}
- $('seek').value=T*1000;const ph=phOf(Q);if(ph!==lastPh){lastPh=ph;caption(ph)}}
+  if(Q>D*.55&&Q<D+TL+20&&(t.c===shot.W||t.c===shot.A||t.path==='mz'&&shot.A>0&&Q>D-10)){g.font=`700 ${14/z}px ${FT}`;const hw=g.measureText(t.no+' '+t.aim).width/2+3,cand=[[0,-26],[0,34],[hw+15,5],[-hw-15,5],[hw+8,-24],[-hw-8,-24],[0,-44],[0,50]],bad=([dx,dy])=>{let n=0;for(const u of ps)if(Math.abs(u[0]-p[0]-dx)<hw+9&&Math.abs(u[1]-p[1]-dy+5)<20)n++;for(const u of tags)if(Math.abs(u[0]-p[0]-dx)<hw+u[2]&&Math.abs(u[1]-p[1]-dy)<16)n+=2;if(p[0]+dx+hw>xs+30)n++;return n};
+   let b=t.tg??0,m=bad(cand[b]);if(m)cand.forEach((o,i)=>{const v=bad(o);if(v<m){m=v;b=i}});t.tg=b;const o=cand[b];tags.push([p[0]+o[0],p[1]+o[1],hw]);txt(t.no+' '+t.aim,p[0]+o[0],p[1]+o[1],t.c===shot.W?'#ffe14d':t.c===shot.A?'#ffb3a6':'#bff3ff',14)}}
+ g.setTransform(dp,0,0,dp,0,0);windBox();ui(Q)}
 const STEP=(t,ph)=>{const s=shot.x.st,d=t.c?s[t.c-1]-s[t.c]:0;return ph===0?(t.c<3?'スローから起こす':t.c===3?'カドから助走をつける':'ダッシュで助走をつける'):ph===1?`ST${st2(t.st)}　${t.c===0?(s[0]-Math.min(...s)>.05?'少し遅れる':'遅れずに出る'):d>.04?'内の艇より前に出る':d<-.04?'内の艇より遅れる':'内の艇と横並び'}`:ph===2?t.s2:ph===3?t.s3:ph===4?(t.rank<3?'前の争いで立ち上がる':'後ろから立ち上がる'):`${t.rank+1}番手でバックへ`};
 function caption(ph){const{x,k,W,key,A,won,G}=shot,n=c=>(res.by[c]+1)+'号艇',f=x.st.indexOf(Math.min(...x.st));
  const s=[`内の3艇はスロー、外の3艇はダッシュで助走します。`+(G.sw>=12&&G.swTx?`1マークがスタンド側へ${G.swTx}寄っているので、内の艇は斜めに走ります。`:''),
@@ -624,7 +726,7 @@ function caption(ph){const{x,k,W,key,A,won,G}=shot,n=c=>(res.by[c]+1)+'号艇',f
   {nige:`${n(0)}が先に回って逃げます。`+(A>0?`${n(A)}の攻めは届きません。`:''),s2:`${n(0)}が外へふくらんだところを、${n(1)}が内から差します。`,m2:`${n(1)}が${n(0)}の外からかぶせてまくります。`,m3:`${n(2)}が内の2艇をまとめてまくります。`,ms:`${n(W)}が内へ絞りながら、まとめてまくります。`,mz:`${A>0?n(A)+'の攻めで空いたところに、':''}${n(W)}がまくり差しで入ります。`,s4:`${n(W)}が外から内へ切り込んで差します。`}[k],
   `${n(W)}が先頭で立ち上がり、${n(x.ord[1])}と${n(x.ord[2])}が追います。`,`バックで ${key} の隊形。決まり手は${KM[k]}です。`][ph];
  $('cap').textContent=s;document.querySelectorAll('[data-ph]').forEach((b,i)=>b.setAttribute('aria-pressed',i===ph));
- $('role').innerHTML=shot.tr.map(t=>`<li class="${t.c===W?'w':t.c===A?'a':''}">${chip(t.no)}<div><b>${t.aim}</b><span>${STEP(t,ph)}</span></div><em>${t.rank+1}着</em></li>`).join('');
+ $('role').innerHTML=shot.tr.map(t=>`<li data-f="${t.no}" class="${t.c===W?'w':t.c===A?'a':''}">${chip(t.no)}<div><b>${t.aim}</b><span>${STEP(t,ph)}</span></div><em>${t.rank+1}着</em></li>`).join('');
  const tc={nige:1,s2:2,s4:2,m2:3,m3:3,ms:3,mz:4}[k],F=FOLL[`${W+1}${tc}`];$('foll').textContent=F?`2026年に${W+1}コースの${KM[k]}が決まったのは${F[0].toLocaleString('ja-JP')}レース。2・3着に入った割合は、${F.slice(7).map((v,i)=>[v,i+1]).filter(v=>v[0]).sort((a,b)=>b[0]-a[0]).slice(0,4).map(v=>`${v[1]}コース${v[0]}%`).join('、')}の順でした。`:''}
 function frame(now){if(!run_)return;const dt=Math.min(60,now-last);last=now;T+=dt/($('slow').getAttribute('aria-pressed')==='true'?26000:11000);if(T>=1){T=1;stop()}paint();if(run_)requestAnimationFrame(frame)}
 function play(){T=0;go()}function go(){if(matchMedia('(prefers-reduced-motion:reduce)').matches){T=.55;paint();return}if(run_)return;run_=true;$('play').textContent='止める';last=performance.now();requestAnimationFrame(frame)}
@@ -633,8 +735,31 @@ $('play').onclick=()=>{if(run_)stop();else{if(T>=1)T=0;go()}};
 $('slow').onclick=e=>e.currentTarget.setAttribute('aria-pressed',e.currentTarget.getAttribute('aria-pressed')!=='true');
 $('seek').oninput=e=>{stop();T=e.target.value/1000;paint()};
 document.querySelectorAll('[data-ph]').forEach((b,i)=>b.onclick=()=>{stop();T=tAt(PHS[i][1]);paint()});
+const setView=v=>{vmode=v;try{localStorage.setItem('simview',v)}catch(e){}document.querySelectorAll('[data-vw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vw===v));$('sim').classList.toggle('t3',v!=='top');paint()};
+document.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>setView(b.dataset.vw));
+$('role').onclick=e=>{const l=e.target.closest('li');if(!l)return;foc=+l.dataset.f;setView('chase');$('cv').scrollIntoView({block:'center',behavior:'smooth'})};
+const full=on=>{$('sim').classList.toggle('full',on);document.documentElement.classList.toggle('lock',on);$('fs').textContent=on?'閉じる':'全画面';paint();if(on)play()};
+$('fs').onclick=()=>full(!$('sim').classList.contains('full'));addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sim').classList.contains('full'))full(false)});addEventListener('hashchange',()=>{if($('sim').classList.contains('full'))full(false)});setView(vmode);
 const ro=new ResizeObserver(()=>paint());ro.observe(cv);document.fonts?.ready.then(paint);
 
+/* 公式オッズの取り込み。表は1着の艇ごとに6列、2着4行ずつの20行 */
+const oddsURL=r=>`https://www.boatrace.jp/owpc/pc/race/odds3t?rno=${+r.rno}&jcd=${String(JN[r.venue]).padStart(2,0)}&hd=${r.date.replace(/-/g,'')}`;
+const OSEQ=(()=>{const a=[];for(let y=0;y<20;y++)for(let f=1;f<=6;f++){const s=[1,2,3,4,5,6].filter(z=>z!==f)[y>>2],t=[1,2,3,4,5,6].filter(z=>z!==f&&z!==s)[y%4];if(y%4===0)a.push({v:s,y,f});a.push({v:t,y,f:y%4?f:0});a.push({k:f+'-'+s+'-'+t,y})}return a})(),OKEY=OSEQ.filter(x=>x.k).map(x=>x.k);
+function readOdds(text){const T=String(text).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).split(/\s+/).filter(Boolean),st=OSEQ.flatMap((x,i)=>x.f===1?[i]:[]);let best={n:0,o:{}};
+ for(let i=0;i<T.length;i++)for(const s of st){if(T[i]!==String(OSEQ[s].v))continue;const o={};let n=0,hd=0,a=i,b=s;for(;a<T.length&&b<OSEQ.length;a++,b++){const e=OSEQ[b];if(e.k){if(/^\d{1,5}(\.\d)?$/.test(T[a])){o[e.k]=T[a];n++}else if(!/^(欠場|-+|0\.0)$/.test(T[a]))break}else if(T[a]!==String(e.v))break;if(e.y%4===0&&e.v)hd=1}if(hd&&n>best.n)best={n,o}}
+ return{...best,at:/(\d{1,2}:\d\d)/.exec((/オッズ更新時間[\s\S]{0,12}/.exec(text)||[''])[0])?.[1]||(/締切時オッズ/.test(text)?'締切':'')}}
+function useOdds(o,at){const r=own();r.odds={...r.odds,...o};r.oddsAt=at||hm();touch();calc()}
+function pasteOdds(text){const x=readOdds(text),r=race(),flat=String(text).replace(/\s/g,''),nm=r.boats.filter(b=>b.name&&flat.includes(b.name.replace(/\s/g,''))).length;
+ if(x.n<12){$('odm').textContent='3連単のオッズ表を読み取れませんでした。表の左上の「2」から右下までを選んでコピーしてください。';return}
+ if(/[ぁ-んァ-ヶ一-龠]{2}/.test(flat.slice(0,4000))&&flat.includes('オッズ')&&nm<3&&r.boats.some(b=>b.name)){$('odm').textContent='別のレースのオッズのようです。'+label(r)+'の表をコピーしてください。';return}
+ useOdds(x.o,x.at);$('odm').textContent=x.n>=100?'公式オッズを入れました。':x.n+'通りだけ入りました。残りは「約」のままです。'}
+$('odp').onclick=async()=>{try{pasteOdds(await navigator.clipboard.readText())}catch(e){$('odt').hidden=false;$('odt').focus();$('odm').textContent='下の欄を長押しして「ペースト」してください。'}};
+$('odt').oninput=e=>{if(e.target.value.length>60){pasteOdds(e.target.value);e.target.value=''}};
+// ワンタップ用ブックマーク: 公式のオッズ画面で押すと、表の数字を持ってこの画面へ戻る
+const BM="javascript:(()=>{const q=new URL(location.href).searchParams,o=[];document.querySelectorAll('tbody tr').forEach(r=>{const c=[...r.cells].map(x=>x.textContent.trim());if(c.length===18)c.forEach((v,i)=>i%3===2&&o.push(v));if(c.length===12)c.forEach((v,i)=>i%2&&o.push(v))});const m=/オッズ更新時間\\s*(\\d+:\\d+)/.exec(document.body.innerText);if(o.length!==120||!q.get('jcd')){alert('3連単オッズの画面で押してください');return}location.href='"+location.origin+location.pathname+"#o='+[q.get('jcd'),q.get('rno'),q.get('hd'),m?m[1]:'締切',...o].join('_')})()";
+$('odb').onclick=async()=>{try{await navigator.clipboard.writeText(BM);$('odm').textContent='コピーしました。下の手順で登録してください。'}catch(e){$('odt').hidden=false;$('odt').value=BM;$('odt').select()}};
+let pend=null;function hashOdds(){const m=/^#o=(.+)/.exec(location.hash);if(!m)return;const a=decodeURIComponent(m[1]).split('_');history.replaceState(null,'','#tenkai');if(a.length===124&&/^\d{2}$/.test(a[0])&&/^\d{8}$/.test(a[2]))pend={venue:JCD[+a[0]],rno:+a[1],date:a[2].replace(/(....)(..)(..)/,'$1-$2-$3'),at:/^\d+:\d+$/.test(a[3])?a[3]:'締切',o:Object.fromEntries(OKEY.map((k,i)=>[k,a[i+4]]).filter(x=>/^\d{1,5}(\.\d)?$/.test(x[1])))};applyPend()}
+function applyPend(){if(!pend)return;const p=pend,id=Object.keys(races).find(k=>!races[k].sample&&races[k].date===p.date&&races[k].venue===p.venue&&+races[k].rno===p.rno),c=cards.find(x=>x.date===p.date&&x.venue===p.venue&&x.rno===p.rno);if(!c&&!id)return;pend=null;if(c)openCard(c);else{cur=id}all();useOdds(p.o,p.at);location.hash='tenkai';$('odm').textContent='公式オッズを入れました。'}
 /* 買い目 */
 const list=()=>vw.list.slice(0,+$('cnt').value);
 function plan(){const r=race(),off=new Set(r.picks||[]),on=list().filter(x=>!off.has(scn+x.k)),bud=Math.floor((pn($('bud').value)||0)/100),real=on.map(x=>pn(r.odds?.[x.k])),od=on.map((x,i)=>real[i]||x.h/100||null),full=on.length&&od.every(o=>o>0);
@@ -645,7 +770,7 @@ function drawBets(){if(!vw)return;const r=race(),off=new Set(r.picks||[]);$('bet
  $('bets').innerHTML=list().map(x=>`<div class="bet"><input type="checkbox" id="c${x.k}" data-c="${x.k}" ${off.has(scn+x.k)?'':'checked'} aria-label="${x.k}を買う"><div class="n">${x.k.split('-').map(chip).join('')}<small id="s${x.k}"></small></div><input class="o" id="o${x.k}" data-o="${x.k}" inputmode="decimal" placeholder="${x.h?'約'+Math.round(x.h/100):'オッズ'}" value="${esc(r.odds?.[x.k])}" aria-label="${x.k}のオッズ"><span class="y" id="y${x.k}"></span></div>`).join('');figs()}
 function figs(){const p=plan(),r=race();for(const x of list()){$('y'+x.k).textContent=p.yen[x.k]?yen(p.yen[x.k]):'—';const o=pn(r.odds?.[x.k]);$('s'+x.k).textContent='確率 '+pc(x.pa)+(x.h?'・目安 '+man(x.h):'')+(o?'・期待値 '+(x.pa*o).toFixed(2):'')}
  const hit=p.on.reduce((a,x)=>a+x.pa,0);$('betf').innerHTML=`<div><b>${p.on.length}点</b><span>買い目</span></div><div><b>${pc(hit)}</b><span>当たる確率</span></div><div><b>${p.syn?p.syn.toFixed(2)+'倍':'—'}</b><span>合成オッズ${p.est?'（目安）':''}</span></div>`;
- const j=JN[r.venue];$('oddl').hidden=!j||r.sample;if(j)$('oddl').href=`https://www.boatrace.jp/owpc/pc/race/odds3t?rno=${+r.rno}&jcd=${String(j).padStart(2,0)}&hd=${r.date.replace(/-/g,'')}`}
+ const j=JN[r.venue];$('oddl').hidden=!j||r.sample;if(j)$('oddl').href=oddsURL(r)}
 $('bets').addEventListener('input',e=>{const d=e.target.dataset,r=own();if(d.o)(r.odds??={})[d.o]=e.target.value;if(d.c){const s=new Set(r.picks||[]);e.target.checked?s.delete(scn+d.c):s.add(scn+d.c);r.picks=[...s]}touch();figs()});
 $('bud').oninput=figs;$('cnt').onchange=drawBets;
 $('save').onclick=()=>{const p=plan(),r=race();const b=Object.fromEntries(Object.entries(p.yen).filter(([,v])=>v>0));if(!Object.keys(b).length){$('saved').textContent='買い目を選んで、予算を入れてください。';return}
@@ -668,7 +793,7 @@ $('logs').addEventListener('input',e=>{const w=e.target.closest('.lg');if(!w||!e
 $('logs').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='本当に消す';return}rm('logs',b.closest('.lg').dataset.id);drawLog()});
 
 function all(){drawPick();drawCards();drawForm();calc();drawLog()}
-function tab(){const V=['races','tenkai','data','bets','log'],h=V.find(x=>'#'+x===location.hash)||'races';for(const x of V)$('v-'+x).hidden=x!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h!=='tenkai')stop();paint()}
+function tab(){hashOdds();const V=['races','tenkai','data','bets','log'],h=V.find(x=>'#'+x===location.hash)||'races';for(const x of V)$('v-'+x).hidden=x!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(h!=='tenkai')stop();paint()}
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
 const start=d=>{if(d?.races){races={...d.races,sample};logs=d.logs||{};cur=d.cur||cur;scn=d.scn||scn;(d.dirty||[]).forEach(k=>dirty.add(k));boot.done=1}all();tab();boot()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,logs,cur,scn,dirty:[...dirty]}));hot?.ready?hot.ready(start):start(hot?.data);
