@@ -668,7 +668,8 @@ function story(it,sh=trOf(it)){const r=race(),p=pr,x=sh.x,G=geoOf(r.venue),ro=ro
  const pth=c=>ro.L[c].path,rk=c=>lg.rk[B(c)],names=v=>v.map(c=>B(c)+1).join('・')+'号艇',gapT=all.filter(c=>c&&['sashi','mz','second','mark'].includes(pth(c)));
  const iG=Math.round((D+140+P0)/DQ),btw=(c,no)=>{const me=sh.tr.find(t=>t.c===c);if(!me)return'';const o=sh.tr.filter(t=>t!==me&&t.no!==no&&Math.abs(t.q[iG]-me.q[iG])<110),a=o.filter(t=>t.r[iG]<me.r[iG]).sort((u,v)=>v.r[iG]-u.r[iG])[0],b=o.filter(t=>t.r[iG]>me.r[iG]).sort((u,v)=>u.r[iG]-v.r[iG])[0];return a&&b?[a.no,b.no].sort().join('と')+'号艇の間':b&&!a?'空いた最内':''};
  const ld=c=>c>1&&ok(c)&&ok(c-1)?l1(c,c-1):0,press=c=>c>0&&c<5&&c!==W&&c!==A&&c+1!==W&&c+1!==A&&ld(c+1)>=.9?`${n(c+1)}にのぞかれて窮屈になり、`:'';
- const mv=c=>{const q=pth(c),bf=gapT.filter(z=>z<c),g=btw(c,ro.L[c].aim==='まくって差す'?B(c-1)+1:0);if(ro.L[c].aim==='まくって差す')return`${n(c-1)}より${tei(ld(c))}前に出て、${n(c-1)}をまくる。そこから${g?`${g}を差す。`:'内へ切り込んで差す。'}`;return press(c)+{
+ const sq=k==='mz'&&W>=2&&ok(W-1)&&l1(W,W-1)>=.6;
+ const mv=c=>{const q=pth(c),bf=gapT.filter(z=>z<c),g=btw(c,ro.L[c].aim==='まくって差す'?B(c-1)+1:0);if(ro.L[c].aim==='まくって差す')return`${n(c-1)}より${tei(ld(c))}前に出て、${n(c-1)}をまくる。そこから${g?`${g}を差す。`:'内へ切り込んで差す。'}`;if(sq&&c===W)return`${n(W-1)}より${tei(l1(W,W-1))}前に出て、内の艇を絞る。${n(0)}を先に回らせてから、${g&&g!=='空いた最内'?`${g}へ`:'その内へ'}まくり差し。`;if(sq&&c===W+1&&ro.L[c].aim==='ついていく')return`${n(W)}が絞って内の艇が下がるので、そのすぐ後ろについていき、続いて差す。`;return press(c)+{
   nige:'先に1マークを回って逃げる。',swept:`${n(W)}に前をふさがれる。引き波の中で、内に残って粘る。`,flow:`先に回りにいくが、${flowW}外へふくらむ。`,
   makuri:`${inn.length>1?names(inn):n(0)}の前をふさいで、まくる。`,
   makuriF:l0(c,0)>.3&&e(c)<e(0)-.004?'スタートは届くが、そこから伸びが足りず、まくりきれない。外へ流れる。':l1(c,0)>.4?'前をのぞいて攻めるが、内の艇に合わされて外へ流れる。':'攻めにいくが、前に出きれず外へ流れる。',
@@ -711,6 +712,8 @@ function roles(x,r,G){const lg=legs(r,pr),on_=c=>lg.on.includes(res.by[c]),ovr=c
    return S('合わせて止める','squeeze',`${nm(A)}に外から絞られる`,rank[c]<3?'引いて、内の差しに切りかえる':'行き場がなくなり下がる')}
   if(A>0&&c===A+1)return S('続いて差す','mark',`${nm(A)}のすぐ後ろにつく`,`${nm(A)}が空けた内へ差す`);
   if(A>0&&c===A+2&&!(k==='mz'&&W<c))return S('まくり差し','mz',`${nm(A)}が攻めるのを見て握る`,G.narrow?'すき間へ切り込む。狭いので詰まりやすい':`${nm(A)}の内のすき間へ切り込む`);
+  // まくり差しの艇が内を絞ると、そのすぐ外の艇は後ろについていける
+  if(k==='mz'&&W>=2&&c===W+1&&on_(W-1)&&((x.st[W-1]-x.st[W])+(lg.e[res.by[W]]-lg.e[res.by[W-1]]))*MPS>=.6)return S('ついていく','mark',`${nm(W)}が内を絞るのについていく`,`${nm(W)}のすぐあとを差す`);
   // すぐ内の艇より前に出た艇は、その艇をまくってから差し場へ入る
   if(c>2&&ovr(c)&&!(A>0&&c<A)&&!(k==='mz'&&W===c-1))return S('まくって差す','mz',`${nm(c-1)}より前に出る`,`${nm(c-1)}をまくって差す`);
   if(c===5)return sty==='m'&&A<0?S('大外を握る','outer','全速で外を回る','外を回ってついていく'):S('最内差し','inner','いちばん外から待つ','開いた内をまっすぐ突く');
@@ -1054,7 +1057,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,logs,cur,scn,dirty:[...
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='e114b3a45e'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='56ee640be0'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
