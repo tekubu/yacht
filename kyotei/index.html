@@ -49,9 +49,9 @@ header{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 
 <p id="omsg" class="mut" aria-live="polite">今日のレースを読み込んでいます</p>
 <h2 style="margin-top:18px">場ごとの次のレース</h2><div id="nxt"></div>
 <h2>荒れそうなレース</h2><p class="mut">展開を読んで、その展開で来る組が高配当になったレースです。8点の目安が5,000円以上で「穴狙い」、1万円以上で「万舟狙い」です。</p><div id="big"></div>
-<details><summary>どうやって読んでる？</summary><ol class="hw"><li>選手のST、展示ST、F、風から、本番のスタートを出します。</li><li>モーターの伸びと展示タイムを足して、1マークまでの並びを出します。スタートのばらつきも入れて60通り試します。</li><li>その並びで、誰がどの決まり手で勝つかを出します。1コースが勝つ見込みが半分を切ったら、ありそうな形の中から、ふだんより一番起きやすくなっているものを選びます。</li><li>その展開で2・3着に来やすい組を買い目にします。配当を見るのは最後です。</li></ol><p>8〜12月の22,164レースで試すと、逃げ以外と読んだレースで1コースが負けたのは63%、逃げと読んだレースでは32%でした。穴・万舟狙いになった1,013レースは、的中9.9%、回収率94%です。</p></details>
+<details><summary>どうやって読んでる？</summary><ol class="hw"><li>選手のST、展示ST、F、風から、本番のスタートを出します。</li><li>モーターの伸びと展示タイムを足して、1マークまでの並びを出します。スタートのばらつきも入れて60通り試します。</li><li>その並びで、誰がどの決まり手で勝つかを出します。1コースが勝つ見込みが半分を切ったら、ありそうな形の中から、ふだんより一番起きやすくなっているものを選びます。</li><li>その展開で2・3着に来やすい組を買い目にします。配当を見るのは最後です。</li></ol><p>8〜12月の22,164レースで試すと、逃げ以外と読んだレースで1コースが負けたのは65%、逃げと読んだレースでは33%でした。穴・万舟狙いになった896レースは、的中10.8%、回収率110%です。ただ的中は97本だけで、たまたまの上振れも入っています。全部のレースでは回収率84%で、買い続けると減る計算です。</p></details>
 <div id="hoth" hidden><h2>合成オッズが美味しい順</h2></div><div id="hot"></div>
-<h2>今日の予想の結果</h2><p class="mut">1点100円で全部買った場合です。アプリを開いていなかったレースも、同じ計算で予想を出して数えています。</p><div id="hits"></div>
+<h2>今日の予想の結果</h2><p class="mut">1点100円で全部買った場合です。アプリを開いていなかったレースも、同じ計算で予想を出して数えています。</p><div id="hits"></div><p class="mut" id="lnm"></p>
 <h2>場から選ぶ</h2><div id="ov" role="group" aria-label="場"></div><div id="or"></div>
 <details style="margin-top:20px"><summary>今日のレースが出ないとき</summary>
 <p class="mut">公式の番組表ファイルを自分で読み込めます。</p>
@@ -85,7 +85,7 @@ header{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 
 @media(orientation:landscape) and (max-height:520px){#sim.full .ph,#sim.full #seek{display:none}#sim.full #cap{min-height:0;margin:4px 0}#sim.full .vw{position:absolute;right:16px;top:14px;width:270px;z-index:1;opacity:.85}#sim.full{padding-inline:max(10px,env(safe-area-inset-left))}}
 #role{list-style:none;margin:0;padding:0}#role li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line)}#role b{display:block;line-height:1.35}#role span span,#role div span{display:block;font-size:14px;line-height:1.4;color:var(--mut)}#role em{font:italic 800 20px/1 var(--num)}#role .w{background:linear-gradient(90deg,rgba(255,225,77,.16),transparent)}#role .w b{color:#ffe14d}#role .a{background:linear-gradient(90deg,rgba(255,74,52,.18),transparent)}.ph [aria-pressed=true]{background:var(--cy);color:#04141c;border-color:var(--cy)}.vf.g3{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));margin-top:8px}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.exr{display:grid;grid-template-columns:56px repeat(6,minmax(0,1fr));gap:4px;align-items:center;text-align:center;padding:4px 0}.exr>span:first-child{text-align:left;font-size:14px;color:var(--mut)}.exr .b{width:100%}.exr b{font:600 19px/1.2 var(--num)}.exr b.hi{color:var(--cy)}#exb{padding:10px 12px}#exb .exr b{font-size:17px}#exb .lp b{font-size:15px}#dat{margin:20px 0}#dat>h2{margin:0 0 8px}.exr b.ng{color:var(--or)}.exr.sp{border-top:1px solid var(--line);margin-top:4px;padding-top:9px}#rinfo h3{margin:18px 0 4px}#v-data{margin-top:12px}
+.exr{display:grid;grid-template-columns:56px repeat(6,minmax(0,1fr));gap:4px;align-items:center;text-align:center;padding:4px 0}.exr>span:first-child{text-align:left;font-size:14px;color:var(--mut)}.exr .b{width:100%}.exr b{font:600 19px/1.2 var(--num)}.exr b.hi{color:var(--cy)}#zb,#act{margin:14px 0}#zb{border-color:#6b4bd6;background:linear-gradient(170deg,#1c1440,#0a0d1a 75%)}#zb h2,#act h2{margin:0 0 8px;font-size:21px}#zb .stl,#act .stl{list-style:none;padding:0;margin:8px 0 12px}#zb .stl li,#act .stl li{border-left:2px solid #6b4bd6;padding:0 0 12px 14px;margin-left:5px;line-height:1.7}#act .stl li{border-color:#2c5a72}#zb ol.zp{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.zp li{display:flex;align-items:center;gap:3px;padding:6px 4px;border-bottom:1px solid #3b2f78}#zb .zp .b{width:24px;height:24px;font-size:18px}#zb .sbh span{display:block}.zp li b{margin-left:auto;font:600 17px/1 var(--num);white-space:nowrap}.zp li.won{background:var(--cy);color:#00161f;border-radius:4px}#zb .sbh{margin:0 0 6px}.zt{color:#b9a5ff;font-weight:700;font-style:normal}#exb{padding:10px 12px}#exb .exr b{font-size:17px}#exb .lp b{font-size:15px}#dat{margin:20px 0}#dat>h2{margin:0 0 8px}.exr b.ng{color:var(--or)}.exr.sp{border-top:1px solid var(--line);margin-top:4px;padding-top:9px}#rinfo h3{margin:18px 0 4px}#v-data{margin-top:12px}
 .bar{display:grid;grid-template-columns:28px minmax(0,1fr) 58px;gap:10px;align-items:center;margin:7px 0}.bar i{display:block;height:20px;background:linear-gradient(90deg,#0b7fa6,var(--cy))}.bar b{text-align:right;font:italic 800 21px/1 var(--num)}.bar span.t{background:var(--pan2);transform:skewX(-14deg);overflow:hidden}
 #tri li{display:flex;align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid var(--line)}#tri{list-style:none;padding:0;margin:0}#tri b{margin-left:auto}
 .vf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.vf div{background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:8px}.vf span{display:block;font-size:13px;line-height:1.35;color:var(--mut)}.vf b{display:block;font:italic 800 30px/1.15 var(--num)}.vf b i{font-size:17px}
@@ -94,6 +94,8 @@ header{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 
 </style>
 <div id="wait" hidden><p id="waitt"></p><a id="waita" target="_blank" rel="noopener">公式の展示を開く</a></div>
 <div id="mainp" class="pan"></div>
+<section id="act" class="pan" hidden></section>
+<section id="zb" class="pan" hidden></section>
 <section id="dat"><h2>データ</h2><div id="exb" class="pan"></div><p id="exn" class="mut" hidden>展示の数字はまだ届いていません。届くと自動で入ります。急ぐときは下の「公式の展示を開く」から入れられます。</p><div id="rinfo"></div>
 <details id="v-data"><summary>数字を直す・足す</summary>
 <style>
@@ -282,7 +284,7 @@ const CI={};PERM.forEach((p,i)=>CI[p[0]*36+p[1]*6+p[2]]=i);
 const phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-d:d};
 // rows: 艇番順の6艇 {c:進入,win,st,mo2,F,ex,et,tilt,cl:級(1〜4),cst,n,mk,w1,sz:差し・まくり差し勝ち,mT,mR,add} 欠けは null
 // env: {tail:追い風+/向かい風-, cross:横風, ws:風速, wv:波高cm} 風は5m、波は5cmを1とする
-function score(rows,stadium,env={}){
+function score(rows,stadium,env={},adj=null){
  const z=k=>{const v=rows.map(r=>r[k]),o=v.filter(x=>x!=null);if(!o.length)return v.map(()=>0);const m=o.reduce((a,b)=>a+b)/o.length;return v.map(x=>x==null?0:x-m)};
  const base=[0,.557,.139,.128,.093,.054,.018],C=rows.map(r=>r.c),by=[];rows.forEach((r,i)=>by[r.c-1]=i);
  const inn=[],thr=[];for(let k=0;k<6;k++){const me=rows[by[k]].cst;inn[by[k]]=k?(Math.min(...by.slice(0,k).map(i=>rows[i].cst))-me)*10:0;thr[by[k]]=k<5?(me-Math.min(...by.slice(k+1).map(i=>rows[i].cst)))*10:0}
@@ -301,17 +303,23 @@ function score(rows,stadium,env={}){
   const mu=rows.map(r=>{const c1=r.cst??M6.cm,av=r.st??c1,ex=r.ex??.1,b=M6.st;return b[r.c-1]+b[6]*c1+b[7]*av+b[8]*ex+b[9]*Math.abs(ex)+b[10]*(r.F||0)+b[11]*ev[0]+b[12]*ev[2]+b[13]*ev[3]});
   const feat=S=>{const v=by.map(i=>S[i]),l=by.map(i=>S[i]-leg[i]),m=v.reduce((a,b)=>a+b)/6,f=[];for(let k=0;k<6;k++){const q=[(v[k]-m)*10,0,0,0,0,0,0];if(k){q[1]=(Math.min(...v.slice(0,k))-v[k])*10;q[2]=Math.max(v[k-1]-v[k]-.03,0)*10;q[3]=Math.max(Math.min(...l.slice(0,k))-l[k],0)*10}if(k<5){q[4]=(v[k]-Math.min(...v.slice(k+1)))*10;q[5]=Math.max(v[k]-v[k+1]-.03,0)*10;q[6]=Math.max(l[k]-Math.min(...l.slice(k+1)),0)*10}f[by[k]]=q}return f};
   const s0=rows.map((r,i)=>(r.c>1?M6.b1[r.c-2]:0)+M6.b1[5+(stadium-1)*6+r.c-1]+EN(M6.b1,149,r.c)+dot(M6.b1,169,g6[i])+ad[i]),NB=40;
-  const SQ=rows.map(()=>[0,0,0]),SS=rows.map(()=>[0,1,2].map(()=>[0,0,0,0,0,0])),nR=M6.rs.length/6;
+  const SQ=rows.map(()=>[0,0,0]),SS=rows.map(()=>[0,1,2].map(()=>[0,0,0,0,0,0])),nR=M6.rs.length/6,Z=rows.map(()=>({p:0,w:[0,0,0],n:0,S:[0,0,0,0,0,0]}));
   for(let n=0;n<nR;n++){const S=mu.map((m,i)=>Math.max(0,Math.min(.5,m+M6.rs[n*6+rows[i].c-1]))),f=feat(S),p=sm(s0.map((u,i)=>u+dot(M6.b1,169+K,f[i])));
    rows.forEach((r,i)=>{let q=[1,0,0];if(r.c>1){const w=r.mk+(r.sz||0),x=[(r.mk+.6)/(w+1.4)-.45,f[i][1],f[i][2],f[i][3],mT[i],et[i],r.c>=3?r.tilt||0:0,ev[0],ev[2],win[i],f[one][0]];q=sm([0,1,2].map(t=>t===2&&r.c===2?-1e9:M6.bk[t*NB+r.c-2]+dot(M6.bk,t*NB+5,x)+M6.bk[t*NB+16+stadium-1]))}
-    for(let t=0;t<3;t++){const w=p[i]*q[t];SQ[i][t]+=w/nR;for(let j=0;j<6;j++)SS[i][t][j]+=w*S[j]/nR}})}
+    for(let t=0;t<3;t++){const w=p[i]*q[t];SQ[i][t]+=w/nR;for(let j=0;j<6;j++)SS[i][t][j]+=w*S[j]/nR}
+    // 絞り: 4〜6コースの艇が、すぐ内の艇より0.05秒以上前に出て、内へ寄せていける並び
+    if(r.c>=4&&S[by[r.c-2]]-S[i]>=.05){const z=Z[i];z.p+=1/nR;z.n+=p[one]/nR;for(let t=0;t<3;t++)z.w[t]+=p[i]*q[t]/nR;for(let j=0;j<6;j++)z.S[j]+=S[j]/nR}})}
   for(let a=0;a<6;a++)for(let t=0;t<3;t++)SS[a][t]=SS[a][t].map(v=>v/Math.max(SQ[a][t],1e-12));
   const e2=rows.map((r,i)=>EN(M6.b2,96,r.c)+dot(M6.b2,116,g6[i])+ad[i]*.7),e3=rows.map((r,i)=>EN(M6.b3,132,r.c)+dot(M6.b3,152,g6[i])+ad[i]*.5),C6=[0,1,2].map(()=>new Array(120).fill(0));
   for(let a=0;a<6;a++)for(let t=0;t<3;t++){if(C[a]===1&&t||C[a]===2&&t===2)continue;const s=C[a]===1?0:1+(C[a]-2)*3+t,f=feat(SS[a][t].map(v=>Math.max(0,Math.min(.5,v)))),d2=f.map(x=>dot(M6.b2,116+K,x)),d3=f.map(x=>dot(M6.b3,152+K,x)),p2=sm(rows.map((r,i)=>i===a?-1e9:M6.b2[s*6+r.c-1]+e2[i]+d2[i]));
    for(let b=0;b<6;b++){if(b===a)continue;const p3=sm(rows.map((r,i)=>i===a||i===b?-1e9:M6.b3[s*6+r.c-1]+M6.b3[96+(C[b]-1)*6+r.c-1]+e3[i]+d3[i]));for(let c=0;c<6;c++)if(c!==a&&c!==b)C6[t][CI[a*36+b*6+c]]=p2[b]*p3[c]}}
-  return{mu,SQ,SS,C6}})();
+  const Zz=Z.map((z,a)=>{if(!z.p)return null;const S=z.S.map(v=>v/z.p),f=feat(S),d2=f.map(x=>dot(M6.b2,116+K,x)),d3=f.map(x=>dot(M6.b3,152+K,x)),q=new Array(120).fill(0);
+   for(const t of[1,2]){const s=1+(C[a]-2)*3+t,p2=sm(rows.map((r,i)=>i===a?-1e9:M6.b2[s*6+r.c-1]+e2[i]+d2[i]));for(let b=0;b<6;b++){if(b===a)continue;const p3=sm(rows.map((r,i)=>i===a||i===b?-1e9:M6.b3[s*6+r.c-1]+M6.b3[96+(C[b]-1)*6+r.c-1]+e3[i]+d3[i]));for(let c=0;c<6;c++)if(c!==a&&c!==b)q[CI[a*36+b*6+c]]+=z.w[t]/z.p*p2[b]*p3[c]}}
+   return{p:z.p,w:z.w.map(v=>v/z.p),n:z.n/z.p,S,q}});
+  return{mu,SQ,SS,C6,Z:Zz}})();
  // これまでの計算と半分ずつ合わせる
  const sb=rows.map((_,a)=>[0,1,2].map(t=>(p1[a]*Q[a][t]+S6.SQ[a][t])/2)),J=[0,1,2].map(t=>PERM.map((k,i)=>(p1[k[0]]*Q[k[0]][t]*Cd[t][i]+S6.SQ[k[0]][t]*S6.C6[t][i])/2));
+ const ln=adj?adj(sb,J,C):null;
  PERM.forEach((k,i)=>{T[i]=J[0][i]+J[1][i]+J[2][i]});const P1=sb.map(v=>v[0]+v[1]+v[2]),QB=sb.map((v,a)=>v.map(x=>x/P1[a])),CB=[0,1,2].map(t=>PERM.map((k,i)=>sb[k[0]][t]>1e-9?J[t][i]/sb[k[0]][t]:0));
  // ふだんの同じコース・決まり手とくらべて何倍起きやすいか
  const lift=sb.map((v,a)=>v.map((x,t)=>M6.base[(C[a]-1)*3+t]?x/M6.base[(C[a]-1)*3+t]:0));
@@ -319,9 +327,36 @@ function score(rows,stadium,env={}){
  const H=PERM.map((k,i)=>{const lp=Math.log(Math.max(1e-6,T[i]));let s=B[CI[(C[k[0]]-1)*36+(C[k[1]]-1)*6+C[k[2]]-1]]+B[120]*lp+B[121]*lp*lp;for(let j=0;j<3;j++)s+=dot(B,122+10*j,fe[k[j]]);return Math.exp(s+dot(B,152,f1))});
  // 1着の計算の内訳。各項目の大きさ（自然対数）
  const parts=rows.map((r,i)=>{const b=j=>MD.b1[169+j]*G[i][j];const cb=MD.b1[178]*base[r.c]*3;return{course:cb+(r.c>1?MD.b1[r.c-2]:0)+MD.b1[5+(stadium-1)*6+r.c-1],env:EN(MD.b1,149,r.c),racer:b(0)+b(9)-cb+b(14),st:b(1)+b(3)+b(4)+b(7)+b(12)+b(13),tenji:b(5),motor:b(2)+b(10)+b(11),makuri:b(8)+b(6)+b(15),own:ad[i]}});
- return{p1:P1,T,H,parts,Q:QB,Cd:CB,lift,ST:S6.SS,mu:S6.mu,_6:S6}}
+ return{p1:P1,T,H,parts,Q:QB,Cd:CB,lift,ST:S6.SS,mu:S6.mu,_6:S6,sb,J,Z:S6.Z,ln,C}}
 // 会場の特徴（2026年4〜12月の実績）: [レース数, 1コース1着%, まくり%, 差し・まくり差し%, 万舟%, 平均波高cm]
 const VS={"桐生": [1696, 51.5, 18.5, 26.2, 18.1, 2.1], "戸田": [1653, 40.8, 28.4, 25.2, 18.4, 1.2], "江戸川": [1472, 45.7, 22.8, 23.8, 18.4, 6.0], "平和島": [1459, 43.5, 19.7, 31.0, 17.8, 3.1], "多摩川": [1657, 55.1, 16.5, 23.4, 15.9, 2.0], "浜名湖": [1682, 54.6, 14.1, 26.1, 16.7, 1.7], "蒲郡": [1623, 56.9, 16.9, 22.7, 15.6, 0.9], "常滑": [1961, 60.0, 15.7, 20.0, 14.6, 1.3], "津": [1891, 57.3, 13.0, 25.4, 15.9, 1.8], "三国": [1710, 51.5, 15.4, 28.8, 19.1, 3.0], "びわこ": [1756, 55.3, 14.9, 26.0, 16.2, 2.7], "住之江": [1603, 57.6, 14.5, 24.1, 16.2, 1.1], "尼崎": [1939, 59.8, 12.1, 24.1, 14.0, 0.8], "鳴門": [1596, 50.4, 18.4, 27.1, 17.3, 2.6], "丸亀": [1656, 55.6, 11.6, 28.7, 16.7, 2.2], "児島": [1684, 52.3, 14.8, 28.4, 19.9, 2.8], "宮島": [1656, 58.7, 14.7, 22.7, 16.2, 2.4], "徳山": [1802, 60.5, 11.8, 23.0, 15.3, 2.7], "下関": [1590, 62.6, 12.0, 20.7, 12.6, 2.5], "若松": [1674, 57.8, 13.7, 23.4, 15.1, 3.0], "芦屋": [1668, 61.3, 15.0, 19.9, 16.4, 2.5], "福岡": [1710, 60.2, 17.0, 17.8, 13.0, 3.1], "唐津": [1735, 57.9, 12.6, 23.9, 15.3, 3.4], "大村": [1808, 60.5, 11.6, 24.6, 15.7, 1.6]};
+</script>
+<script>
+/* 結果からの学習。前の日までの「読み」と「実際の結果・決まり手」のずれを、会場・選手・モーター・展開ごとに貯めて、次の読みに足す。
+ 古いずれは薄れていく（半減期の日数）。数が少ないうちは控えめに効かせる（k）。2026年8〜12月の22,164レースで、当日までの結果だけを使って確かめた値 */
+const LCF={v:[200,100],r:[120,30],m:[40,30],rt:[150,20],g:[60,200],p2:[400,60],r2:[120,30]};
+const lnew=()=>Object.fromEntries(Object.keys(LCF).map(k=>[k,{}]));
+function lget(L,k,q,t){const a=L[k][q];if(!a)return 0;const f=.5**(Math.max(0,t-a[2])/LCF[k][0]);return a[0]*f/(a[1]*f+LCF[k][1])}
+function ladd(L,k,q,t,g,v){const a=L[k][q]??=[0,0,t],f=.5**((t-a[2])/LCF[k][0]);a[0]=a[0]*f+g;a[1]=a[1]*f+v;a[2]=t}
+const lcl=(c,t)=>c===1?0:1+(c-2)*3+t;
+// 読みに学習ぶんを足す。x={s:会場番号, reg:登録番号6つ, mn:モーター番号6つ, t:日}
+function lapply(L,x,sb,J,C){const t=x.t;let s=0;
+ const p0=sb.map(v=>v[0]+v[1]+v[2]),pt=C.map((c,a)=>{const w=[0,1,2].map(z=>sb[a][z]/(p0[a]||1)),av=f=>w.reduce((s,p,z)=>s+(c===1&&z?0:p*f(z)),0);return{r:(x.reg[a]?lget(L,'r',x.reg[a],t):0)+(c>1&&x.reg[a]?av(z=>lget(L,'rt',x.reg[a]+'_'+z,t)):0),m:x.mn[a]?lget(L,'m',x.s+'-'+x.mn[a],t):0,v:av(z=>lget(L,'v',x.s+'_'+lcl(c,z),t)+lget(L,'g',lcl(c,z),t))}});
+ const o2=C.map((c,a)=>x.reg[a]?lget(L,'r2',x.reg[a],t):0);
+ const U=C.map((c,a)=>{const u=(x.reg[a]?lget(L,'r',x.reg[a],t):0)+(x.mn[a]?lget(L,'m',x.s+'-'+x.mn[a],t):0);return[0,1,2].map(z=>c===1&&z?0:u+lget(L,'v',x.s+'_'+lcl(c,z),t)+lget(L,'g',lcl(c,z),t)+(c>1&&x.reg[a]?lget(L,'rt',x.reg[a]+'_'+z,t):0))});
+ const nb=sb.map((v,a)=>v.map((p,z)=>{const q=p*Math.exp(U[a][z]);s+=q;return q}));
+ for(let a=0;a<6;a++)for(let z=0;z<3;z++){nb[a][z]/=s;if(C[a]===1&&z||sb[a][z]<1e-12)continue;const w=C.map((c,b)=>b===a?0:o2[b]+lget(L,'p2',lcl(C[a],z)+'_'+c,t));let q=0;const ix=[];
+  for(let b=0;b<6;b++)for(let c=0;c<6;c++)if(b!==a&&c!==a&&b!==c){const i=CI[a*36+b*6+c];J[z][i]*=Math.exp(w[b]+w[c]);q+=J[z][i];ix.push(i)}
+  if(q>0)for(const i of ix)J[z][i]*=nb[a][z]/q}
+ nb.forEach((v,a)=>v.forEach((p,z)=>sb[a][z]=p));return{p0,p1:nb.map(v=>v[0]+v[1]+v[2]),pt}}
+// 1レースの結果で覚える。o=その時点の読み(sb,J), w=勝った艇, z=決まり手(0差し1まくり2まくり差し、1コースは0), in3=2・3着の艇
+function llearn(L,x,sb,J,C,w,z,in3){const t=x.t;
+ for(let a=0;a<6;a++){const pa=sb[a][0]+sb[a][1]+sb[a][2],y=+(a===w),v=pa*(1-pa);if(x.reg[a])ladd(L,'r',x.reg[a],t,y-pa,v);if(x.mn[a])ladd(L,'m',x.s+'-'+x.mn[a],t,y-pa,v);
+  for(let k=0;k<(C[a]===1?1:3);k++){const p=sb[a][k],g=+(a===w&&k===z)-p,u=p*(1-p);ladd(L,'v',x.s+'_'+lcl(C[a],k),t,g,u);ladd(L,'g',lcl(C[a],k),t,g,u);if(C[a]>1&&x.reg[a])ladd(L,'rt',x.reg[a]+'_'+k,t,g,u)}}
+ const m=[0,0,0,0,0,0];let q=0;PERM.forEach((k,i)=>{if(k[0]!==w)return;q+=J[z][i];m[k[1]]+=J[z][i];m[k[2]]+=J[z][i]});if(q>0)for(let b=0;b<6;b++){if(b===w)continue;const p=m[b]/q,e=+in3.includes(b)-p,v=Math.max(0,p*(1-p));ladd(L,'p2',lcl(C[w],z)+'_'+C[b],t,e,v);if(x.reg[b])ladd(L,'r2',x.reg[b],t,e,v)}}
+// 保存用に小さくする（その日の重みにそろえて、ごく薄いものは捨てる）
+function lpack(L,t){const o={};for(const k in LCF){o[k]={};for(const q in L[k]){const a=L[k][q],f=.5**((t-a[2])/LCF[k][0]);if(a[1]*f>.02)o[k][q]=[+(a[0]*f).toFixed(3),+(a[1]*f).toFixed(3)]}}return o}
+function lunpack(o,t){const L=lnew();for(const k in LCF)for(const q in o[k]||{})L[k][q]=[...o[k][q],t];return L}
 </script>
 <script>
 // 水面の幅(m)。[スタートラインの幅, 1マーク〜スタンド, 1マーク〜対岸, 目安の項目] 目安: s=スタートライン b=対岸
@@ -381,7 +416,7 @@ const gradeOf=r=>({1:'SG',2:'G1',6:'G1'})[r.grade_number]||'';
 function compact(j,date,at){const e0=v=>v==null?'':v,out=[];
  for(const[s,sv]of Object.entries(j.programs.stadiums))for(const[k,r]of Object.entries(sv.races)){
   const pr=r.preview||{},pv=pr.racers||{},rs=r.result||{},b=[];
-  for(let i=1;i<7;i++){const p=r.racers?.[i];if(!p?.name)break;const e=pv[i]||{};b.push({g:e0(p.number),mn:e0(p.motor_number),n:p.name.replace(/[\s　]/g,''),k:e0(p.rank_number),w:e0(p.national_win_rate),m:e0(p.motor_top_2_percent),a:e0(p.average_start_timing),f:e0(p.flying_count),e:e0(e.start_timing),t:e0(e.exhibition_time),c:e0(e.course_number),l:e0(e.tilt_adjustment)})}
+  for(let i=1;i<7;i++){const p=r.racers?.[i];if(!p?.name)break;const e=pv[i]||{};b.push({g:e0(p.number),mn:e0(p.motor_number),n:p.name.replace(/[\s　]/g,''),k:e0(p.rank_number),w:e0(p.national_win_rate),m:e0(p.motor_top_2_percent),a:e0(p.average_start_timing),f:e0(p.flying_count),e:e0(e.start_timing),t:e0(e.exhibition_time),c:e0(e.course_number),l:e0(e.tilt_adjustment),...(rs.racers?.[i]?{rc:e0(rs.racers[i].course_number),rs:e0(rs.racers[i].start_timing),rp:e0(rs.racers[i].place_number)}:{})})}
   if(b.length<6)continue;const t=rs.payouts?.trifecta?.[0]||{};
   out.push({v:+s,r:+k,c:(r.closed_at||'').slice(11,16),t:r.subtitle||'',gr:gradeOf(r),b,x:e0(t.combination),p:e0(t.amount),q:e0(rs.technique_number),wd:e0(pr.wind_direction_number),ws:e0(pr.wind_speed),wv:e0(pr.wave_height)})}
  return{date,at,races:out}}
@@ -420,7 +455,7 @@ async function live(force){if(document.hidden&&!force||!force&&Date.now()-liveAt
  catch(e){liveAt=0;$('omsg').textContent=(cards.length?'最新データを読めませんでした。前の数字のまま':'データを読めませんでした。')+'1分後にもう一度試します。'}}
 function bootLive(){store=localStore;ready=true;stat('');Object.assign(races,localStore.load('races'));all();
  const b=document.createElement('button');b.textContent='今すぐ更新';b.onclick=async()=>{b.disabled=true;b.textContent='更新しています';await live(true);b.disabled=false;b.textContent='今すぐ更新'};$('omsg').after(b);
- fetch('stats.json').then(q=>q.json()).then(j=>{STATS=j;nobiSet([]);scanRe();nobiLoad()}).catch(()=>stat('選手とモーターの集計を読めませんでした'));live(true);setInterval(live,30e3);document.addEventListener('visibilitychange',()=>live())}
+ fetch('stats.json').then(q=>q.json()).then(j=>{STATS=j;nobiSet([]);scanRe();nobiLoad().then(learnLoad)}).catch(()=>stat('選手とモーターの集計を読めませんでした'));live(true);setInterval(live,30e3);document.addEventListener('visibilitychange',()=>live())}
 async function boot(){if(!window.claude&&typeof localStore!=='undefined'&&/^https?:/.test(location.protocol))return bootLive();
  try{if(!window.claude?.use)throw 0;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=user&&await user.id();if(!db||!id)throw 0;
   store={db,base:'data/users/'+id+'/lists/'};ready=true;stat('');watch(today());
@@ -460,21 +495,31 @@ $('pick').onchange=e=>{cur=e.target.value;boot.done=1;ti=0;all()};
 /* 今日のレース（自動取り込み）と番組表ファイル */
 let cards=[],ovn='',feedAt='';const scan={},RK=['','A1','A2','B1','B2'],TC=['','逃げ','差し','まくり','まくり差し','抜き','恵まれ'];
 const st2=v=>v===''||v==null?'':(v<0?'F':'')+Math.abs(v).toFixed(2).slice(1);
-const unpack=d=>d.races.map(x=>({venue:JCD[x.v],date:d.date,rno:x.r,title:x.t,gr:x.gr||'',close:x.c,fixed:/進入固定/.test(x.t),res:x.x,pay:x.p,env:x.wd===''||x.wd==null?null:{d:+x.wd,ws:+x.ws||0,wv:+x.wv||0},tech:TC[x.q]||'',b:x.b.map(b=>({name:b.n,kyu:RK[b.k]||'',win:b.w===''?'':(+b.w).toFixed(2),motor:+b.m?(+b.m).toFixed(1):'',avg:+b.a?st2(b.a):'',f:b.f?String(b.f):'',ex:st2(b.e),time:b.t===''?'':(+b.t).toFixed(2),course:b.c,reg:b.g,mno:b.mn,tilt:b.l===''||b.l==null?'':(+b.l).toFixed(1)}))}));
+const unpack=d=>d.races.map(x=>({venue:JCD[x.v],date:d.date,rno:x.r,title:x.t,gr:x.gr||'',close:x.c,fixed:/進入固定/.test(x.t),res:x.x,pay:x.p,env:x.wd===''||x.wd==null?null:{d:+x.wd,ws:+x.ws||0,wv:+x.wv||0},tech:TC[x.q]||'',act:x.b.every(b=>b.rc)?x.b.map(b=>({c:+b.rc,s:b.rs===''?null:+b.rs,p:+b.rp||0})):null,b:x.b.map(b=>({name:b.n,kyu:RK[b.k]||'',win:b.w===''?'':(+b.w).toFixed(2),motor:+b.m?(+b.m).toFixed(1):'',avg:+b.a?st2(b.a):'',f:b.f?String(b.f):'',ex:st2(b.e),time:b.t===''?'':(+b.t).toFixed(2),course:b.c,reg:b.g,mno:b.mn,tilt:b.l===''||b.l==null?'':(+b.l).toFixed(1)}))}));
 const olink=()=>{const d=$('odate').value.replace(/-/g,'');$('olink').href=`http://www1.mbrace.or.jp/od2/B/${d.slice(0,6)}/b${d.slice(2)}.lzh`};
 $('odate').value=today();olink();$('odate').onchange=olink;
 const same=(r,c)=>!r.sample&&r.date===c.date&&r.venue===c.venue&&+r.rno===c.rno,ck=c=>c.date+c.venue+c.rno;
 const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,0)+':'+String(d.getMinutes()).padStart(2,0)};
 const past=c=>!!c.res||c.date<today()||c.date===today()&&c.close&&c.close<hm();
+// 学習: 公開データの結果から毎日おぼえる。続きはこの端末に保存する
+let LN=null;const lkey=r=>({s:JN[r.venue],reg:r.boats.map(b=>b.reg||0),mn:r.boats.map(b=>b.mno||0),t:dayN(r.date)});
+async function learnDay(a,t){const Q=[];let n=0;for(const c of a){const P=(c.res.match(/[1-6]/g)||[]).map(x=>x-1);if(P.length!==3)continue;const r=mk(c),o=predict(r).o,C=o.C,w=P[0];if(C[w]!==1&&!['差し','まくり','まくり差し'].includes(c.tech))continue;
+  Q.push([lkey(r),o.sb,o.J,C,w,C[w]===1?0:['差し','まくり','まくり差し'].indexOf(c.tech),[P[1],P[2]]]);if(++n%6===0)await new Promise(z=>setTimeout(z,12))}
+ for(const q of Q)llearn(LN.L,...q);LN.t=t;LN.n=(LN.n||0)+Q.length;return Q.length}
+function learnShow(){$('lnm').textContent=LN?`学習は${dayS(LN.t).slice(5).replace('-','/')}の結果まで済んでいます。勝った艇、決まり手、2・3着を読みと比べて、ずれを会場・選手・モーター・展開ごとに覚えます。今日の結果は、明日からの予想に入ります。`:''}
+async function learnLoad(){try{const b=await(await fetch('learn.json',{cache:'no-cache'})).json();let s=null;try{s=JSON.parse(localStorage.getItem('ml/ln')||'null')}catch(e){}if(!s||s.b!==b.t)s={b:b.t,t:b.t,L:b};LN={L:lunpack(s.L,s.t),t:s.t};learnShow();scanRe();
+  const T=dayN(today());let ch=0;for(let n=Math.max(LN.t+1,T-45);n<T;n++){const d=dayS(n);let q;try{q=await fetch(LIVE+d.slice(0,4)+'/'+d.replace(/-/g,'')+'.json')}catch(e){break}if(!q.ok){if(n>=T-2)break;continue}const a=unpack(compact(await q.json(),d,''));if(!a.filter(c=>c.res).length)break;await learnDay(a,n);ch=1;try{localStorage.setItem('ml/ln',JSON.stringify({b:b.t,t:LN.t,L:lpack(LN.L,LN.t)}))}catch(e){}}
+  if(ch){learnShow();scanRe()}}catch(e){}}
 // 自動の数字を入れる。自分で直した欄は残す
 // 伸び: モーターごとの展示タイム差。集計日の翌日から昨日までの分を、公開データから足す（20日で重みが半分）
 const dayN=s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5),dayS=n=>new Date(n*864e5).toISOString().slice(0,10);
-function etDay(d){const o={};for(const c of d.races){const t=c.b.map(b=>+b.t||0),k=t.filter(x=>x>0);if(k.length<5)continue;const m=k.reduce((a,b)=>a+b)/k.length;c.b.forEach((b,i)=>{if(!t[i]||!b.mn)return;const a=o[c.v+'-'+b.mn]??=[0,0];a[0]=+(a[0]+m-t[i]).toFixed(4);a[1]++})}return o}
-function nobiSet(days){const S=STATS,t=dayN(today()),b=dayN(S.to);S.raw??=Object.fromEntries(Object.entries(S.m).map(([k,v])=>[k,[v[0],v[3]]]));const acc={};for(const k in S.raw){const f=.5**((t-b)/20);acc[k]=[S.raw[k][0]*f,S.raw[k][1]*f]}
- for(const[d,o]of days){const f=.5**((t-dayN(d))/20);for(const k in o){const a=acc[k]??=[0,0];a[0]+=o[k][0]*f;a[1]+=o[k][1]*f}}
+function etDay(d){const o={};for(const c of d.races){const t=c.b.map(b=>+b.t||0),k=t.filter(x=>x>0);if(k.length<5)continue;const m=k.reduce((a,b)=>a+b)/k.length;c.b.forEach((b,i)=>{if(!t[i]||!b.mn)return;const a=o[c.v+'-'+b.mn]??=[0,0];a[0]=+(a[0]+m-t[i]).toFixed(4);a[1]++})}
+ const q=o._r={};for(const c of d.races){if(!c.b.every(b=>b.rc))continue;for(const b of c.b){const a=q[b.g+'_'+b.rc]??=[0,0,0,0,0,0];a[0]++;if(b.rs!==''&&b.rs>=0){a[1]=+(a[1]+b.rs).toFixed(2);a[2]++}if(+b.rp===1){a[4]++;a[3]+=+(+c.q===3);a[5]+=+(+c.q===2||+c.q===4)}}}return o}
+function nobiSet(days){const S=STATS,t=dayN(today()),b=dayN(S.to);S.r0??=S.r;const nr={},R0=S.r0;for(const[,o]of days)for(const k in o._r||{}){const[g,c]=k.split('_'),v=nr[g]??=JSON.parse(JSON.stringify(R0[g]||[0,1,2,3,4,5].map(()=>[0,0,0,0,0,0])));o._r[k].forEach((x,j)=>v[c-1][j]+=x)}S.r={...R0,...nr};S.raw??=Object.fromEntries(Object.entries(S.m).map(([k,v])=>[k,[v[0],v[3]]]));const acc={};for(const k in S.raw){const f=.5**((t-b)/20);acc[k]=[S.raw[k][0]*f,S.raw[k][1]*f]}
+ for(const[d,o]of days){const f=.5**((t-dayN(d))/20);for(const k in o){if(k==='_r')continue;const a=acc[k]??=[0,0];a[0]+=o[k][0]*f;a[1]+=o[k][1]*f}}
  for(const k in acc){const m=S.m[k]??=[0,0,0,0];m[0]=acc[k][0]/(acc[k][1]+8);m[4]=acc[k][1]}}
-async function nobiLoad(){const t=dayN(today()),b=dayN(STATS.to),days=[];nobiSet([]);for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k?.startsWith('ml/et/')&&dayN(k.slice(6))<=b)localStorage.removeItem(k)}
- for(let n=Math.max(b+1,t-14);n<t;n++){const d=dayS(n);try{let o=JSON.parse(localStorage.getItem('ml/et/'+d)||'null');if(!o){const q=await fetch(LIVE+d.slice(0,4)+'/'+d.replace(/-/g,'')+'.json');if(!q.ok)continue;o=etDay(compact(await q.json(),d,''));if(n<t)try{localStorage.setItem('ml/et/'+d,JSON.stringify(o))}catch(e){}}days.push([d,o])}catch(e){}}
+async function nobiLoad(){const t=dayN(today()),b=dayN(STATS.to),days=[];nobiSet([]);for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k?.startsWith('ml/ed/')&&dayN(k.slice(6))<=b)localStorage.removeItem(k)}
+ for(let n=Math.max(b+1,t-45);n<t;n++){const d=dayS(n);try{let o=JSON.parse(localStorage.getItem('ml/ed/'+d)||'null');if(!o){const q=await fetch(LIVE+d.slice(0,4)+'/'+d.replace(/-/g,'')+'.json');if(!q.ok)continue;o=etDay(compact(await q.json(),d,''));if(n<t)try{localStorage.setItem('ml/ed/'+d,JSON.stringify(o))}catch(e){}}days.push([d,o])}catch(e){}}
  if(days.length){nobiSet(days);for(const k in scan)delete scan[k];scanRe()}}
 let STATS=null;const GR=['D','C','B','A','S'],GV=[-.25,-.08,.02,.12,.28],JN=Object.fromEntries(JCD.map((v,i)=>[v,i]));
 const rst=(b,c)=>STATS?.r?.[b.reg]?.[c-1]||null,mst=(v,b)=>STATS?.m?.[JN[v]+'-'+b.mno]||null;
@@ -487,6 +532,11 @@ const envOf=e=>{if(!e)return{};const w=Math.min(10,e.ws)/5,a=e.d>=1&&e.d<=16?(e.
 const windTx=e=>!e?'':e.d===17||!e.ws?'無風':(()=>{const t=Math.sin((e.d-1)*Math.PI/8);return(t>.35?'追い風':t<-.35?'向かい風':'横風')+e.ws+'m'})();
 // 展示を走った艇が4艇以上いるのに数字がない艇は、欠場とみなして予想から外す
 const absent=r=>{const t=r.boats.map(b=>!!b.time);return t.filter(x=>x).length>=4?t.flatMap((x,i)=>x?[]:[i]):[]};
+// 絞り: 4・5コースの艇が、すぐ内の艇よりスタートで.05秒以上前に出て内へ寄せる形。起きやすさ×勝つ見込みが6%以上のときだけ出す
+const ZC=[[0,.076],[.137,.131],[.236,.185],[.325,.236],[.438,.251],[.55,.346],[.764,.522],[1,.6]],zcal=p=>{const i=Math.max(1,ZC.findIndex(z=>z[0]>=p)),[a,b]=[ZC[i-1],ZC[i]];return a[1]+(b[1]-a[1])*(p-a[0])/(b[0]-a[0])};
+function squeeze(o,rows,L0,SK,gone){let z=null;o.Z.forEach((q,i)=>{const c=rows[i].c;if(!q||c>5||gone.includes(i)||gone.includes(rows.findIndex(r=>r.c===c-1)))return;const v=q.p*(q.w[1]+q.w[2]);if(v>=.06&&(!z||v>z.v))z={v,i,q,c}});if(!z)return null;
+ const{i,q,c}=z,t=q.w[1]>=q.w[2]?1:2,f=q.w[1]+q.w[2],p=zcal(q.p),s={id:'ZB',w:i,t,c,k:SK(c,t),name:`${i+1}号艇が絞って${t===1?'まくり':'まくり差し'}`,p:p*f,lift:o.lift[i][t],st:q.S},list=L0.filter(x=>PERM[x.i][0]===i).map(x=>({...x,q:q.q[x.i]/f,p:q.q[x.i]/f,pa:p*q.q[x.i],s})).sort((a,b)=>b.q-a.q);
+ return{w:i,c,p,f,s,list,pk:list.slice(0,4)}}
 // 順番: 情報 → 本番のSTと伸び → 1マークまでの並び → 展開 → その展開で来る組 → 買い目。配当は決めるときに見ない。最後に買い目の配当で、本線・穴狙い・万舟狙いの名前が決まる
 function predict(r){const cs=r.course.map(Number),ok=new Set(cs).size===6&&cs.every(x=>x>=1&&x<=6),B=r.boats,dev=(k,g)=>{const v=B.map(b=>pn(b[k])),o=v.filter(x=>x!=null);if(o.length<2)return v.map(()=>0);const m=o.reduce((a,b)=>a+b)/o.length;return v.map(x=>x==null?0:(x-m)*g)};
  const cl_=v=>v.map(x=>Math.max(-.35,Math.min(.35,x))),L=cl_(dev('lap',-.35)),W=cl_(dev('mawari',-.8)),K=cl_(dev('choku',-.8)),D=dev('deashi',.12),N=dev('nobi',.1),X=dev('ex2',1),sx=Math.sqrt(X.reduce((a,x)=>a+x*x,0)/6)||1,SO={S:2,A:1,B:0,C:-1,D:-2};
@@ -495,7 +545,7 @@ function predict(r){const cs=r.course.map(Number),ok=new Set(cs).size===6&&cs.ev
   let mT=m?m[0]:0,mR=m?m[1]:0;if(own('mp')){const g=GR.indexOf(String(b.mp).toUpperCase());if(g>=0){mT=GV[g]/16.2;mR=GV[g]/.82}}
   return{c,win:pn(b.win)||0,st:av,mo2:pn(b.motor)||null,F:pn(b.f)||0,ex:pst(b.ex),et:pn(b.time)||null,tilt:pn(b.tilt),lx:cx[i],cl:{A1:1,A2:2,B1:3,B2:4}[b.kyu]||3,cst:own('cst')?pst(b.cst)||.17:(a[1]+(av||.17)*8)/(a[2]+8),n:a[0],mk:own('maku')?pn(b.maku)||0:a[3],sz:a[5],w1:a[4],mT,mR,
    add:(gone.includes(i)?-60:0)+L[i]+W[i]+K[i]+D[i]+N[i]*(c>=3?1:.5)+X[i]/sx*.2+(pn(b.ev)||0)*.25+(SO[String(b.sou||'').toUpperCase()]||0)*.08}});
- const o=score(rows,JN[r.venue]||5,envOf(r.env)),list=PERM.map((k,i)=>({k:k.map(x=>x+1).join('-'),p:o.T[i],pa:o.T[i],h:o.H[i],b:o.T[i]*phi((Math.log(o.H[i])-Math.log(1e4))/.55)})).sort((a,b)=>b.p-a.p),mb=list.reduce((a,x)=>a+x.b,0);
+ const o=score(rows,JN[r.venue]||5,envOf(r.env),LN&&JN[r.venue]?(sb,J,C)=>lapply(LN.L,lkey(r),sb,J,C):null),list=PERM.map((k,i)=>({k:k.map(x=>x+1).join('-'),p:o.T[i],pa:o.T[i],h:o.H[i],b:o.T[i]*phi((Math.log(o.H[i])-Math.log(1e4))/.55)})).sort((a,b)=>b.p-a.p),mb=list.reduce((a,x)=>a+x.b,0);
  const SK=(c,t)=>c===1?'nige':t===0?(c===2?'s2':'s4'):t===2?'mz':c===2?'m2':c===3?'m3':'ms';
  // 起こりそうな展開（勝つ艇×決まり手）を、確率の高い順に並べる
  const scs=rows.flatMap((r,i)=>(r.c===1?[0]:r.c===2?[0,1]:[0,1,2]).map(t=>({id:'S'+(i+1)+SK(r.c,t),w:i,t,c:r.c,k:SK(r.c,t),name:`${i+1}号艇の${KM[SK(r.c,t)]}`,p:o.p1[i]*o.Q[i][t],lift:o.lift[i][t],st:o.ST[i][t]}))).sort((a,b)=>b.p-a.p),L0=PERM.map((k,i)=>({k:k.map(x=>x+1).join('-'),p:o.T[i],pa:o.T[i],h:o.H[i],i}));
@@ -506,7 +556,7 @@ function predict(r){const cs=r.course.map(Number),ok=new Set(cs).size===6&&cs.ev
  const marks=[w,...[1,2,3,4,5,6].filter(b=>b!==w).sort((a,b)=>in3(S,b-1)-in3(S,a-1)).slice(0,3)];
  let c=0,pay=0;for(const x of[...L0].sort((a,b)=>a.h-b.h)){c+=x.p;if(c>=.5){pay=x.h;break}}
  const pks=new Set([...main,...sub].map(x=>x.k)),rest=byP.map(x=>({...x,s:dom(x)})).filter(x=>!pks.has(x.k));
- return{lose,mu:o.mu,w,marks,win:o.p1,main,sub,tag,gp,arOn,in1:o.p1[rows.findIndex(r=>r.c===1)]||0,mb,pay,list:[...main,...sub,...rest],all:L0,rows,parts:o.parts,Q:o.Q,scs,S,s1,kind:KM[S.k],inS,in3}}
+ return{lose,o,zb:squeeze(o,rows,L0,SK,gone),mu:o.mu,w,marks,win:o.p1,main,sub,tag,gp,arOn,in1:o.p1[rows.findIndex(r=>r.c===1)]||0,mb,pay,list:[...main,...sub,...rest],all:L0,rows,parts:o.parts,Q:o.Q,scs,S,s1,kind:KM[S.k],inS,in3}}
 const mk=c=>{const r={...fresh(),venue:c.venue,rno:c.rno,date:c.date};fill(r,c);return r};
 function openCard(c,s){let id=Object.keys(races).find(k=>same(races[k],c));if(!id){id=uid();races[id]=mk(c);cur=id}else{cur=id;if(fill(races[id],c))touch()}boot.done=1;ti=0;scn='all';all();location.hash='tenkai';play()}
 const left=c=>{const[h,m]=c.close.split(':').map(Number),d=new Date();return h*60+m-d.getHours()*60-d.getMinutes()};
@@ -534,7 +584,7 @@ function drawCards(){const rk=v=>Math.min(...cards.filter(c=>c.venue===v).map(c=
 const late=c=>!past(c)&&left(c)<=15&&!c.b.some(b=>b.time);
 function drawWait(){const r=race(),c=cards.find(x=>same(r,x)),on=!!c&&late(c);$('wait').hidden=!on;if(on){$('waitt').textContent=`締切まであと${left(c)}分。展示がまだ届いていないので、この予想は展示前のものです。公式に出ていれば、すぐ入れられます。`;$('waita').href=oddsURL(r).replace('odds3t','beforeinfo')}}
 function drawNext(){drawWait();const seen={},a=[];cards.forEach((c,i)=>{if(!past(c)&&(!seen[c.venue]||c.close<seen[c.venue].c.close))seen[c.venue]={c,i}});for(const v in seen)a.push(seen[v]);a.sort((x,y)=>x.c.close.localeCompare(y.c.close));
- $('nxt').innerHTML=a.map(({c,i})=>{const s=scan[ck(c)],m=left(c);return`<button data-r="${i}"><span class="tm ${m<=10?'soon':''}">${esc(c.close)}<small>あと${m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,0):m+"分"}</small></span><span><b>${esc(c.venue)} ${c.rno}R${gb(c)}${s?.arOn?` <em class="ana">${s.tag}</em>`:''}</b><small>${c.b[0].time?'展示あり':late(c)?'<em class="lt">展示が未着</em>':'展示前'}${s?`　${s.arOn?'軸':'◎'}${s.w} ${esc(c.b[s.w-1].name)}`:''}</small>${s?.arOn&&s.why?`<small class="yw">${esc(s.why)}</small>`:''}</span><span class="cb">${s?combo(s.main[0].k):''}</span></button>`}).join('')||(cards.length?'<p class="mut">今日のレースはすべて締め切りました。</p>':'')}
+ $('nxt').innerHTML=a.map(({c,i})=>{const s=scan[ck(c)],m=left(c);return`<button data-r="${i}"><span class="tm ${m<=10?'soon':''}">${esc(c.close)}<small>あと${m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,0):m+"分"}</small></span><span><b>${esc(c.venue)} ${c.rno}R${gb(c)}${s?.arOn?` <em class="ana">${s.tag}</em>`:''}</b><small>${c.b[0].time?'展示あり':late(c)?'<em class="lt">展示が未着</em>':'展示前'}${s?`　${s.arOn?'軸':'◎'}${s.w} ${esc(c.b[s.w-1].name)}${s.zb?`　<em class="zt">絞り注意 ${s.zb}</em>`:''}`:''}</small>${s?.arOn&&s.why?`<small class="yw">${esc(s.why)}</small>`:''}</span><span class="cb">${s?combo(s.main[0].k):''}</span></button>`}).join('')||(cards.length?'<p class="mut">今日のレースはすべて締め切りました。</p>':'')}
 // 合成オッズ: その組をまとめて買い、どれが当たっても同じ額が戻るようにしたときの倍率
 const GOOD=1.3,okOdds=r=>Object.keys(r?.odds||{}).length>=60;
 function deal(xs,od){const v=xs.map(x=>pn(od?.[x.k])),real=v.every(o=>o>0),hp=xs.reduce((a,x)=>a+x.p,0),syn=1/xs.reduce((a,x,i)=>a+1/(real?v[i]:x.h/100),0);return{xs,hp,syn,real,line:GOOD/hp,ev:hp*syn}}
@@ -554,8 +604,8 @@ function drawHits(){const d=cards.map((c,i)=>({c,i,s:scan[ck(c)]})).filter(x=>x.
  const li=x=>`<button data-r="${x.i}"><span>${esc(x.c.venue)} ${x.c.rno}R${gb(x.c)}　${combo(x.c.res)}</span><b>${yen(+x.c.pay||0)}</b><small>${hitTag(x.h,x.s)}</small></button>`,o=d.filter(x=>x.h).sort((a,b)=>b.c.pay-a.c.pay);
  $('hits').innerHTML=`<div class="fig">${bz('全部',d)}${bz('本線',d.filter(x=>!x.s.arOn))}${bz('穴・万舟狙い',d.filter(x=>x.s.arOn))}</div>`+(o.length?'<h3>配当の高い的中</h3>'+o.slice(0,3).map(li).join('')+(o.length>3?`<details${drawHits.op?' open':''}><summary>ほかの的中 ${o.length-3}レース</summary>${o.slice(3).map(li).join('')}</details>`:''):'<p class="mut">まだ的中はありません。</p>');
  const dt=$('hits').querySelector('details');if(dt)dt.ontoggle=()=>drawHits.op=dt.open}
-const sig=c=>(STATS?1:0)+c.b.map(b=>[b.win,b.motor,b.avg,b.f,b.ex,b.time,b.tilt,b.course,b.lap,b.mawari,b.choku].join()).join('|')+JSON.stringify(c.env);let sj=0;
-function scanAll(){const job=++sj,q=cards.filter(c=>scan[ck(c)]?.sig!==sig(c));let i=0;const step=()=>{if(job!==sj)return;const t=performance.now();while(i<q.length&&performance.now()-t<24){const c=q[i++],rc=mk(c),p0=predict(rc);if(!c.res&&!past(c))fzPut(c,p0);const p=fzUse(c,p0);const al=[...p.main,...p.sub].map(x=>x.h);scan[ck(c)]={w:p.w,kn:p.S.name,main:p.main,sub:p.sub,tag:p.tag,arOn:p.arOn,lose:p.S.c!==1,lo:Math.min(...al),hi:Math.max(...al),why:p.S.c!==1?whyShort(rc,p):'',sig:sig(c)}}if(i<q.length)setTimeout(step,4);else{fzSave();drawCards();if(pr?.arOn&&!typing())drawMain()}};step()}
+const sig=c=>(STATS?1:0)+'L'+(LN?.t||0)+c.b.map(b=>[b.win,b.motor,b.avg,b.f,b.ex,b.time,b.tilt,b.course,b.lap,b.mawari,b.choku].join()).join('|')+JSON.stringify(c.env);let sj=0;
+function scanAll(){const job=++sj,q=cards.filter(c=>scan[ck(c)]?.sig!==sig(c));let i=0;const step=()=>{if(job!==sj)return;const t=performance.now();while(i<q.length&&performance.now()-t<24){const c=q[i++],rc=mk(c),p0=predict(rc);if(!c.res&&!past(c))fzPut(c,p0);const p=fzUse(c,p0);const al=[...p.main,...p.sub].map(x=>x.h);scan[ck(c)]={w:p.w,kn:p.S.name,main:p.main,sub:p.sub,tag:p.tag,arOn:p.arOn,lose:p.S.c!==1,lo:Math.min(...al),hi:Math.max(...al),zb:p.zb?p.zb.w+1:0,why:p.S.c!==1?whyShort(rc,p):'',sig:sig(c)}}if(i<q.length)setTimeout(step,4);else{fzSave();drawCards();if(pr?.arOn&&!typing())drawMain()}};step()}
 function scanRe(){for(const r of Object.values(races)){const c=cards.find(x=>same(r,x));if(c)fill(r,c)}if(cards.length){scanAll();drawForm();calc()}}
 function setCards(a){a.forEach(tapFill);a.forEach(oriFill);cards=a;setTimeout(applyPend);if(cur==='sample'){const n=a.filter(c=>!past(c)).sort((x,y)=>x.close.localeCompare(y.close))[0]||a[a.length-1];const id=uid();races[id]=mk(n);cur=id;all()}else{drawCards();drawMain()}scanAll()}
 setInterval(()=>{if(cards.length&&!document.hidden)drawCards()},30e3);
@@ -573,7 +623,7 @@ const feeds=new Set();function watch(date){if(!store||!store.db.collection||feed
 
 /* 計算と展開 */
 let ct;const calcLater=()=>{clearTimeout(ct);ct=setTimeout(calc,250)};
-function calc(){const r=race(),c=r.course.map(Number),ok=new Set(c).size===6&&c.every(x=>x>=1&&x<=6);const q={...r,course:ok?c:null,boats:r.boats.map(b=>({...b,nb:mst(r.venue,b)?.[0]??''}))};pr=fzUse(cards.find(x=>same(r,x)),predict(r));res=run(q,PN);resX=r.boats.every(b=>pst(b.ex)!=null)?run(q,3000,true):null;drawEx(r);pickScn()}
+function calc(){const r=race(),c=r.course.map(Number),ok=new Set(c).size===6&&c.every(x=>x>=1&&x<=6);const q={...r,course:ok?c:null,boats:r.boats.map(b=>({...b,nb:mst(r.venue,b)?.[0]??''}))};pr=fzUse(cards.find(x=>same(r,x)),predict(r));res=run(q,PN);resX=r.boats.every(b=>pst(b.ex)!=null)?run(q,3000,true):null;drawEx(r);pickScn();drawZb();drawAct()}
 function drawMain(){if(!pr)return;const r=race();if(r.sample){$('mainp').innerHTML='<p>「レース」からレースを選んでください。</p>';return}
  const c=cards.find(x=>same(r,x)),nm=b=>esc(r.boats[b-1].name||b+'号艇'),od=r.odds||{},amt=x=>{const o=pn(od[x.k]);return o?yen(Math.round(o*100)):`<span class="gs">${man(x.h)}</span>`},row=x=>`<li class="${c?.res===x.k?'won':''}">${combo(x.k)}<b>${c?.res===x.k?'的中 '+yen(+c.pay||0):amt(x)}</b></li>`;
  const own_=c&&mk(c),chg=own_&&r.boats.some((b,i)=>ITEMS.some(([k])=>k!=='course'&&(b[k]??'')!==(own_.boats[i][k]??''))),kd=pr.kind,jd=c?.res?judge(pr,c.res):0;
@@ -582,7 +632,7 @@ function drawMain(){if(!pr)return;const r=race();if(r.sample){$('mainp').innerHT
  `<h2>${pr.tag}　${pr.w}号艇の${kd}${gb(c)}</h2><p class="sl">${esc(sy.L)}</p><p class="sbh">この展開になる確率 <b>${pc(pr.S.p)}</b></p><div class="mk">${(pr.arOn?['軸','相手','相手','相手']:['◎','○','▲','△']).map((m,i)=>`<span>${m}${chip(pr.marks[i])}<small>${nm(pr.marks[i])}</small></span>`).join('')}</div>`+
  storyHTML(sy)+
  (pr.arOn?`<h3>買い目　${pr.main.length}点</h3><ol class="an">${pr.main.map(row).join('')}</ol>`:`<div class="ms"><div><h3>本線 4点</h3><ol>${pr.main.map(row).join('')}</ol></div><div><h3>押さえ 4点</h3><ol>${pr.sub.map(row).join('')}</ol></div></div>`)+
- `<p class="mut">${pr.arOn?`8〜12月で同じように穴・万舟狙いになった1,013レースでは、的中9.9%、回収率94%、当たったときの平均は約7,600円でした。`:'押さえは、本線の形が崩れたときの分です。勝つ艇をしばらず、当たりやすい順に選んでいます。'}${absent(r).length?`<b>${absent(r).map(i=>i+1).join('・')}号艇は展示の数字がないため、欠場とみて外しました。公式で確認してください。</b>`:''}${Object.keys(od).length>=60?`右は公式オッズ${r.oddsAt?`（${esc(r.oddsAt)}時点）`:''}で100円買ったときの払戻です。`:'「約」の金額は過去の配当からの予想で、実際の払戻とはずれます。'}${r.boats.every(b=>pst(b.ex)!=null)?'展示を入れています。':'展示前なので、展示が出ると変わることがあります。'}${chg?'自分で入れた数字も使っています。':''}</p>`;drawWait();$('odo').hidden=!!c?.res;if($('odo').dataset.r!==cur){$('odo').dataset.r=cur;$('odt').hidden=true;$('odm').textContent=Object.keys(od).length?'':'展示は締切の10分前くらいに自動で入りますが、遅れることもあります。急ぐときは公式の表を入れてください。オッズを入れると金額が正確になります。'}const j=JN[r.venue];if(j){$('oda').href=oddsURL(r);$('exa').href=oddsURL(r).replace('odds3t','beforeinfo');$('ora').href=oriURL(r);$('ora').textContent=r.venue+'の一周・直線を開く'}drawVal(r);drawWhy();drawInfo(r)}
+ `<p class="mut">${pr.arOn?`8〜12月で同じように穴・万舟狙いになった896レースでは、的中10.8%、当たったときの平均は約8,100円でした。回収率は110%ですが、的中が97本だけなので、たまたまの上振れも入っています。`:'押さえは、本線の形が崩れたときの分です。勝つ艇をしばらず、当たりやすい順に選んでいます。'}${absent(r).length?`<b>${absent(r).map(i=>i+1).join('・')}号艇は展示の数字がないため、欠場とみて外しました。公式で確認してください。</b>`:''}${Object.keys(od).length>=60?`右は公式オッズ${r.oddsAt?`（${esc(r.oddsAt)}時点）`:''}で100円買ったときの払戻です。`:'「約」の金額は過去の配当からの予想で、実際の払戻とはずれます。'}${r.boats.every(b=>pst(b.ex)!=null)?'展示を入れています。':'展示前なので、展示が出ると変わることがあります。'}${chg?'自分で入れた数字も使っています。':''}</p>`;drawWait();$('odo').hidden=!!c?.res;if($('odo').dataset.r!==cur){$('odo').dataset.r=cur;$('odt').hidden=true;$('odm').textContent=Object.keys(od).length?'':'展示は締切の10分前くらいに自動で入りますが、遅れることもあります。急ぐときは公式の表を入れてください。オッズを入れると金額が正確になります。'}const j=JN[r.venue];if(j){$('oda').href=oddsURL(r);$('exa').href=oddsURL(r).replace('odds3t','beforeinfo');$('ora').href=oriURL(r);$('ora').textContent=r.venue+'の一周・直線を開く'}drawVal(r);drawWhy();drawInfo(r)}
 // 会場・風・選手の特徴
 function drawInfo(r){const v=VS[r.venue],A=Object.values(VS),av=i=>A.reduce((a,x)=>a+x[i],0)/A.length,cm=(x,i,hi,lo)=>x>av(i)*1.08?hi:x<av(i)*.92?lo:'平均くらい',e=r.env;
  $('vinfo').innerHTML=v?`<h2>${esc(r.venue)}の特徴</h2><div class="vf">${[['1コース1着',1,'インが強い','インが弱い'],['まくり',2,'まくりが多い','まくりは少なめ'],['差し・まくり差し',3,'差しが決まる','差しは少なめ'],['万舟',4,'荒れやすい','堅め']].map(([t,i,h,l])=>`<div><span>${t}</span><b>${v[i].toFixed(0)}<i>%</i></b><span>${cm(v[i],i,h,l)}</span></div>`).join('')}</div><p class="mut">今の水面：${e?`${windTx(e)}、波${e.wv}cm`:'風と波は展示のころに入ります'}</p>`+(()=>{const G=geoOf(r.venue),w=Object.values(GEO).filter(x=>x[1]<G.m1).length,q=Object.values(GEO).filter(x=>x[1]===G.m1).length;return`<div class="vf g3"><div><span>1マーク〜スタンド</span><b>${G.m1}<i>m</i></b><span>${w===0?'24場で一番狭い':w<8?'狭いほう':w+q>=17?'広いほう':'平均くらい'}</span></div>${G.swTx?`<div><span>1マークの振り</span><b>${parseFloat(G.swTx)}<i>m</i></b><span>${G.sw>=15?'内は斜めに走る':G.sw>=10?'ふつう':'内がまっすぐ走れる'}</span></div>`:''}${G.backTx?`<div><span>1マーク〜対岸</span><b>${parseFloat(G.backTx)}<i>m</i></b><span>${G.back<=75?'全艇が窮屈':G.back>=108?'広く握って回れる':'平均くらい'}</span></div>`:''}</div><p class="mut">幅は公開されている資料の数字です。改修で変わっていることがあります。</p>`})():'';
@@ -594,14 +644,15 @@ function drawEx(r){const has=r.boats.some(b=>b.ex||b.time),any=k=>r.boats.some(b
  $('exb').innerHTML=`<div class="exr"><span></span>${[1,2,3,4,5,6].map(chip).join('')}</div>`+(cr?`<div class="exr"><span>進入</span>${r.course.map((c,i)=>`<b class="${+c!==i+1?'ng':''}">${esc(c)}</b>`).join('')}</div>`:'')+
  (has?row('展示','time',pn,mn)+row('展示ST','ex',v=>/F/i.test(v)?null:pst(v),mn,{ng:b=>/F/i.test(b.ex)})+row('チルト','tilt',pn,a=>mx(a)>0?mx(a):null):'')+(any('lap')||any('mawari')||any('choku')?row('一周','lap',pn,mn,{c:'lp'})+row('まわり足','mawari',pn,mn)+row('直線','choku',pn,mn):'')+
  row('勝率','win',pn,mx,{c:has?'sp':''})+row('平均ST','avg',pst,mn)+row('モーター','motor',pn,mx,{c:'lp'})+(any('f')?row('F','f',()=>null,null,{ng:b=>+b.f>0}):'')}
-const scOf=id=>pr.scs.find(s=>s.id===id);
+const scOf=id=>id==='ZB'?pr.zb?.s:pr.scs.find(s=>s.id===id);
 function pickScn(){if(scn==='ex'&&!resX)scn='all';if(scn!=='all'&&scn!=='ex'&&!scOf(scn))scn='all';const A=pr,S=scOf(scn);if(scn==='ex'){vw=view(resX,'all');const m=Object.fromEntries(A.all.map(x=>[x.k,x.p]));vw.list.forEach(x=>x.pa=m[x.k]||0)}
+ else if(scn==='ZB')vw={list:pr.zb.list};
  else if(S)vw={list:A.inS(S).map(x=>({...x,p:x.q,pa:x.q*S.p}))};else vw={win:pr.win,list:pr.list};ti=Math.min(ti,vw.list.length-1);
  $('win').innerHTML=A.win.map((p,i)=>`<div class="bar">${chip(i+1)}<span class="t"><i style="width:${p*100}%"></i></span><b>${pc(p)}</b></div>`).join('');
  drawMain();
  $('basis').textContent='予想の順番は、①選手・展示・風から本番のスタートを出す、②モーターと展示の伸びを足して1マークまでの並びを出す、③その並びで起きやすい展開を決める、④その展開で来る組を買い目にする、です。2026年4〜12月の4万レースの、実際のスタートと結果から学習しています。';
  shotSet();drawBets()}
-$('mainp').onclick=e=>{if(e.target.id!=='seeS')return;scn='all';ti=0;pickScn();$('sim').scrollIntoView({block:'start',behavior:'smooth'});play()};
+$('zb').onclick=$('mainp').onclick=e=>{const z=e.target.id==='seeZ';if(e.target.id!=='seeS'&&!z)return;scn=z?'ZB':'all';ti=0;pickScn();$('sim').scrollIntoView({block:'start',behavior:'smooth'});play()};
 $('next').onclick=()=>{ti=(ti+1)%Math.min(8,vw.list.length);shotSet();play()};
 
 /* 展開の読み。シミュレーターで動かす1本と同じ数字から、スタート→1マークまで→1マーク→2・3着の順に言葉にする */
@@ -688,6 +739,32 @@ function story(it,sh=trOf(it)){const r=race(),p=pr,x=sh.x,G=geoOf(r.venue),ro=ro
  return{L,r:rch,d:why0,w:windSay(r,k,W),b:b_,s:[s1,s2,s3,s4],key:it.k,ng:'',lg,l1,n}}
 const ST_=['スタート','1マークまで','1マーク','1マーク後'];
 const storyHTML=t=>`<div class="st"><h3>展開の読み</h3><ol class="stl"><li><b>決め手</b><span>${esc(t.d)}</span></li>${t.w?`<li><b>風と波</b><span>${esc(t.w)}</span></li>`:''}${t.s.map((x,i)=>`<li><b>${ST_[i]}</b><span>${esc(x)}</span>${i===2?`<ul class="bm">${t.b.filter(Boolean).map(q=>`<li>${chip(q.no)}<div><b>${esc(q.aim)}</b><span>${esc(q.t)}</span></div></li>`).join('')}</ul>`:''}</li>${i===2&&t.r?`<li><b>差しは届くか</b><span>${esc(t.r)}</span></li>`:''}`).join('')}</ol><p class="so">だから <span class="cb">${combo(t.key)}</span></p><p class="mut">${esc(t.ng)}艇身は、スタートの差と、展示タイム・モーターの伸びから出した目安です。シミュレーターでは、見やすいように差を大きめに描いています。</p><button type="button" id="seeS">この動きを見る</button></div>`;
+/* 絞りの読み。本線とは別に、4・5コースが絞ってくる形がありそうなときだけ出す */
+function drawZb(){const z=pr?.zb,r=race();$('zb').hidden=!z||!!r.sample;if(!z||r.sample)return;const by=res.by,no=c=>by[c-1]+1,n=c=>no(c)+'号艇',c=z.c,st=q=>z.s.st[by[q-1]],in3=b=>z.list.reduce((a,x)=>a+(x.k.slice(2).includes(b)?x.q:0),0),al=b=>pr.all.reduce((a,x)=>a+(x.k.includes(b)?x.p:0),0),
+ m=(st(c-1)-st(c))*MPS,lg=legs(r,pr),e=(lg.e[by[c-1]]-lg.e[by[c-2]])*MPS,card=cards.find(x=>same(r,x)),W=no(c),o=no(c+1),b1=no(1),q=card?.res,P=x=>(x*100).toFixed(0)+'%',same_=pr.S.w===z.w&&/^m/.test(pr.S.k);
+ const L=[['スタート',`${n(c)}がST${st2(st(c))}、すぐ内の${n(c-1)}はST${st2(st(c-1))}。${tei(m)}前に出るので、${n(c-1)}は壁になれません。${e>.3?`直線も${n(c)}のほうが伸びるので、さらに差が開きます。`:e<-.3?`ただ直線は${n(c-1)}のほうが伸びるので、早めに寄せきれるかが勝負です。`:''}`],
+  ['絞る',`${n(c)}が内へ寄せて、${c===5?`${n(4)}と${n(3)}`:`${n(3)}と${n(2)}`}の行き場をふさぎます。`+(z.s.t===1?`1マークは内の艇の前を横切って、そのまままくる形を中心に見ます。${n(1)}に先に回られたら、行かせて差す形に変わります。`:`1マークは${n(1)}を先に行かせて、ふくらんだ内へ切り込む形を中心に見ます。`)],
+  ['ついていく艇',`外の${n(c+1)}は、${n(c)}が内へ寄ったぶん道があくので、ついていきます。3着以内に残るのは${P(in3(o))}（この形にならないときも含めると${P(al(o))}）。${n(1)}が残るのは${P(in3(b1))}です。`]];
+ $('zb').innerHTML=`<h2>絞りがあるなら　${n(c)}</h2><p class="sl">${same_?'本線の予想も、この艇が攻める形です。絞りきったときの組はこちらです。':`本線とは別の読みです。${n(c)}がスタートで前に出て、内へ絞ってくる形です。`}</p><p class="sbh"><span>絞れる並びになる確率 <b>${P(z.p)}</b></span><span>そこから勝つ見込み <b>${P(z.f)}</b></span></p><ol class="stl">${L.map(([a,b])=>`<li><b>${a}</b><span>${esc(b)}</span></li>`).join('')}</ol><h3>絞りの買い目　4点</h3><ol class="zp">${z.pk.map(x=>`<li class="${q===x.k?'won':''}">${combo(x.k)}<b>${q===x.k?'的中 '+yen(+card.pay||0):`<span class="gs">${man(x.h)}</span>`}</b></li>`).join('')}</ol><button type="button" id="seeZ" style="width:100%">この動きを見る</button><p class="mut">6〜12月に同じ条件だった7,928レースでは、絞れる並びになったのは27%。なったときは37%が外からのまくり・まくり差しで決まり、ならなかったときは9%でした。この4点だけを買い続けた場合は的中9.8%、回収率81%です。スリットで${n(c)}が前に出そうなときだけの買い目です。「今日の予想の結果」には数えていません。</p>`}
+/* 終わったレースの振り返り。本番のST、進入、決まり手、着順から、どんな展開だったかを言葉にする */
+function actOf(c,p){const a=c?.act;if(!a||!c.res)return null;const P=(c.res.match(/[1-6]/g)||[]).map(x=>x-1);if(P.length!==3)return null;const n=i=>i+1+'号艇',co=[];a.forEach((x,i)=>co[x.c]=i);const w=P[0],W=a[w].c,S=i=>a[i].s,has=a.every(x=>x.s!=null),o=[0,1,2,3,4,5].slice().sort((x,y)=>S(x)-S(y)),L=[],inn=co[W-1],out=co[W+1];
+ if(has){const f=o[0],l=o[5],av=a.reduce((t,x)=>t+x.s,0)/6;L.push(['スタート',`一番早かったのは${n(f)}のST${st2(S(f))}。一番遅かったのは${n(l)}のST${st2(S(l))}です。${W>1&&w!==f?`勝った${n(w)}はST${st2(S(w))}。`:''}${S(co[1])-av>=.04&&co[1]!==l?`${n(co[1])}もST${st2(S(co[1]))}で、遅れ気味でした。`:''}`])}
+ const ld=W>1&&has?S(inn)-S(w):0,sq=W>=4&&ld>=.05,t=c.tech;let s='';
+ if(W===1)s=t==='逃げ'?`${n(w)}が先に回って逃げ切りました。`:`${n(w)}が勝ちましたが、決まり手は「${t||'不明'}」です。`;
+ else if(t==='まくり')s=sq?`${n(w)}がすぐ内の${n(inn)}より${st2(ld)}秒早く出て、内を絞ってまくった形と見られます。`:`${n(w)}が${ld>=.05?`すぐ内の${n(inn)}の出遅れに乗って、`:''}外からまくりました。`;
+ else if(t==='まくり差し'||t==='差し')s=sq?`${n(w)}がすぐ内の${n(inn)}より${st2(ld)}秒早く出て、絞ってから、先に回った艇の内を${t==='差し'?'差した':'まくり差した'}形と見られます。`:`${n(w)}が、先に回った艇の内を${t==='差し'?'差しました':'まくり差しで突きました'}。`;
+ else s=`${n(w)}が勝ちました。決まり手は「${t||'不明'}」で、1マークのあとに入れ替わったか、ほかの艇の事故や反則があったレースです。`;
+ if(W>=2&&out!=null&&P.indexOf(out)>0&&/まくり/.test(t||''))s+=`外の${n(out)}も続いて${P.indexOf(out)+1}着です。`;if(W>1&&P.indexOf(co[1])>0)s+=`${n(co[1])}は${P.indexOf(co[1])+1}着に残りました。`;
+ L.push(['1マーク',s]);
+ const Sx=p.S,TT=['差し','まくり','まくり差し'],okW=Sx.w===w,okT=W===1||t===TT[Sx.t],sc=p.scs.find(z=>z.w===w&&(W===1||TT[z.t]===t));let d=okW&&okT?`展開の読み（${Sx.name}）は合っていました。`:okW?`勝つ艇は合っていましたが、決まり手の読み（${KM[Sx.k]}）が違いました。`:`読みは${Sx.name}でした。実際の形は${sc?`${(sc.p*100).toFixed(0)}%と見ていました。`:'読みに入れていない決まり手でした。'}`;
+ if(has){const g=a.map((x,i)=>({i,d:x.s-p.mu[i]})).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d))[0];if(Math.abs(g.d)>=.04)d+=`スタートで一番ずれたのは${n(g.i)}で、読みのST${st2(Math.max(0,p.mu[g.i]))}に対して本番はST${st2(S(g.i))}でした。`}
+ if(sq&&/まくり|差し/.test(t||''))d+=p.zb&&p.zb.w===w?'「絞りがあるなら」で見ていた形です。':'絞りの形は出せていませんでした。';
+ L.push(['読みと比べて',d]);return L}
+function drawAct(){const r=race(),c=cards.find(x=>same(r,x)),L=pr&&!r.sample?actOf(c,pr):null;$('act').hidden=!L;if(L)$('act').innerHTML=`<h2>実際の展開</h2><ol class="stl">${L.map(([a,b])=>`<li><b>${a}</b><span>${esc(b)}</span></li>`).join('')}</ol><p class="mut">本番のST、進入、決まり手、着順から組み立てています。「絞った」は、4コースより外の艇がすぐ内より.05秒以上早く出たときの見立てです。この結果は、明日からの予想に入ります。</p>`}
+// 学習で読みがどう動いたか
+function lnHTML(p){const l=p.o?.ln;if(!l)return'';const nm={r:['この選手は最近、読みより勝てている','この選手は最近、読みほど勝てていない'],m:['このモーターは最近、読みより勝てている','このモーターは最近、読みほど勝てていない'],v:['この会場では最近、このコースが読みより勝っている','この会場では最近、このコースが読みほど勝てていない']};
+ const a=l.p1.map((v,i)=>({i,v,b:l.p0[i],d:v-l.p0[i]})).filter(x=>Math.abs(x.d)>=.01).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).slice(0,3);if(!a.length)return'<p class="wh">学習で動いた分</p><p>このレースでは、最近の結果からの直しはほとんどありません（1着の見込みで1%未満）。</p>';
+ return`<p class="wh">学習で動いた分（1着の見込み）</p><ul class="wy">${a.map(x=>{const k=Object.entries(l.pt[x.i]).filter(q=>Math.sign(q[1])===Math.sign(x.d)&&Math.abs(q[1])>=.02).sort((q,z)=>Math.abs(z[1])-Math.abs(q[1]))[0];return`<li class="${x.d>0?'up':'dn'}"><b>${x.i+1}号艇</b><span>${k?nm[k[0]][x.d>0?0:1]:'ほかの艇の直しで動いた分'}</span><em>${P0c(x.b)}→${P0c(x.v)}</em></li>`}).join('')}</ul>`}
 // ---- シミュレーター ----
 // 1マークが原点。右がスタンド側、左が対岸側。1m=MS px（スリット〜1マークの縦だけは縮めている）
 const MS=2.8,D=285,TL=180,P0=230,END=D+TL+235,VW=380,VH=480;
@@ -973,7 +1050,7 @@ const stayHTML=S=>`<ul class="wy">${stay(S).map(([p,b],i)=>{const n=[...pr.main,
 function drawWhy(){const r=race();if(r.sample||!pr){$('why').hidden=true;return}$('why').hidden=false;const w=pr.w-1,S=pr.S,o=winRank(),k=o.indexOf(w)+1,al=[...pr.main,...pr.sub],hit=al.reduce((s,x)=>s+x.p,0);
  $('whyb').innerHTML=(pr.arOn?`<p><b>1コースが負けて「${S.name}」になる形を予想にしました。</b>この展開で来る組は、配当の目安が${man(Math.min(...pr.main.map(x=>x.h)))}〜${man(Math.max(...pr.main.map(x=>x.h)))}と高く、レース全体で万舟になる確率も${P0c(pr.mb)}と高めです（平均は約16%）。</p>`:`<p><b>展開は「${S.name}」と読みました（確率${P0c(S.p)}）。</b>${pr.lose?`1コースが勝つ見込みが半分を切ったので、ふだんより条件がそろっている形を選んでいます。`:'1コースが勝つ見込みが半分を超えています。'}</p>`)+
   `<p class="wh">${S.name}のとき、3着以内に残る確率</p>${stayHTML(S)}<p>本線はこの残りやすい順です。買い目の${al.length}点のどれかが当たるのは${(hit*100).toFixed(1)}%、${Math.max(1,Math.round(1/hit))}回に1回くらいです。</p>`+
-  `<p class="wh">${w+1}号艇が1着になる確率は${P0c(pr.win[w])}（6艇中${k}番目）</p>`+zeroNote(w)+whyHTML(w)+`<p class="mut">「倍」は、6艇の平均とくらべて1着の見込みが何倍になるかです。</p>`;
+  `<p class="wh">${w+1}号艇が1着になる確率は${P0c(pr.win[w])}（6艇中${k}番目）</p>`+zeroNote(w)+whyHTML(w)+`<p class="mut">「倍」は、6艇の平均とくらべて1着の見込みが何倍になるかです。</p>`+lnHTML(pr);
  const key=cur+pr.w;if(drawWhy.k!==cur){$('qa').innerHTML='';drawWhy.k=cur}
  const other=o.find(i=>i!==w),L=[`${other+1}号艇はどう？`,'崩れるとしたら？','差しは届く？','美味しい買い目は？','どんな展開？',`${(o.find(i=>i!==w)??0)+1}号艇は3着以内にどう？`];$('qs').innerHTML=L.map(q=>`<button data-q="${q}">${q}</button>`).join('')}
 const GLO={'まくり差し':'外から勢いよく攻め、先に回った艇の内側へ切り込む決まり手です。','まくり':'スタートで前に出て、内の艇の外側から先に回りきる決まり手です。','差し':'先に回った艇が外へふくらんだ内側を突く決まり手です。','逃げ':'1コースの艇が、先に1マークを回ってそのまま逃げきる決まり手です。','伸び':'直線の速さです。まくりラボでは、モーターごとの展示タイムがほかの艇よりどれだけ速いかを、最近のものほど重く見て5段階にしています。','出足':'加速や回ったあとの立ち上がりの良さです。公開データに元になる数字がないので、自動では出していません。','万舟':'100円が1万円以上になる配当です。','チルト':'モーターの取り付け角度です。上げると伸びやすく、回りにくくなります。','振り':'スタートラインから1マークまでに、コースがスタンド側へ寄る幅です。大きいほど内の艇は斜めに走ります。','カド':'助走を長くとる艇のうち、一番内側の艇です。多くは4コースで、まくりを狙いやすい位置です。','展示':'レース前の試走です。タイムとスタートを見て予想を作り直しています。','オッズ':'公式オッズは自動では入りません。「公式オッズを開く」から表を入れると、正確な払戻が出ます。','モーター':'S〜Dは、展示タイムと、選手の力から考えた着順よりどれだけ上に来たかで付けています。'};
@@ -983,7 +1060,7 @@ function answer(q){const r=race(),Q=String(q).replace(/[０-９]/g,c=>String.fro
  if(/届(く|か)|引き波/.test(Q)){const c=bs.length?pr.rows[bs[0]].c-1:0,l=(c>0?[c]:[1,2,3,4]).map(c=>reach(r,pr,c)).filter(Boolean);return l.map(z=>`<p>${esc(reachSay(z,pr.S.w===z.N[0]-1&&pr.S.c!==1&&pr.S.k[0]!=='n'&&(pr.S.t!==1)))}</p>`).join('')+'<p class="mut">「差して勝った」か「1コースに逃げられて2着」だったレースから出した割合です。引き波の高さそのもののデータはないので、スタート差、伸び、力の差、モーター、風、波で見ています。</p>'}
  if(/美味|おいし|うま(い|み)|合成|割に/.test(Q)){const d=mine(pr,okOdds(r)?r.odds:null);return`<p>この予想の${d.xs.length}点は、当たる確率が${pc(d.hp)}なので、合成${x1(d.line)}倍以上なら美味しいと見ます。${d.real?`いまの公式オッズだと合成${x1(d.syn)}倍で、${d.ev>=GOOD?'美味しい':d.ev>=1?'まずまず':'見合いません'}${d.ev>=1?'です':''}。`:`公式オッズがまだ入っていないので、目安の配当で計算すると合成${x1(d.syn)}倍です。`}</p>`}
  if(/買(う|って|い)|おすすめ|勝負|いくら/.test(Q)){const od=r.odds||{},l=[...pr.main,...pr.sub].map(x=>({x,o:pn(od[x.k])})).filter(z=>z.o),good=l.filter(z=>z.x.p*z.o>=1),hit=[...pr.main,...pr.sub].reduce((s,x)=>s+x.p,0);
-  return`<p>この${pr.main.length+pr.sub.length}点が当たる確率は${(hit*100).toFixed(1)}%です。同じ選び方を過去のレースで試すと、100円あたり戻ってきたのは${pr.arOn?'約94円（8〜12月の1,013レース）':'約82円（8〜12月の21,151レース）'}で、買い続けると減ります。</p>${l.length?`<p>${good.length?`いまの公式オッズだと、確率のわりに配当が高いのは ${good.map(z=>`${z.x.k}（${z.o}倍）`).join('、')} です。ただ確率は私の計算なので、外れていることもあります。`:'いまの公式オッズだと、確率のわりに配当が高い買い目はありません。'}</p>`:'<p>公式オッズを入れると、配当が確率に見合うかも答えられます。</p>'}<p>買うなら、なくなっても困らない金額にしてください。</p>`}
+  return`<p>この${pr.main.length+pr.sub.length}点が当たる確率は${(hit*100).toFixed(1)}%です。同じ選び方を過去のレースで試すと、100円あたり戻ってきたのは${pr.arOn?'約110円（8〜12月の896レース）でしたが、的中が97本だけなので、この先も続くとは言えません。':'約83円（8〜12月の21,268レース）で、買い続けると減ります。'}</p>${l.length?`<p>${good.length?`いまの公式オッズだと、確率のわりに配当が高いのは ${good.map(z=>`${z.x.k}（${z.o}倍）`).join('、')} です。ただ確率は私の計算なので、外れていることもあります。`:'いまの公式オッズだと、確率のわりに配当が高い買い目はありません。'}</p>`:'<p>公式オッズを入れると、配当が確率に見合うかも答えられます。</p>'}<p>買うなら、なくなっても困らない金額にしてください。</p>`}
  // 「3着以内に1号艇が来てもよくない？」「なんで1号艇がいないの？」
  if(bs.length&&/[2-3２３]着|着以内|残|絡|いない|入って|入れ|外し|切っ|来て|来な|来る/.test(Q)&&!(bs.length===1&&bs[0]===w)){const i=bs.find(b=>b!==w)??bs[0],S=pr.S,p=pr.in3(S,i),al=pr.all.reduce((s,x)=>s+(x.k.includes(i+1)?x.p:0),0),al2=[...pr.main,...pr.sub],n=al2.filter(x=>x.k.includes(i+1)),rk=stay(S).findIndex(x=>x[1]===i)+1,bst=pr.inS(S).filter(x=>x.k.includes(i+1)).slice(0,3);
   return`<p><b>${nmB(i)}が3着以内に来る確率は、レース全体で${P0c(al)}です。</b>「${S.name}」になったときに2・3着に残るのは${P0c(p)}で、相手5艇の中で${rk}番目です。</p><p>${al2.length}点のうち、${i+1}号艇が入っているのは${n.length}点${n.length?`（${n.map(x=>x.k).join('、')}）`:''}です。${n.length?'':'この展開では残りにくいと見て外れています。'}${n.length<al2.length?`入れるなら、当たりやすいのは${bst.map(x=>`${x.k}（${pc(x.p)}）`).join('、')}です。`:''}</p><p class="wh">${S.name}のとき、3着以内に残る確率</p>${stayHTML(S)}`}
@@ -1037,7 +1114,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='a843e18669'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='6afed6f349'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
