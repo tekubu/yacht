@@ -127,8 +127,9 @@ header h1{position:absolute;left:max(16px,calc(50% - 534px));top:14px;margin:0;f
 .bet input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--cy);margin:auto}.bet .n{display:flex;gap:3px;flex-wrap:wrap;align-items:center}.bet .o{padding:4px;text-align:center;width:100%}.bet .y{text-align:right;font:italic 800 20px/1 var(--num)}.bet small{width:100%;color:var(--mut);font-size:13px}
 </style>
 <h2 id="beth" style="margin-top:18px">買い目</h2>
-<p class="mut">予想の買い目が上から並びます。オッズを入れると合成オッズと配分が出ます。</p>
+<p class="mut">「約97」のような薄い数字は、過去の配当から計算した目安のオッズです。どれが当たっても同じくらい戻る配分にしています。本物のオッズを入れると、その数字で計算し直します。</p>
 <div class="row"><label>予算 <input id="bud" inputmode="numeric" value="2000" style="width:100px"> 円</label><select id="cnt" aria-label="表示する点数"><option value="4">4点</option><option value="8" selected>8点</option><option value="12">12点</option><option value="20">20点</option></select></div>
+<p><a id="oddl" target="_blank" rel="noopener" style="display:block;text-align:center;padding:10px;border:1px solid var(--cy);border-radius:6px;color:var(--cy);font-weight:900;text-decoration:none">公式で今のオッズを見る</a></p>
 <div id="bets"></div>
 <div class="fig" style="margin-top:14px" id="betf"></div>
 <p class="mut">2026年11〜12月の8,064レースで試した結果です。穴予想8点は的中率5.8%、回収率80%、当たったときの平均配当は約1.1万円。本線4点は的中率32%、回収率85%でした。どちらも買い続けると減る計算なので、買うレースは絞ってください。</p>
@@ -576,14 +577,15 @@ const ro=new ResizeObserver(()=>paint());ro.observe(cv);document.fonts?.ready.th
 
 /* 買い目 */
 const list=()=>vw.list.slice(0,+$('cnt').value);
-function plan(){const r=race(),off=new Set(r.picks||[]),on=list().filter(x=>!off.has(scn+x.k)),bud=Math.floor((pn($('bud').value)||0)/100),od=on.map(x=>pn(r.odds?.[x.k])),full=on.length&&od.every(o=>o>0);
+function plan(){const r=race(),off=new Set(r.picks||[]),on=list().filter(x=>!off.has(scn+x.k)),bud=Math.floor((pn($('bud').value)||0)/100),real=on.map(x=>pn(r.odds?.[x.k])),od=on.map((x,i)=>real[i]||x.h/100||null),full=on.length&&od.every(o=>o>0);
  const w=full?od.map(o=>1/o):on.map(x=>x.p),s=w.reduce((a,b)=>a+b,0)||1,u=w.map(v=>Math.floor(v/s*bud));let left=bud-u.reduce((a,b)=>a+b,0);
  for(const i of w.map((v,i)=>[v/s*bud-u[i],i]).sort((a,b)=>b[0]-a[0]).map(a=>a[1]))if(left>0){u[i]++;left--}
- return{on,od,full,yen:Object.fromEntries(on.map((x,i)=>[x.k,u[i]*100])),syn:full?1/od.reduce((a,o)=>a+1/o,0):null}}
+ return{on,od,full,yen:Object.fromEntries(on.map((x,i)=>[x.k,u[i]*100])),syn:full?1/od.reduce((a,o)=>a+1/o,0):null,est:real.some(o=>!o)}}
 function drawBets(){if(!vw)return;const r=race(),off=new Set(r.picks||[]);$('beth').textContent=label(r)+'　'+(scn==='all'?(pr.ana?'穴予想':'本線予想'):SCNAME[scn]);
- $('bets').innerHTML=list().map(x=>`<div class="bet"><input type="checkbox" id="c${x.k}" data-c="${x.k}" ${off.has(scn+x.k)?'':'checked'} aria-label="${x.k}を買う"><div class="n">${x.k.split('-').map(chip).join('')}<small id="s${x.k}"></small></div><input class="o" id="o${x.k}" data-o="${x.k}" inputmode="decimal" placeholder="オッズ" value="${esc(r.odds?.[x.k])}" aria-label="${x.k}のオッズ"><span class="y" id="y${x.k}"></span></div>`).join('');figs()}
+ $('bets').innerHTML=list().map(x=>`<div class="bet"><input type="checkbox" id="c${x.k}" data-c="${x.k}" ${off.has(scn+x.k)?'':'checked'} aria-label="${x.k}を買う"><div class="n">${x.k.split('-').map(chip).join('')}<small id="s${x.k}"></small></div><input class="o" id="o${x.k}" data-o="${x.k}" inputmode="decimal" placeholder="${x.h?'約'+Math.round(x.h/100):'オッズ'}" value="${esc(r.odds?.[x.k])}" aria-label="${x.k}のオッズ"><span class="y" id="y${x.k}"></span></div>`).join('');figs()}
 function figs(){const p=plan(),r=race();for(const x of list()){$('y'+x.k).textContent=p.yen[x.k]?yen(p.yen[x.k]):'—';const o=pn(r.odds?.[x.k]);$('s'+x.k).textContent='確率 '+pc(x.pa)+(x.h?'・目安 '+man(x.h):'')+(o?'・期待値 '+(x.pa*o).toFixed(2):'')}
- const hit=p.on.reduce((a,x)=>a+x.pa,0);$('betf').innerHTML=`<div><b>${p.on.length}点</b><span>買い目</span></div><div><b>${pc(hit)}</b><span>当たる確率</span></div><div><b>${p.syn?p.syn.toFixed(2)+'倍':'—'}</b><span>合成オッズ</span></div>`}
+ const hit=p.on.reduce((a,x)=>a+x.pa,0);$('betf').innerHTML=`<div><b>${p.on.length}点</b><span>買い目</span></div><div><b>${pc(hit)}</b><span>当たる確率</span></div><div><b>${p.syn?p.syn.toFixed(2)+'倍':'—'}</b><span>合成オッズ${p.est?'（目安）':''}</span></div>`;
+ const j=JN[r.venue];$('oddl').hidden=!j||r.sample;if(j)$('oddl').href=`https://www.boatrace.jp/owpc/sp/race/odds3t?rno=${+r.rno}&jcd=${String(j).padStart(2,0)}&hd=${r.date.replace(/-/g,'')}`}
 $('bets').addEventListener('input',e=>{const d=e.target.dataset,r=own();if(d.o)(r.odds??={})[d.o]=e.target.value;if(d.c){const s=new Set(r.picks||[]);e.target.checked?s.delete(scn+d.c):s.add(scn+d.c);r.picks=[...s]}touch();figs()});
 $('bud').oninput=figs;$('cnt').onchange=drawBets;
 $('save').onclick=()=>{const p=plan(),r=race();const b=Object.fromEntries(Object.entries(p.yen).filter(([,v])=>v>0));if(!Object.keys(b).length){$('saved').textContent='買い目を選んで、予算を入れてください。';return}
