@@ -779,7 +779,7 @@ function drawAct(){const r=race(),c=cards.find(x=>same(r,x)),L=pr&&!r.sample?act
 /* 2連単。すべての展開の3連単の確率を足し合わせた「全体」と、読んだ展開になったときの「この展開なら」を並べる */
 const ex2=(l,f='q')=>{const m={};let t=0;for(const x of l){const k=x.k.slice(0,3);m[k]=(m[k]||0)+x[f];t+=x[f]}return Object.entries(m).map(([k,p])=>({k,p:p/t})).sort((a,b)=>b.p-a.p)};
 function x2Rows(){const a=ex2(pr.all,'p'),s=Object.fromEntries(ex2(pr.inS(pr.S)).map(x=>[x.k,x.p])),t=a.slice(0,6);const top=Object.entries(s).sort((x,y)=>y[1]-x[1])[0]?.[0];if(top&&!t.some(x=>x.k===top))t[5]=a.find(x=>x.k===top);return t.map(x=>({...x,s:s[x.k]}))}
-function drawX2(r,c){$('x2').hidden=!!r.sample||!pr;if(r.sample||!pr)return;const t=x2Rows(),w=c?.res?.slice(0,3);$('x2').innerHTML=`<h2>2連単の確率</h2><table><thead><tr><th>出目</th><th>来る確率</th><th>${pr.w}号艇の${pr.kind}<br>になったら</th><th>元が取れる<br>オッズ</th></tr></thead><tbody>${t.map(x=>`<tr class="${w===x.k?'won':''}"><td><span class="cb">${combo(x.k)}</span></td><td>${pc(x.p)}</td><td class="m">${x.s==null?'—':pc(x.s)}</td><td class="m">${(1/x.p).toFixed(1)}倍</td></tr>`).join('')}</tbody></table><p class="mut">「来る確率」は、逃げ・差し・まくりなど全部の展開を、起きやすさの分だけ足したものです。公式の2連単オッズが「元が取れるオッズ」より高ければ、確率のわりにつく組です。8〜12月の22,164レースでは、上から4点で60.7%当たり、回収率は84%でした。</p>`}
+function drawX2(r,c){$('x2').hidden=!!r.sample||!pr;if(r.sample||!pr)return;const t=x2Rows(),w=c?.res?.slice(0,3);$('x2').innerHTML=`<h2>2連単の確率</h2><table><thead><tr><th>出目</th><th>来る確率</th><th>読みどおりに<br>なったら</th><th>元が取れる<br>オッズ</th></tr></thead><tbody>${t.map(x=>`<tr class="${w===x.k?'won':''}"><td><span class="cb">${combo(x.k)}</span></td><td>${pc(x.p)}</td><td class="m">${x.s==null?'—':pc(x.s)}</td><td class="m">${(1/x.p).toFixed(1)}倍</td></tr>`).join('')}</tbody></table><p class="mut">「読みどおりになったら」は、${pr.w}号艇の${pr.kind}で決まったときの割合です。「来る確率」は、逃げ・差し・まくりなど全部の展開を、起きやすさの分だけ足したものです。公式の2連単オッズが「元が取れるオッズ」より高ければ、確率のわりにつく組です。8〜12月の22,164レースでは、上から4点で60.7%当たり、回収率は84%でした。</p>`}
 // ---- シミュレーター ----
 // 1マークが原点。右がスタンド側、左が対岸側。1m=MS px（スリット〜1マークの縦だけは縮めている）
 const MS=2.8,D=285,TL=180,P0=230,END=D+TL+235,VW=380,VH=480;
@@ -1113,7 +1113,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='03b6e41107'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='dcef1e510a'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
