@@ -3,7 +3,7 @@
 // ・公式への負担を小さくするため、1分に最大6ページ。取れたレースは二度と見に行かない
 // ・公式に断られたら（403・429）すぐ止めて、30分は行かない。回り道はしない
 import { DurableObject } from 'cloudflare:workers';
-import { slim, windOf, hasEx, closesOf, planOf, pick, jst } from './core.js';
+import { oddsOf, slim, windOf, hasEx, closesOf, planOf, pick, jst } from './core.js';
 
 const APP = 'https://tekubu.github.io', APPURL = APP + '/yacht/kyotei/';
 const FEED = 'https://raw.githubusercontent.com/BoatraceOpenAPI/api/gh-pages/docs/v1/today.json';
@@ -75,8 +75,8 @@ export class Relay extends DurableObject {
     if (u.pathname === '/odds' && ok) {
       const c = this.oc[m[0]]; if (c && Date.now() - c.at < 25e3) return json(c);
       const h = await this.official('odds3t', +m[1], +m[2], day); if (!h) return json({ err: 'official', last: this.get('last') }, 502);
-      const o = []; for (const r of slim(h)) { if (r.length === 18) r.forEach((v, i) => i % 3 === 2 && o.push(v)); if (r.length === 12 && /^[1-6]$/.test(r[0])) r.forEach((v, i) => i % 2 && o.push(v)); }
-      const t = /オッズ更新時間[^0-9]{0,40}(\d{1,2}:\d\d)/.exec(h.replace(/<[^>]*>/g, ' ')), d = { at: Date.now(), i: m[0], day, t: t ? t[1] : '締切', o: o.length === 120 ? o : [] }; this.oc[m[0]] = d; return json(d);
+      const o = oddsOf(slim(h));
+      const t = /オッズ更新時間[^0-9]{0,40}(\d{1,2}:\d\d)/.exec(h.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')), d = { at: Date.now(), i: m[0], day, t: t ? t[1] : '締切', o: o.length === 120 ? o : [] }; this.oc[m[0]] = d; return json(d);
     }
     return json({ err: 'path' }, 404);
   }

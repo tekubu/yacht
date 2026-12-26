@@ -22,3 +22,7 @@ export function planOf(t, day) {
 export function pick(v, min, tried, has) {
   const a = []; for (const j in v) v[j].forEach((c, i) => { const l = c - min, id = j + '-' + (i + 1); if (!c || l < 1 || l > 22 || has(id)) return; if (min - (tried[id] ?? -9) < (l > 12 ? 2 : 1)) return; a.push({ id, jcd: +j, rno: i + 1, l }); }); return a.sort((x, y) => x.l - y.l).slice(0, 6);
 }
+// 3連単オッズ120通り。表の見出し（選手名の行も12欄ある）は数えず、最初の18欄の行から読む
+export function oddsOf(rows) {
+  const o = []; for (const r of rows) { if (r.length === 18) r.forEach((v, i) => i % 3 === 2 && o.push(v)); else if (r.length === 12 && o.length && /^[1-6]$/.test(r[0])) r.forEach((v, i) => i % 2 && o.push(v)); } return o;
+}

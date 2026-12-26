@@ -549,8 +549,9 @@ const HC=[[637,1.21],[1420,1.04],[2790,.94],[5204,.88],[9028,.87],[17421,.94],[3
 const hiName=g=>g>=1e4?'万舟狙い':g>=5e3?'穴狙い':'中穴狙い',oddsIn=c=>{const r=Object.values(races).find(z=>same(z,c));return okOdds(r)?r:null};
 function tagOf(p,r){if(!p.arOn)return'本線';const v=okOdds(r)?p.main.map(x=>pn(r.odds[x.k])).filter(x=>x>0):[];return v.length>=p.main.length-1?hiName(100*Math.exp(v.reduce((a,x)=>a+Math.log(x),0)/v.length)):p.tag}
 // オッズの時刻から何分たったか
+let RL=null,rlAt=0,rlSince=0,rlDay='',rlOdds=0,rlOi='',rlOE=0,rlSt='',rlBusy=false;try{RL=JSON.parse(localStorage.getItem('ml/relay')||'null')}catch(e){}
 function oddsAge(r){const m=/^(\d{1,2}):(\d\d)$/.exec(r?.oddsAt||'');if(!m)return null;const d=new Date(),v=d.getHours()*60+d.getMinutes()-m[1]*60-m[2];return v>=0?v:null}
-function ageTick(){const e=$('oage');if(!e||!pr)return;const r=race(),c=cards.find(x=>same(r,x)),done=!!c&&(c.res||past(c)),a=oddsAge(r),old=!done&&(a==null?r.oddsAt!=='締切':a>=4);if(!okOdds(r)){e.className='';e.textContent='いま出ている金額は目安です。';return}e.className=old?'old':'';e.textContent=`公式オッズ ${r.oddsAt||''}${r.oddsAt==='締切'?'時':'時点'}${done||a==null?'':a?`（${a}分前）`:'（最新）'}${old?'。古くなっているので取り直してください。':''}`}
+function ageTick(){const e=$('oage');if(!e||!pr)return;const r=race(),c=cards.find(x=>same(r,x)),done=!!c&&(c.res||past(c)),a=oddsAge(r),old=!done&&(a==null?r.oddsAt!=='締切':a>=4);const auto=RL&&(rlSt===''||rlSt==='ok')&&rlOE<2&&!done;e.nextElementSibling.style.display=auto?'none':'';if(!okOdds(r)){e.className='';e.textContent=auto?'公式オッズを読み込んでいます…':'いま出ている金額は目安です。';return}e.className=old?'old':'';e.textContent=`公式オッズ ${r.oddsAt||''}${r.oddsAt==='締切'?'時':'時点'}${done||a==null?'':a?`（${a}分前）`:'（最新）'}${old?auto?'。読み直しています。':'。古くなっているので取り直してください。':auto?'。自動で更新しています。':''}`}
 // 絞り: 4・5コースの艇が、すぐ内の艇よりスタートで.05秒以上前に出て内へ寄せる形。起きやすさ×勝つ見込みが6%以上のときだけ出す
 const ZC=[[0,.076],[.137,.131],[.236,.185],[.325,.236],[.438,.251],[.55,.346],[.764,.522],[1,.6]],zcal=p=>{const i=Math.max(1,ZC.findIndex(z=>z[0]>=p)),[a,b]=[ZC[i-1],ZC[i]];return a[1]+(b[1]-a[1])*(p-a[0])/(b[0]-a[0])};
 const kindOf=S=>S.sq?S.t===1?'絞りまくり':'絞りまくり差し':KM[S.k];
@@ -1065,7 +1066,7 @@ const okEx=x=>x.t.filter(v=>/^[5-8]\.\d\d$/.test(v)).length>=4&&x.t.every(v=>v==
 function readEx(text){const T=String(text).replace(/　/g,' '),t=['','','','','',''],l=[...t],s=[];for(const m of T.matchAll(/(?:^|\s)([1-6])\s+(\D{2,24}?)\s+\d\d\.\dkg\s+(\d\.\d\d)\s+(-?\d\.\d)/g)){t[m[1]-1]=m[3];l[m[1]-1]=m[4]}
  const q=T.split(/スタート展示/)[1]||'';for(const m of q.split(/水面気象/)[0].matchAll(/(?:^|\s)([1-6])\s*([FL]?\.\d\d|L)(?=\s|$)/g))s.push(m[1]+m[2]);const n=x=>(x.exec(T)||[])[1]||'';return{t,l,s:s.slice(0,6),w:['',n(/風速\s*(\d+)m/),n(/波高\s*(\d+)cm/)]}}
 let pend=null;// 中継役（持ち主専用）。つないだスマホだけが、公式の展示とオッズを自動で受け取る
-let RL=null,rlAt=0,rlSince=0,rlDay='',rlOdds=0,rlSt='',rlBusy=false;try{RL=JSON.parse(localStorage.getItem('ml/relay')||'null')}catch(e){}
+
 const rlGet=async p=>{const q=await fetch(RL.u+p,{headers:{'x-k':RL.k},cache:'no-store'});if(q.status===401)throw Error('key');if(!q.ok)throw Error(q.status);return q.json()};
 // 表の行から、手で貼り付けたときと同じ形にする
 function rlEx(x){const t=['','','','','',''],l=[...t],s=[];for(const c of x.rows){if(c.length>=8&&/^[1-6]$/.test(c[0])&&/^\d\.\d\d$/.test(c[4])){t[c[0]-1]=c[4];l[c[0]-1]=/^-?\d\.\d$/.test(c[5])?c[5]:''}else if(c.length<4){const m=/^([1-6])([FL]?\.\d\d|L)$/.exec(c.join('').replace(/\s/g,''));if(m)s.push(m[1]+m[2])}}return{t,l,s:s.slice(0,6),w:x.w||['','','']}}
@@ -1076,9 +1077,9 @@ async function relay(){if(!RL||rlBusy||document.hidden||!cards.length||Date.now(
   if(j.day===d){let n=0,me=false;for(const x of j.items){rlSince=Math.max(rlSince,x.at);const[v,k]=x.i.split('-'),q=cards.find(z=>JN[z.venue]===+v&&z.rno===+k);if(!q||q.b.some(b=>b.time))continue;const e=rlEx(x);if(!okEx(e))continue;try{localStorage.setItem(tapKey(q),JSON.stringify(e))}catch(_){}
     tapFill(q);delete scan[ck(q)];n++;for(const[id,z]of Object.entries(races))if(same(z,q)&&fill(z,q)){put('races',id);if(id===cur)me=true}}
    if(n){if(me&&!typing()){drawForm();calc()}drawCards();scanRe()}}
-  if(i&&view&&!j.block&&Date.now()-rlOdds>28e3&&!typing()){rlOdds=Date.now();const o=await rlGet('/odds?i='+i);if(o.o?.length===120&&o.i===i&&same(race(),c)){const m=Object.fromEntries(OKEY.map((k,z)=>[k,o.o[z]]).filter(z=>/^\d{1,5}(\.\d)?$/.test(z[1])));if(Object.keys(m).length>=60)useOdds(m,/^\d+:\d\d$/.test(o.t)?o.t:'締切')}}
- }catch(e){rlSt=e.message==='key'?'key':'ng'}finally{rlBusy=false;rlShow()}}
-setInterval(relay,4e3);document.addEventListener('visibilitychange',()=>{rlAt=0;relay()});addEventListener('hashchange',()=>{if(Date.now()-rlAt>5e3)rlAt=0;setTimeout(relay,300)});
+  if(i!==rlOi){rlOi=i;rlOdds=0;rlOE=0}if(i&&view&&!j.block&&Date.now()-rlOdds>28e3&&!typing()){rlOdds=Date.now();rlOE++;const o=await rlGet('/odds?i='+i);if(o.o?.length===120&&o.i===i&&same(race(),c)){const m=Object.fromEntries(OKEY.map((k,z)=>[k,o.o[z]]).filter(z=>/^\d{1,5}(\.\d)?$/.test(z[1])));if(Object.keys(m).length>=60)rlOE=0,useOdds(m,/^\d+:\d\d$/.test(o.t)?o.t:'締切')}}
+ }catch(e){rlSt=e.message==='key'?'key':'ng'}finally{rlBusy=false;rlShow();ageTick()}}
+setInterval(relay,4e3);document.addEventListener('visibilitychange',()=>{rlAt=0;relay()});addEventListener('hashchange',()=>{const r=race(),c=cards.find(z=>same(r,z));if(Date.now()-rlAt>5e3||c&&JN[c.venue]+'-'+c.rno!==rlOi)rlAt=0;setTimeout(relay,300)});
 $('rloff').onclick=()=>{RL=null;try{localStorage.removeItem('ml/relay')}catch(e){}rlShow()};
 function hashOdds(){const w_=/^#w=(.+)/.exec(location.hash);if(w_){history.replaceState(null,'','#races');const[u,k]=decodeURIComponent(w_[1]).split('|');if(/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u)&&/^[0-9a-f]{48}$/.test(k||'')&&(!RL||RL.u===u||confirm('別の中継役につなぎ替えますか？'))){RL={u,k};try{localStorage.setItem('ml/relay',JSON.stringify(RL))}catch(e){}rlAt=0;rlSince=0;rlSt='';rlShow();setTimeout(relay,1500)}return}const r_=/^#r=(.+)/.exec(location.hash);if(r_){const a=decodeURIComponent(r_[1]).slice(0,3000).split('_'),v=Object.keys(VSITE).find(k=>VSITE[k].includes(String(a[0]).replace(/^www\./,''))&&a[0].length>5);history.replaceState(null,'','#tenkai');pend={r:readOri(a.slice(2).join('_')),h:{venue:v,rno:+a[1]||0}};return applyPend()}const m=/^#([ox])=(.+)/.exec(location.hash);if(!m)return;const a=decodeURIComponent(m[2]).split('_');history.replaceState(null,'','#tenkai');if(!/^\d{2}$/.test(a[0])||!/^\d{8}$/.test(a[2]))return;const p={venue:JCD[+a[0]],rno:+a[1],date:a[2].replace(/(....)(..)(..)/,'$1-$2-$3')};
  if(m[1]==='o'&&a.length===124){p.at=/^\d+:\d+$/.test(a[3])?a[3]:'締切';p.o=Object.fromEntries(OKEY.map((k,i)=>[k,a[i+4]]).filter(x=>/^\d{1,5}(\.\d)?$/.test(x[1])));pend=p}
@@ -1159,7 +1160,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='9f90d173d8'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='32823a081a'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
