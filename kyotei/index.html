@@ -446,16 +446,25 @@ function put(kind,id){const obj=races[id];if(!obj||id==='sample')return;const ke
  clearTimeout(timers[key]);timers[key]=setTimeout(async()=>{if(busy[key]){put(kind,id);return}busy[key]=1;const o=races[id];if(!o){busy[key]=0;return}
   dirty.delete(key);try{await store.db.doc(store.base+key).set(JSON.parse(JSON.stringify(o)));stat('保存しました')}catch(e){dirty.add(key);stat('保存できませんでした。通信を確認してもう一度入力してください')}busy[key]=0},600)}
 async function rm(kind,id){const key=kind+'/'+id;clearTimeout(timers[key]);dirty.delete(key);delete races[id];if(store)try{await store.db.doc(store.base+key).delete()}catch(e){stat('削除できませんでした')}}
-let liveTag='',liveAt=0;
-async function live(force){if(document.hidden&&!force||!force&&Date.now()-liveAt<(cards.some(late)?25e3:55e3))return;liveAt=Date.now();const d=today();
- try{const q=await fetch(LIVE+'today.json',{cache:'no-cache'});if(!q.ok)throw Error(q.status);const tag=q.headers.get('last-modified')||q.headers.get('etag')||'';if(tag&&tag===liveTag)return;const j=await q.json();
-  const day=Object.values(Object.values(j.programs.stadiums)[0]?.races||{})[0]?.date||d,m=q.headers.get('last-modified'),t=m?new Date(m):new Date();liveTag=tag;
-  if(day!==d){$('omsg').textContent='今日の出走表はまだ出ていません。出しだい自動で入ります。';return}
-  onFeed(compact(j,day,day+' '+String(t.getHours()).padStart(2,0)+':'+String(t.getMinutes()).padStart(2,0)))}
- catch(e){liveAt=0;$('omsg').textContent=(cards.length?'最新データを読めませんでした。前の数字のまま':'データを読めませんでした。')+'1分後にもう一度試します。'}}
+// 公開データは、配信ページ(LIVE)に出るまで数分遅れることがある。先に置き場所(RAW)から直接読み、だめなときだけ配信ページを使う
+const RAW='https://raw.githubusercontent.com/BoatraceOpenAPI/api/gh-pages/docs/v1/today.json',GAPI='https://api.github.com/repos/BoatraceOpenAPI/api/commits?sha=gh-pages&per_page=1';
+let liveH=null,liveAt=0,liveNew=0,liveBusy=false,rawNg=0;const hashOf=t=>{let h=t.length;for(let i=0;i<t.length;i+=3)h=(h*31+t.charCodeAt(i))|0;return h},hmD=t=>String(t.getHours()).padStart(2,0)+':'+String(t.getMinutes()).padStart(2,0);
+async function grab(){if(Date.now()>rawNg)try{const q=await fetch(RAW+'?t='+Date.now(),{cache:'no-store'});if(q.ok)return{t:await q.text(),raw:1};rawNg=Date.now()+(q.status===429?3e5:6e4)}catch(e){rawNg=Date.now()+6e4}
+ const q=await fetch(LIVE+'today.json',{cache:'no-cache'});if(!q.ok)throw Error(q.status);return{t:await q.text(),m:q.headers.get('last-modified')}}
+// 前の更新から8分たったら次を待ち構えて15秒おき、それまでは1分おき
+async function live(force){if(liveBusy||document.hidden&&!force||!force&&Date.now()-liveAt<(cards.some(late)&&Date.now()-liveNew>48e4?14e3:55e3))return;liveBusy=true;liveAt=Date.now();const d=today();
+ try{const g=await grab(),h=hashOf(g.t);if(h===liveH)return;const old=liveH,had=cards.filter(c=>c.b.some(b=>b.time)||c.res).length;const j=JSON.parse(g.t);
+  const day=Object.values(Object.values(j.programs.stadiums)[0]?.races||{})[0]?.date||d;
+  if(day!==d){liveH=h;$('omsg').textContent='今日の出走表はまだ出ていません。出しだい自動で入ります。';return}
+  let t=g.m?new Date(g.m):new Date();if(g.raw&&old===null)try{const c=await(await fetch(GAPI)).json();t=new Date(c[0].commit.committer.date)}catch(e){t=null}
+  const D=compact(j,day,day+' '+(t?hmD(t):'--:--'));
+  // 配信ページに切りかわったときに、古い中身へ戻らないようにする
+  if(!g.raw&&D.races.filter(c=>c.b.some(b=>b.t)||c.x).length<had)return;
+  liveH=h;liveNew=t?+t:Date.now()-3e5;onFeed(D)}
+ catch(e){liveAt=0;$('omsg').textContent=(cards.length?'最新データを読めませんでした。前の数字のまま':'データを読めませんでした。')+'1分後にもう一度試します。'}finally{liveBusy=false}}
 function bootLive(){store=localStore;ready=true;stat('');Object.assign(races,localStore.load('races'));all();
  const b=document.createElement('button');b.textContent='今すぐ更新';b.onclick=async()=>{b.disabled=true;b.textContent='更新しています';await live(true);b.disabled=false;b.textContent='今すぐ更新'};$('omsg').after(b);
- fetch('stats.json').then(q=>q.json()).then(j=>{STATS=j;nobiSet([]);scanRe();nobiLoad().then(learnLoad)}).catch(()=>stat('選手とモーターの集計を読めませんでした'));live(true);setInterval(live,30e3);document.addEventListener('visibilitychange',()=>live())}
+ fetch('stats.json').then(q=>q.json()).then(j=>{STATS=j;nobiSet([]);scanRe();nobiLoad().then(learnLoad)}).catch(()=>stat('選手とモーターの集計を読めませんでした'));live(true);setInterval(live,5e3);document.addEventListener('visibilitychange',()=>live())}
 async function boot(){if(!window.claude&&typeof localStore!=='undefined'&&/^https?:/.test(location.protocol))return bootLive();
  try{if(!window.claude?.use)throw 0;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=user&&await user.id();if(!db||!id)throw 0;
   store={db,base:'data/users/'+id+'/lists/'};ready=true;stat('');watch(today());
@@ -594,9 +603,9 @@ function drawCards(){const rk=v=>Math.min(...cards.filter(c=>c.venue===v).map(c=
  $('or').innerHTML=cards.map((c,i)=>{if(c.venue!==ovn)return'';const s=scan[ck(c)];return`<button data-r="${i}" class="${past(c)?'past':''}">${c.rno}R${gb(c)}　${esc(c.close)}<small>${c.res?`結果 ${esc(c.res)}　${yen(+c.pay||0)}`:past(c)?'結果待ち':c.b[0].time?'展示あり':'展示前'}${c.fixed?'・進入固定':''}</small><small>${!s?'計算中':c.res?hitTag(judge(s,c.res),s,+c.pay):`${s.arOn?`<em class="ana">${tagOf(s,oddsIn(c))}</em>`:s.tag} ${s.main[0].k}`}</small></button>`}).join('');drawNext();drawHot();drawHits()}
 // 締切15分前を切っても展示が届いていないレース
 const late=c=>!past(c)&&left(c)<=15&&!c.b.some(b=>b.time);
-// 元データは毎時1・11・21…分に新しくなり、届くのはその2分後くらい。次の更新が締切に間に合うかを見る
-const nextIn=()=>{const d=new Date(),n=d.getHours()*60+d.getMinutes();let t=Math.floor(n/10)*10+3;if(t<=n)t+=10;return t},hmOf=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,0),inTime=c=>{const[h,m]=c.close.split(':').map(Number);return nextIn()<h*60+m-1};
-function drawWait(){const r=race(),c=cards.find(x=>same(r,x)),on=!!c&&late(c);$('wait').hidden=!on;if(on){$('wait').className=inTime(c)?'ok':'';$('waitt').textContent=inTime(c)?`展示待ちです。${hmOf(nextIn())}ごろに自動で入る見込みです（締切まであと${left(c)}分）。いまの予想は展示前のものです。`:`締切まであと${left(c)}分。次の自動更新は${hmOf(nextIn())}ごろで、間に合わないかもしれません。いまの予想は展示前のものです。`;$('waita').href=oddsURL(r).replace('odds3t','beforeinfo')}}
+// 元データは毎時1・11・21…分ごろに新しくなる。次の更新が締切に間に合うか、更新が止まっていないかを見る
+const nextIn=()=>{const d=new Date(),n=d.getHours()*60+d.getMinutes();let t=Math.floor(n/10)*10+2;if(t<n)t+=10;return t},hmOf=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,0),stuck=()=>liveNew>0&&Date.now()-liveNew>78e4,inTime=c=>{const[h,m]=c.close.split(':').map(Number);return!stuck()&&nextIn()<h*60+m-1};
+function drawWait(){const r=race(),c=cards.find(x=>same(r,x)),on=!!c&&late(c);$('wait').hidden=!on;if(on){$('wait').className=inTime(c)?'ok':'';$('waitt').textContent=inTime(c)?`展示待ちです。${hmOf(nextIn())}ごろに自動で入る見込みです（締切まであと${left(c)}分）。いまの予想は展示前のものです。`:stuck()?`締切まであと${left(c)}分。元のデータが${hmD(new Date(liveNew))}から更新されていません。いまの予想は展示前のものです。`:`締切まであと${left(c)}分。次の自動更新は${hmOf(nextIn())}ごろで、間に合わないかもしれません。いまの予想は展示前のものです。`;$('waita').href=oddsURL(r).replace('odds3t','beforeinfo')}}
 function drawNext(){drawWait();const seen={},a=[];cards.forEach((c,i)=>{if(!past(c)&&(!seen[c.venue]||c.close<seen[c.venue].c.close))seen[c.venue]={c,i}});for(const v in seen)a.push(seen[v]);a.sort((x,y)=>x.c.close.localeCompare(y.c.close));
  $('nxt').innerHTML=a.map(({c,i})=>{const s=scan[ck(c)],m=left(c);return`<button data-r="${i}"><span class="tm ${m<=10?'soon':''}">${esc(c.close)}<small>あと${m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,0):m+"分"}</small></span><span><b>${esc(c.venue)} ${c.rno}R${gb(c)}${s?.arOn?` <em class="ana">${tagOf(s,oddsIn(c))}</em>`:''}</b><small>${c.b[0].time?'展示あり':late(c)?inTime(c)?`展示待ち（${hmOf(nextIn())}ごろ）`:'<em class="lt">展示が未着</em>':'展示前'}${s?`　${s.arOn?'軸':'◎'}${s.w} ${esc(c.b[s.w-1].name)}${s.zb?`　<em class="zt">絞り注意 ${s.zb}</em>`:''}`:''}</small>${s?.arOn&&s.why?`<small class="yw">${esc(s.why)}</small>`:''}</span><span class="cb">${s?combo(s.main[0].k):''}</span></button>`}).join('')||(cards.length?'<p class="mut">今日のレースはすべて締め切りました。</p>':'')}
 // 合成オッズ: その組をまとめて買い、どれが当たっても同じ額が戻るようにしたときの倍率
@@ -632,7 +641,7 @@ $('ofile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
 const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
 function onFeed(d){if(!d?.races?.length)return;const a=unpack(d);feedAt=d.at;
  for(const[id,r]of Object.entries(races)){const c=a.find(x=>same(r,x));if(c&&fill(r,c)){put('races',id);if(id===cur&&!typing()){drawForm();calc()}}}
- if(d.date===today()){setCards(a);$('omsg').textContent=`${d.date.slice(5).replace('-','/')} の全${new Set(a.map(c=>c.venue)).size}場。${d.at.slice(11)} 時点のデータです。`}}
+ if(d.date===today()){setCards(a);$('omsg').textContent=`${d.date.slice(5).replace('-','/')} の全${new Set(a.map(c=>c.venue)).size}場。${/--/.test(d.at)?'':d.at.slice(11)+' 時点のデータです。'}`}}
 const feeds=new Set();function watch(date){if(!store||!store.db.collection||feeds.has(date))return;feeds.add(date);store.db.doc('cards/'+date).onSnapshot(s=>{if(s.exists)onFeed(JSON.parse(JSON.stringify(s.data())));else if(date===today()&&!s.metadata?.fromCache&&!cards.length)$('omsg').textContent='今日のレースはまだ取り込まれていません。'},()=>{$('omsg').textContent='今日のレースを読めませんでした。'})}
 
 /* 計算と展開 */
@@ -1132,7 +1141,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='6c20ee86ca'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='793611c3c9'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
