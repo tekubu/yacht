@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf-8><title>t</title><pre id=o></pre><script>
+const R='https://raw.githubusercontent.com/BoatraceOpenAPI/api/gh-pages/docs/v1/today.json',P='https://boatraceopenapi.github.io/api/v1/today.json';
+const S={pages:()=>[P,{cache:'no-cache'}],pagesQ:()=>[P+'?t='+Date.now(),{cache:'no-store'}],raw:()=>[R,{cache:'no-cache'}],rawQ:()=>[R+'?t='+Date.now(),{cache:'no-store'}]},last={},L=[];
+const T=()=>new Date(Date.now()+324e5).toISOString().slice(11,19);
+async function go(k){const t0=Date.now();try{const[u,o]=S[k](),q=await fetch(u,o),t=await q.text();let h=0;for(let i=0;i<t.length;i+=7)h=(h*31+t.charCodeAt(i))|0;const m=k+' '+q.status+' h'+(h>>>0).toString(36)+' len'+t.length+' lm:'+(q.headers.get('last-modified')||'')+' '+(Date.now()-t0)+'ms';if(last[k]!==h){last[k]=h;L.push(T()+' '+m)}}catch(e){if(last[k]!=='e'){last[k]='e';L.push(T()+' '+k+' ERR '+e)}}o.textContent=T()+'\n'+L.join('\n')}
+const all=()=>Object.keys(S).forEach(go);all();setInterval(all,15e3)</script>
