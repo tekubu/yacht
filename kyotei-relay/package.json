@@ -1,0 +1,10 @@
+{
+  "name": "makuri-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "まくりラボの中継役（持ち主ひとり専用）",
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": { "bindings": { "RELAY": { "description": "取れた展示をしまっておく場所。そのままで大丈夫です。" } } }
+}

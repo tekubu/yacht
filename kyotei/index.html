@@ -47,6 +47,7 @@ header{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 
 #v-races ol{padding-left:1.4em}#v-races a{color:var(--cy)}.file{display:block;text-align:center;background:var(--pan2);font-weight:700;border-radius:6px;padding:10px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 </style>
 <p id="omsg" class="mut" aria-live="polite">今日のレースを読み込んでいます</p>
+<p class="mut" id="rls" hidden></p>
 <h2 style="margin-top:18px">場ごとの次のレース</h2><div id="nxt"></div>
 <h2>荒れそうなレース</h2><p class="mut">展開を読んで、その展開で来る組が高配当になったレースです。買い目の配当がだいたい5,000円より下なら「中穴狙い」、5,000円以上で「穴狙い」、1万円以上で「万舟狙い」。公式オッズを入れたレースは、本物の数字で付け直します。</p><div id="big"></div>
 <details><summary>どうやって読んでる？</summary><ol class="hw"><li>選手のST、展示ST、F、風から、本番のスタートを出します。</li><li>モーターの伸びと展示タイムを足して、1マークまでの並びを出します。スタートのばらつきも入れて60通り試します。</li><li>その並びで、誰がどの決まり手で勝つかを出します。1コースが勝つ見込みが半分を切ったら、ありそうな形の中から、ふだんより一番起きやすくなっているものを選びます。</li><li>その展開で2・3着に来やすい組を買い目にします。配当を見るのは最後です。</li></ol><p>8〜12月の22,164レースで試すと、逃げ以外と読んだレースで1コースが負けたのは65%、逃げと読んだレースでは33%でした。高配当狙い（中穴・穴・万舟）になった896レースは、的中10.8%、回収率110%です。ただ的中は97本だけで、たまたまの上振れも入っています。全部のレースでは回収率84%で、買い続けると減る計算です。</p></details>
@@ -54,7 +55,7 @@ header{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 
 <h2>今日の予想の結果</h2><p class="mut">1点100円で全部買った場合です。アプリを開いていなかったレースも、同じ計算で予想を出して数えています。</p><div id="hits"></div><p class="mut" id="lnm"></p>
 <h2>場から選ぶ</h2><div id="ov" role="group" aria-label="場"></div><div id="or"></div>
 <details id="bset" style="margin-top:20px"><summary>展示とオッズをワンタップで入れる設定（最初だけ）</summary><ol class="hw"><li>下のボタンでコピーします。</li><li>このページをSafariのブックマークに追加します。</li><li>そのブックマークを編集して、名前を「公式から取込」に、URLをコピーしたものに入れ替えます。</li><li>公式の展示（直前情報）か3連単オッズ、または会場サイトのオリジナル展示の画面で、そのブックマークを押します。この画面に戻り、数字が入ります。</li></ol><button id="odb" style="width:100%">登録用のURLをコピー</button><p id="odbm" class="mut" aria-live="polite"></p><textarea id="odbt" hidden aria-label="登録用のURL" style="width:100%;height:80px"></textarea></details>
-<details><summary>今日のレースが出ないとき</summary>
+<details><summary>今日のレースが出ないとき</summary><button type="button" id="rloff" hidden style="width:100%;margin:8px 0">中継役を外す</button>
 <p class="mut">公式の番組表ファイルを自分で読み込めます。</p>
 <label>日付 <input type="date" id="odate"></label>
 <ol><li><a id="olink" target="_blank" rel="noopener">番組表をダウンロード</a>（開けないときは<a href="https://www.boatrace.jp/owpc/pc/extra/data/download.html" target="_blank" rel="noopener">公式の配布ページ</a>）</li><li>保存したファイルを選ぶ</li></ol>
@@ -605,9 +606,9 @@ function drawCards(){const rk=v=>Math.min(...cards.filter(c=>c.venue===v).map(c=
 const late=c=>!past(c)&&left(c)<=15&&!c.b.some(b=>b.time);
 // 元データは毎時1・11・21…分ごろに新しくなる。次の更新が締切に間に合うか、更新が止まっていないかを見る
 const nextIn=()=>{const d=new Date(),n=d.getHours()*60+d.getMinutes();let t=Math.floor(n/10)*10+2;if(t<n)t+=10;return t},hmOf=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,0),stuck=()=>liveNew>0&&Date.now()-liveNew>78e4,inTime=c=>{const[h,m]=c.close.split(':').map(Number);return!stuck()&&nextIn()<h*60+m-1};
-function drawWait(){const r=race(),c=cards.find(x=>same(r,x)),on=!!c&&late(c);$('wait').hidden=!on;if(on){$('wait').className=inTime(c)?'ok':'';$('waitt').textContent=inTime(c)?`展示待ちです。${hmOf(nextIn())}ごろに自動で入る見込みです（締切まであと${left(c)}分）。いまの予想は展示前のものです。`:stuck()?`締切まであと${left(c)}分。元のデータが${hmD(new Date(liveNew))}から更新されていません。いまの予想は展示前のものです。`:`締切まであと${left(c)}分。次の自動更新は${hmOf(nextIn())}ごろで、間に合わないかもしれません。いまの予想は展示前のものです。`;$('waita').href=oddsURL(r).replace('odds3t','beforeinfo')}}
+function drawWait(){const r=race(),c=cards.find(x=>same(r,x)),on=!!c&&late(c);$('wait').hidden=!on;if(on){$('wait').className=RL&&rlSt==='ok'||inTime(c)?'ok':'';$('waitt').textContent=RL&&rlSt==='ok'?`展示待ちです。公式に出しだい、1分以内に自動で入ります（締切まであと${left(c)}分）。いまの予想は展示前のものです。`:inTime(c)?`展示待ちです。${hmOf(nextIn())}ごろに自動で入る見込みです（締切まであと${left(c)}分）。いまの予想は展示前のものです。`:stuck()?`締切まであと${left(c)}分。元のデータが${hmD(new Date(liveNew))}から更新されていません。いまの予想は展示前のものです。`:`締切まであと${left(c)}分。次の自動更新は${hmOf(nextIn())}ごろで、間に合わないかもしれません。いまの予想は展示前のものです。`;$('waita').href=oddsURL(r).replace('odds3t','beforeinfo')}}
 function drawNext(){drawWait();const seen={},a=[];cards.forEach((c,i)=>{if(!past(c)&&(!seen[c.venue]||c.close<seen[c.venue].c.close))seen[c.venue]={c,i}});for(const v in seen)a.push(seen[v]);a.sort((x,y)=>x.c.close.localeCompare(y.c.close));
- $('nxt').innerHTML=a.map(({c,i})=>{const s=scan[ck(c)],m=left(c);return`<button data-r="${i}"><span class="tm ${m<=10?'soon':''}">${esc(c.close)}<small>あと${m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,0):m+"分"}</small></span><span><b>${esc(c.venue)} ${c.rno}R${gb(c)}${s?.arOn?` <em class="ana">${tagOf(s,oddsIn(c))}</em>`:''}</b><small>${c.b[0].time?'展示あり':late(c)?inTime(c)?`展示待ち（${hmOf(nextIn())}ごろ）`:'<em class="lt">展示が未着</em>':'展示前'}${s?`　${s.arOn?'軸':'◎'}${s.w} ${esc(c.b[s.w-1].name)}${s.zb?`　<em class="zt">絞り注意 ${s.zb}</em>`:''}`:''}</small>${s?.arOn&&s.why?`<small class="yw">${esc(s.why)}</small>`:''}</span><span class="cb">${s?combo(s.main[0].k):''}</span></button>`}).join('')||(cards.length?'<p class="mut">今日のレースはすべて締め切りました。</p>':'')}
+ $('nxt').innerHTML=a.map(({c,i})=>{const s=scan[ck(c)],m=left(c);return`<button data-r="${i}"><span class="tm ${m<=10?'soon':''}">${esc(c.close)}<small>あと${m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,0):m+"分"}</small></span><span><b>${esc(c.venue)} ${c.rno}R${gb(c)}${s?.arOn?` <em class="ana">${tagOf(s,oddsIn(c))}</em>`:''}</b><small>${c.b[0].time?'展示あり':late(c)?RL&&rlSt==='ok'?'展示待ち':inTime(c)?`展示待ち（${hmOf(nextIn())}ごろ）`:'<em class="lt">展示が未着</em>':'展示前'}${s?`　${s.arOn?'軸':'◎'}${s.w} ${esc(c.b[s.w-1].name)}${s.zb?`　<em class="zt">絞り注意 ${s.zb}</em>`:''}`:''}</small>${s?.arOn&&s.why?`<small class="yw">${esc(s.why)}</small>`:''}</span><span class="cb">${s?combo(s.main[0].k):''}</span></button>`}).join('')||(cards.length?'<p class="mut">今日のレースはすべて締め切りました。</p>':'')}
 // 合成オッズ: その組をまとめて買い、どれが当たっても同じ額が戻るようにしたときの倍率
 const GOOD=1.3,okOdds=r=>Object.keys(r?.odds||{}).length>=60;
 function deal(xs,od){const v=xs.map(x=>pn(od?.[x.k])),real=v.every(o=>o>0),hp=xs.reduce((a,x)=>a+x.p,0),syn=1/xs.reduce((a,x,i)=>a+1/(real?v[i]:x.h/100),0);return{xs,hp,syn,real,line:GOOD/hp,ev:hp*syn}}
@@ -677,6 +678,7 @@ function pickScn(){if(scn==='ex'&&!resX)scn='all';if(scn!=='all'&&scn!=='ex'&&!s
  $('basis').textContent='予想の順番は、①選手・展示・風から本番のスタートを出す、②モーターと展示の伸びを足して1マークまでの並びを出す、③その並びで起きやすい展開を決める、④その展開で来る組を買い目にする、です。2026年4〜12月の4万レースの、実際のスタートと結果から学習しています。';
  shotSet();drawBets()}
 $('wset').onclick=()=>{location.hash='races';setTimeout(()=>{const d=$('bset');d.open=true;d.scrollIntoView()},120)};
+setTimeout(()=>rlShow());
 $('zb').onclick=$('mainp').onclick=e=>{if(e.target.id==='odp2'){$('odp').click();$('odo').scrollIntoView({block:'center'});return}const z=e.target.id==='seeZ';if(e.target.id!=='seeS'&&!z)return;scn=z?'ZB':'all';ti=0;pickScn();$('sim').scrollIntoView({block:'start',behavior:'smooth'});play()};
 $('next').onclick=()=>{ti=(ti+1)%Math.min(8,vw.list.length);shotSet();play()};
 
@@ -1062,7 +1064,23 @@ function useEx(c,x){if(c.b.some(b=>b.time)){openCard(c);return c.venue+c.rno+'R�
 const okEx=x=>x.t.filter(v=>/^[5-8]\.\d\d$/.test(v)).length>=4&&x.t.every(v=>v===''||/^[5-8]\.\d\d$/.test(v))&&x.l.every(v=>v===''||/^-?\d\.\d$/.test(v))&&x.s.every(v=>/^[1-6]([FL]?\.\d\d|L)$/.test(v))&&x.w.every(v=>/^\d{0,2}$/.test(v));
 function readEx(text){const T=String(text).replace(/　/g,' '),t=['','','','','',''],l=[...t],s=[];for(const m of T.matchAll(/(?:^|\s)([1-6])\s+(\D{2,24}?)\s+\d\d\.\dkg\s+(\d\.\d\d)\s+(-?\d\.\d)/g)){t[m[1]-1]=m[3];l[m[1]-1]=m[4]}
  const q=T.split(/スタート展示/)[1]||'';for(const m of q.split(/水面気象/)[0].matchAll(/(?:^|\s)([1-6])\s*([FL]?\.\d\d|L)(?=\s|$)/g))s.push(m[1]+m[2]);const n=x=>(x.exec(T)||[])[1]||'';return{t,l,s:s.slice(0,6),w:['',n(/風速\s*(\d+)m/),n(/波高\s*(\d+)cm/)]}}
-let pend=null;function hashOdds(){const r_=/^#r=(.+)/.exec(location.hash);if(r_){const a=decodeURIComponent(r_[1]).slice(0,3000).split('_'),v=Object.keys(VSITE).find(k=>VSITE[k].includes(String(a[0]).replace(/^www\./,''))&&a[0].length>5);history.replaceState(null,'','#tenkai');pend={r:readOri(a.slice(2).join('_')),h:{venue:v,rno:+a[1]||0}};return applyPend()}const m=/^#([ox])=(.+)/.exec(location.hash);if(!m)return;const a=decodeURIComponent(m[2]).split('_');history.replaceState(null,'','#tenkai');if(!/^\d{2}$/.test(a[0])||!/^\d{8}$/.test(a[2]))return;const p={venue:JCD[+a[0]],rno:+a[1],date:a[2].replace(/(....)(..)(..)/,'$1-$2-$3')};
+let pend=null;// 中継役（持ち主専用）。つないだスマホだけが、公式の展示とオッズを自動で受け取る
+let RL=null,rlAt=0,rlSince=0,rlDay='',rlOdds=0,rlSt='',rlBusy=false;try{RL=JSON.parse(localStorage.getItem('ml/relay')||'null')}catch(e){}
+const rlGet=async p=>{const q=await fetch(RL.u+p,{headers:{'x-k':RL.k},cache:'no-store'});if(q.status===401)throw Error('key');if(!q.ok)throw Error(q.status);return q.json()};
+// 表の行から、手で貼り付けたときと同じ形にする
+function rlEx(x){const t=['','','','','',''],l=[...t],s=[];for(const c of x.rows){if(c.length>=8&&/^[1-6]$/.test(c[0])&&/^\d\.\d\d$/.test(c[4])){t[c[0]-1]=c[4];l[c[0]-1]=/^-?\d\.\d$/.test(c[5])?c[5]:''}else if(c.length<4){const m=/^([1-6])([FL]?\.\d\d|L)$/.exec(c.join('').replace(/\s/g,''));if(m)s.push(m[1]+m[2])}}return{t,l,s:s.slice(0,6),w:x.w||['','','']}}
+function rlShow(){$('rls').hidden=!RL;$('rloff').hidden=!RL;$('rls').textContent=!RL?'':rlSt==='key'?'中継役の鍵が合いません。つなぎ直してください。':rlSt==='ng'?'中継役につながりません。いまは公開データだけで動いています。':rlSt.startsWith('block')?`公式が中継役からの読み取りを受け付けていません（${rlSt.slice(5)}）。いまは公開データだけで動いています。`:'公式とつながっています。展示とオッズは自動で入ります。'}
+async function relay(){if(!RL||rlBusy||document.hidden||!cards.length||Date.now()-rlAt<2e4)return;rlBusy=true;rlAt=Date.now();const d=today().replace(/-/g,'');if(rlDay!==d){rlDay=d;rlSince=0}
+ try{const r=race(),c=cards.find(z=>same(r,z)),i=c&&!past(c)?JN[c.venue]+'-'+c.rno:'',view=location.hash==='#tenkai'||location.hash==='#bets';
+  const j=await rlGet('/ex?since='+rlSince+(i&&view&&late(c)?'&i='+i:''));rlSt=j.block?'block'+j.block.status:'ok';
+  if(j.day===d){let n=0,me=false;for(const x of j.items){rlSince=Math.max(rlSince,x.at);const[v,k]=x.i.split('-'),q=cards.find(z=>JN[z.venue]===+v&&z.rno===+k);if(!q||q.b.some(b=>b.time))continue;const e=rlEx(x);if(!okEx(e))continue;try{localStorage.setItem(tapKey(q),JSON.stringify(e))}catch(_){}
+    tapFill(q);delete scan[ck(q)];n++;for(const[id,z]of Object.entries(races))if(same(z,q)&&fill(z,q)){put('races',id);if(id===cur)me=true}}
+   if(n){if(me&&!typing()){drawForm();calc()}drawCards();scanRe()}}
+  if(i&&view&&!j.block&&Date.now()-rlOdds>28e3&&!typing()){rlOdds=Date.now();const o=await rlGet('/odds?i='+i);if(o.o?.length===120&&o.i===i&&same(race(),c)){const m=Object.fromEntries(OKEY.map((k,z)=>[k,o.o[z]]).filter(z=>/^\d{1,5}(\.\d)?$/.test(z[1])));if(Object.keys(m).length>=60)useOdds(m,/^\d+:\d\d$/.test(o.t)?o.t:'締切')}}
+ }catch(e){rlSt=e.message==='key'?'key':'ng'}finally{rlBusy=false;rlShow()}}
+setInterval(relay,4e3);document.addEventListener('visibilitychange',()=>{rlAt=0;relay()});addEventListener('hashchange',()=>{if(Date.now()-rlAt>5e3)rlAt=0;setTimeout(relay,300)});
+$('rloff').onclick=()=>{RL=null;try{localStorage.removeItem('ml/relay')}catch(e){}rlShow()};
+function hashOdds(){const w_=/^#w=(.+)/.exec(location.hash);if(w_){history.replaceState(null,'','#races');const[u,k]=decodeURIComponent(w_[1]).split('|');if(/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(u)&&/^[0-9a-f]{48}$/.test(k||'')&&(!RL||RL.u===u||confirm('別の中継役につなぎ替えますか？'))){RL={u,k};try{localStorage.setItem('ml/relay',JSON.stringify(RL))}catch(e){}rlAt=0;rlSince=0;rlSt='';rlShow();setTimeout(relay,1500)}return}const r_=/^#r=(.+)/.exec(location.hash);if(r_){const a=decodeURIComponent(r_[1]).slice(0,3000).split('_'),v=Object.keys(VSITE).find(k=>VSITE[k].includes(String(a[0]).replace(/^www\./,''))&&a[0].length>5);history.replaceState(null,'','#tenkai');pend={r:readOri(a.slice(2).join('_')),h:{venue:v,rno:+a[1]||0}};return applyPend()}const m=/^#([ox])=(.+)/.exec(location.hash);if(!m)return;const a=decodeURIComponent(m[2]).split('_');history.replaceState(null,'','#tenkai');if(!/^\d{2}$/.test(a[0])||!/^\d{8}$/.test(a[2]))return;const p={venue:JCD[+a[0]],rno:+a[1],date:a[2].replace(/(....)(..)(..)/,'$1-$2-$3')};
  if(m[1]==='o'&&a.length===124){p.at=/^\d+:\d+$/.test(a[3])?a[3]:'締切';p.o=Object.fromEntries(OKEY.map((k,i)=>[k,a[i+4]]).filter(x=>/^\d{1,5}(\.\d)?$/.test(x[1])));pend=p}
  if(m[1]==='x'&&a.length===19){p.x={t:a.slice(3,9),l:a.slice(9,15),s:a[15]?a[15].split('~'):[],w:a.slice(16,19)};if(okEx(p.x))pend=p}applyPend()}
 function applyPend(){if(!pend)return;if('r'in pend){if(!cards.length)return;const q=pend;pend=null;const t=useOri(q.r,q.h);location.hash='tenkai';$('odm').textContent=t;return}const p=pend,id=Object.keys(races).find(k=>!races[k].sample&&races[k].date===p.date&&races[k].venue===p.venue&&+races[k].rno===p.rno),c=cards.find(x=>x.date===p.date&&x.venue===p.venue&&x.rno===p.rno);if(!c&&(!id||p.x))return;pend=null;let msg='公式オッズを入れました。';if(p.x)msg=useEx(c,p.x);else{if(c)openCard(c);else cur=id;all();useOdds(p.o,p.at)}location.hash='tenkai';$('odm').textContent=msg}
@@ -1141,7 +1159,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='793611c3c9'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='9f90d173d8'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
