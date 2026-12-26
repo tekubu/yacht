@@ -1,9 +1,9 @@
-// まくりラボの中継役。持ち主ひとりのために、締切が近いレースの展示と、いま見ているレースのオッズだけを取りに行く。
+// まくりラボの中継役。持ち主ひとりのために、締切が近いレースの展示と、締切6分前のオッズ（1レース1回）、いま見ているレースのオッズだけを取りに行く。
 // ・最初に「つなぐ」を押した人だけが使える（鍵は中継役の中で作り、ほかの人には出さない）
 // ・公式への負担を小さくするため、1分に最大6ページ。取れたレースは二度と見に行かない
 // ・公式に断られたら（403・429）すぐ止めて、30分は行かない。回り道はしない
 import { DurableObject } from 'cloudflare:workers';
-import { oddsOf, slim, windOf, hasEx, closesOf, planOf, pick, jst } from './core.js';
+import { oddsOf, slim, windOf, hasEx, closesOf, planOf, pick, pickOdds, jst } from './core.js';
 
 const APP = 'https://tekubu.github.io', APPURL = APP + '/yacht/kyotei/';
 const FEED = 'https://raw.githubusercontent.com/BoatraceOpenAPI/api/gh-pages/docs/v1/today.json';
@@ -25,6 +25,7 @@ export class Relay extends DurableObject {
     super(ctx, env); this.sql = ctx.storage.sql; this.tried = {}; this.oc = {}; this.busy = false;
     this.sql.exec('CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS ex(id TEXT PRIMARY KEY, day TEXT, at INTEGER, body TEXT)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS od(id TEXT PRIMARY KEY, day TEXT, at INTEGER, close INTEGER, body TEXT)');
   }
   get(k) { const r = [...this.sql.exec('SELECT v FROM kv WHERE k=?', k)][0]; return r ? JSON.parse(r.v) : null; }
   put(k, v) { this.sql.exec('INSERT INTO kv(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v', k, JSON.stringify(v)); }
@@ -48,13 +49,21 @@ export class Relay extends DurableObject {
     if (!hasEx(rows)) return false;
     this.sql.exec('INSERT OR REPLACE INTO ex(id,day,at,body) VALUES(?,?,?,?)', day + ':' + id, day, Date.now(), JSON.stringify({ i: id, rows: rows.filter(r => r.length < 12), w: windOf(h) })); return true;
   }
+  hasOd(id) { return [...this.sql.exec('SELECT 1 AS n FROM od WHERE id=?', id)].length > 0; }
+  async getOdds(jcd, rno, day, c) {
+    const h = await this.official('odds3t', jcd, rno, day); if (!h) return null;
+    const o = oddsOf(slim(h)), t = /オッズ更新時間[^0-9]{0,40}(\d{1,2}:\d\d)/.exec(h.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')), d = { at: Date.now(), i: jcd + '-' + rno, day, t: t ? t[1] : '締切', o: o.length === 120 ? o : [] };
+    if (c && d.o.length) this.sql.exec('INSERT OR REPLACE INTO od(id,day,at,close,body) VALUES(?,?,?,?,?)', day + ':' + d.i, day, d.at, c, JSON.stringify(d)); return d;
+  }
   async tick() {
     if (!this.get('key') || this.busy) return; this.busy = true;
     try {
-      const { day, min } = jst(); if (this.day !== day) { this.day = day; this.tried = {}; this.sql.exec('DELETE FROM ex WHERE day<>?', day); }
+      const { day, min } = jst(); if (this.day !== day) { this.day = day; this.tried = {}; this.sql.exec('DELETE FROM ex WHERE day<>?', day); this.sql.exec('DELETE FROM od WHERE day<>?', day); }
       const p = await this.plan(day); this.put('tick', { at: Date.now(), plan: p ? Object.keys(p.v).length : 0 }); if (!p) return;
       const a = pick(p.v, min, this.tried, id => this.has(day + ':' + id)); for (const x of a) this.tried[x.id] = min;
-      await Promise.allSettled(a.map(x => this.getEx(x.jcd, x.rno, day, p)));
+      // 残りの枠で、締切6分前からのオッズを1レース1回だけ
+      const b = pickOdds(p.v, min, 6 - a.length, id => this.tried['o' + id] || this.hasOd(day + ':' + id)); for (const x of b) this.tried['o' + x.id] = 1;
+      await Promise.allSettled([...a.map(x => this.getEx(x.jcd, x.rno, day, p)), ...b.map(x => this.getOdds(x.jcd, x.rno, day, x.c))]);
     } finally { this.busy = false; }
   }
   async fetch(req) {
@@ -70,13 +79,12 @@ export class Relay extends DurableObject {
       const s = +u.searchParams.get('since') || 0, b = this.get('block');
       // いま開いているレースがまだなら、順番を待たずに見に行く（20秒に1回まで）
       if (ok && !this.has(day + ':' + m[1] + '-' + m[2]) && Date.now() - (this.oc['x' + m[0]] || 0) > 2e4) { this.oc['x' + m[0]] = Date.now(); try { await this.getEx(+m[1], +m[2], day, await this.plan(day)); } catch (e) {} }
-      return json({ day, now: Date.now(), last: this.get('last'), tick: this.get('tick'), block: b && Date.now() < b.until ? b : null, items: [...this.sql.exec('SELECT at,body FROM ex WHERE day=? AND at>? ORDER BY at', day, s)].map(r => ({ at: r.at, ...JSON.parse(r.body) })) });
+      return json({ day, now: Date.now(), last: this.get('last'), tick: this.get('tick'), block: b && Date.now() < b.until ? b : null, items: [...this.sql.exec('SELECT at,body FROM ex WHERE day=? AND at>? ORDER BY at', day, s)].map(r => ({ at: r.at, ...JSON.parse(r.body) })), od: [...this.sql.exec('SELECT body FROM od WHERE day=? AND at>? AND close>=? ORDER BY at', day, s, min)].map(r => JSON.parse(r.body)) });
     }
     if (u.pathname === '/odds' && ok) {
       const c = this.oc[m[0]]; if (c && Date.now() - c.at < 25e3) return json(c);
-      const h = await this.official('odds3t', +m[1], +m[2], day); if (!h) return json({ err: 'official', last: this.get('last') }, 502);
-      const o = oddsOf(slim(h));
-      const t = /オッズ更新時間[^0-9]{0,40}(\d{1,2}:\d\d)/.exec(h.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')), d = { at: Date.now(), i: m[0], day, t: t ? t[1] : '締切', o: o.length === 120 ? o : [] }; this.oc[m[0]] = d; return json(d);
+      const d = await this.getOdds(+m[1], +m[2], day, 0); if (!d) return json({ err: 'official', last: this.get('last') }, 502);
+      this.oc[m[0]] = d; return json(d);
     }
     return json({ err: 'path' }, 404);
   }

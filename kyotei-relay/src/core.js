@@ -26,3 +26,7 @@ export function pick(v, min, tried, has) {
 export function oddsOf(rows) {
   const o = []; for (const r of rows) { if (r.length === 18) r.forEach((v, i) => i % 3 === 2 && o.push(v)); else if (r.length === 12 && o.length && /^[1-6]$/.test(r[0])) r.forEach((v, i) => i % 2 && o.push(v)); } return o;
 }
+// 締切6分前になったレースのオッズ。近い順に、空いている枠の数だけ
+export function pickOdds(v, min, n, has) {
+  const a = []; for (const j in v) v[j].forEach((c, i) => { const l = c - min, id = j + '-' + (i + 1); if (c && l >= 1 && l <= 6 && !has(id)) a.push({ id, jcd: +j, rno: i + 1, c, l }); }); return a.sort((x, y) => x.l - y.l).slice(0, Math.max(0, n));
+}
