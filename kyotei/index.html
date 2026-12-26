@@ -500,7 +500,7 @@ const olink=()=>{const d=$('odate').value.replace(/-/g,'');$('olink').href=`http
 $('odate').value=today();olink();$('odate').onchange=olink;
 const same=(r,c)=>!r.sample&&r.date===c.date&&r.venue===c.venue&&+r.rno===c.rno,ck=c=>c.date+c.venue+c.rno;
 const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,0)+':'+String(d.getMinutes()).padStart(2,0)};
-const past=c=>!!c.res||c.date<today()||c.date===today()&&c.close&&c.close<hm();
+const past=c=>!!c.res||c.date<today()||c.date===today()&&c.close&&c.close<=hm();
 // 学習: 公開データの結果から毎日おぼえる。続きはこの端末に保存する
 let LN=null;const lkey=r=>({s:JN[r.venue],reg:r.boats.map(b=>b.reg||0),mn:r.boats.map(b=>b.mno||0),t:dayN(r.date)});
 async function learnDay(a,t){const Q=[];let n=0;for(const c of a){const P=(c.res.match(/[1-6]/g)||[]).map(x=>x-1);if(P.length!==3)continue;const r=mk(c),o=predict(r).o,C=o.C,w=P[0];if(C[w]!==1&&!['差し','まくり','まくり差し'].includes(c.tech))continue;
@@ -620,7 +620,7 @@ const sig=c=>(STATS?1:0)+'L'+(LN?.t||0)+c.b.map(b=>[b.win,b.motor,b.avg,b.f,b.ex
 function scanAll(){const job=++sj,q=cards.filter(c=>scan[ck(c)]?.sig!==sig(c));let i=0;const step=()=>{if(job!==sj)return;const t=performance.now();while(i<q.length&&performance.now()-t<24){const c=q[i++],rc=mk(c),p0=predict(rc);if(!c.res&&!past(c))fzPut(c,p0);const p=fzUse(c,p0);const al=[...p.main,...p.sub].map(x=>x.h);scan[ck(c)]={w:p.w,kn:p.S.name,main:p.main,sub:p.sub,tag:p.tag,arOn:p.arOn,lose:p.S.c!==1,lo:Math.min(...al),hi:Math.max(...al),zb:p.zb&&p.S.id!=='ZB'?p.zb.w+1:0,why:p.S.c!==1?whyShort(rc,p):'',sig:sig(c)}}if(i<q.length)setTimeout(step,4);else{fzSave();drawCards();if(pr?.arOn&&!typing())drawMain()}};step()}
 function scanRe(){for(const r of Object.values(races)){const c=cards.find(x=>same(r,x));if(c)fill(r,c)}if(cards.length){scanAll();drawForm();calc()}}
 function setCards(a){a.forEach(tapFill);a.forEach(oriFill);cards=a;setTimeout(applyPend);if(cur==='sample'){const n=a.filter(c=>!past(c)).sort((x,y)=>x.close.localeCompare(y.close))[0]||a[a.length-1];const id=uid();races[id]=mk(n);cur=id;all()}else{drawCards();drawMain()}scanAll()}
-setInterval(()=>{if(cards.length&&!document.hidden){drawCards();ageTick()}},30e3);
+let lastM='';const tick=()=>{if(!cards.length||document.hidden||lastM===hm())return;lastM=hm();drawCards();ageTick()};setInterval(tick,2e3);document.addEventListener('visibilitychange',tick);addEventListener('pageshow',tick);
 $('ov').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('ov').scrollLeft;ovn=b.dataset.v;drawCards();$('ov').scrollLeft=x};
 $('or').onclick=$('hot').onclick=$('big').onclick=$('nxt').onclick=$('hits').onclick=e=>{const b=e.target.closest('button');if(b)openCard(cards[+b.dataset.r])};
 $('ofile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('omsg').textContent='読み込んでいます';
@@ -1129,7 +1129,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='3bd978ec9e'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='d15a1e4ebb'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
