@@ -53,7 +53,7 @@ header{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 
 <div id="hoth" hidden><h2>合成オッズが美味しい順</h2></div><div id="hot"></div>
 <h2>今日の予想の結果</h2><p class="mut">1点100円で全部買った場合です。アプリを開いていなかったレースも、同じ計算で予想を出して数えています。</p><div id="hits"></div><p class="mut" id="lnm"></p>
 <h2>場から選ぶ</h2><div id="ov" role="group" aria-label="場"></div><div id="or"></div>
-<details style="margin-top:20px"><summary>オッズをワンタップで入れる設定（最初だけ）</summary><ol class="hw"><li>下のボタンでコピーします。</li><li>このページをSafariのブックマークに追加します。</li><li>そのブックマークを編集して、名前を「公式から取込」に、URLをコピーしたものに入れ替えます。</li><li>公式の展示（直前情報）か3連単オッズ、または会場サイトのオリジナル展示の画面で、そのブックマークを押します。この画面に戻り、数字が入ります。</li></ol><button id="odb" style="width:100%">登録用のURLをコピー</button><p id="odbm" class="mut" aria-live="polite"></p><textarea id="odbt" hidden aria-label="登録用のURL" style="width:100%;height:80px"></textarea></details>
+<details id="bset" style="margin-top:20px"><summary>展示とオッズをワンタップで入れる設定（最初だけ）</summary><ol class="hw"><li>下のボタンでコピーします。</li><li>このページをSafariのブックマークに追加します。</li><li>そのブックマークを編集して、名前を「公式から取込」に、URLをコピーしたものに入れ替えます。</li><li>公式の展示（直前情報）か3連単オッズ、または会場サイトのオリジナル展示の画面で、そのブックマークを押します。この画面に戻り、数字が入ります。</li></ol><button id="odb" style="width:100%">登録用のURLをコピー</button><p id="odbm" class="mut" aria-live="polite"></p><textarea id="odbt" hidden aria-label="登録用のURL" style="width:100%;height:80px"></textarea></details>
 <details><summary>今日のレースが出ないとき</summary>
 <p class="mut">公式の番組表ファイルを自分で読み込めます。</p>
 <label>日付 <input type="date" id="odate"></label>
@@ -74,7 +74,7 @@ header{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 
 #cv{width:100%;aspect-ratio:380/480;display:block;border-radius:8px;border:1px solid var(--line)}
 #sc{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}#sc button{flex:none;line-height:1.25;text-align:left}#sc small{display:block;font-weight:500}
 #cap{min-height:3.2em;margin:10px 0;font-weight:700}#seek{width:100%;padding:0;accent-color:var(--cy);border:0;background:none}
-.lt{color:var(--or);font-weight:700}#wait{margin-top:14px;padding:12px 14px;border-radius:8px;background:#3a1210;border:1px solid var(--or)}#wait p{margin:0 0 10px;font-weight:700}#wait a{display:block;text-align:center;padding:10px;border-radius:6px;background:var(--or);color:#fff;font-weight:900;text-decoration:none}
+.lt{color:var(--or);font-weight:700}#wait{margin-top:14px;padding:12px 14px;border-radius:8px;background:#3a1210;border:1px solid var(--or)}#wait.ok{background:#0b2230;border-color:#2c5a72}#wait.ok a{background:#1b3a4c}#wait button{width:100%;margin-top:8px;background:none;min-height:40px;font-size:14px}#wait p{margin:0 0 10px;font-weight:700}#wait a{display:block;text-align:center;padding:10px;border-radius:6px;background:var(--or);color:#fff;font-weight:900;text-decoration:none}
 .sbh{margin:-6px 0 12px;color:var(--mut)}.sbh b{font:italic 800 24px/1 var(--num);color:var(--ink)}#why{margin:14px 0}#why h2{margin:0 0 8px;font-size:21px}#why h3{margin:18px 0 8px}.wh{font-weight:900;margin:12px 0 2px}.wy{list-style:none;margin:0;padding:0}.wy li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}.wy b{font-size:14px}.wy span{color:var(--mut)}.wy em{font:italic 800 20px/1 var(--num)}.wy .up em{color:var(--cy)}.wy .dn em{color:var(--or)}
 #qs{display:flex;flex-wrap:wrap;gap:6px}#qs button{padding:6px 12px;border-radius:99px;font-size:15px}#qf{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;margin:10px 0}.qa1{border-top:1px solid var(--line);padding:10px 0}.qa1 .q{font-weight:900;color:var(--cy)}
 #val{margin:14px 0}#val h2{margin:0 0 8px;font-size:21px}#val .dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;margin:6px 0;padding:9px 12px}.dl small,.ln small{display:block;font-weight:500;font-size:13px;color:var(--mut);line-height:1.4}.ln{text-align:right;font-size:14px}.ln b{font:italic 800 22px/1.1 var(--num);color:var(--cy)}
@@ -93,7 +93,7 @@ header{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 
 .nb{text-align:center;font:italic 800 28px/1 var(--num)}.nb i{display:block;font:500 12px/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--mut)}.n5{color:#ffd21f}.n4{color:var(--or)}.n1,.n2{color:var(--mut)}
 .ri{display:grid;grid-template-columns:28px minmax(0,1fr) 30px 30px 50px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.ri small{display:block;color:var(--mut);font-size:13px;line-height:1.4}.ty{margin-left:8px;font-size:13px;font-weight:900;color:var(--cy)}.gr{font:italic 800 29px/1 var(--num);text-align:center}.gr i{display:block;font:500 13px/1.3 "Zen Kaku Gothic New",sans-serif;color:var(--mut)}.gS{color:#ffd91f}.gA{color:var(--or)}.gB{color:var(--cy)}.gD{color:var(--mut)}
 </style>
-<div id="wait" hidden><p id="waitt"></p><a id="waita" target="_blank" rel="noopener">公式の展示を開く</a></div>
+<div id="wait" hidden><p id="waitt"></p><a id="waita" target="_blank" rel="noopener">公式の展示を開く</a><button type="button" id="wset">公式からワンタップで入れる設定</button></div>
 <div id="mainp" class="pan"></div>
 <div id="odo"><button id="odp" hidden>貼り付ける</button><textarea id="odt" hidden aria-label="コピーした表の貼り付け"></textarea><p id="odm" class="mut" aria-live="polite"></p></div>
 <section id="x2" class="pan" hidden></section>
@@ -594,9 +594,11 @@ function drawCards(){const rk=v=>Math.min(...cards.filter(c=>c.venue===v).map(c=
  $('or').innerHTML=cards.map((c,i)=>{if(c.venue!==ovn)return'';const s=scan[ck(c)];return`<button data-r="${i}" class="${past(c)?'past':''}">${c.rno}R${gb(c)}　${esc(c.close)}<small>${c.res?`結果 ${esc(c.res)}　${yen(+c.pay||0)}`:past(c)?'結果待ち':c.b[0].time?'展示あり':'展示前'}${c.fixed?'・進入固定':''}</small><small>${!s?'計算中':c.res?hitTag(judge(s,c.res),s,+c.pay):`${s.arOn?`<em class="ana">${tagOf(s,oddsIn(c))}</em>`:s.tag} ${s.main[0].k}`}</small></button>`}).join('');drawNext();drawHot();drawHits()}
 // 締切15分前を切っても展示が届いていないレース
 const late=c=>!past(c)&&left(c)<=15&&!c.b.some(b=>b.time);
-function drawWait(){const r=race(),c=cards.find(x=>same(r,x)),on=!!c&&late(c);$('wait').hidden=!on;if(on){$('waitt').textContent=`締切まであと${left(c)}分。展示がまだ届いていないので、この予想は展示前のものです。公式に出ていれば、すぐ入れられます。`;$('waita').href=oddsURL(r).replace('odds3t','beforeinfo')}}
+// 元データは毎時1・11・21…分に新しくなり、届くのはその2分後くらい。次の更新が締切に間に合うかを見る
+const nextIn=()=>{const d=new Date(),n=d.getHours()*60+d.getMinutes();let t=Math.floor(n/10)*10+3;if(t<=n)t+=10;return t},hmOf=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,0),inTime=c=>{const[h,m]=c.close.split(':').map(Number);return nextIn()<h*60+m-1};
+function drawWait(){const r=race(),c=cards.find(x=>same(r,x)),on=!!c&&late(c);$('wait').hidden=!on;if(on){$('wait').className=inTime(c)?'ok':'';$('waitt').textContent=inTime(c)?`展示待ちです。${hmOf(nextIn())}ごろに自動で入る見込みです（締切まであと${left(c)}分）。いまの予想は展示前のものです。`:`締切まであと${left(c)}分。次の自動更新は${hmOf(nextIn())}ごろで、間に合わないかもしれません。いまの予想は展示前のものです。`;$('waita').href=oddsURL(r).replace('odds3t','beforeinfo')}}
 function drawNext(){drawWait();const seen={},a=[];cards.forEach((c,i)=>{if(!past(c)&&(!seen[c.venue]||c.close<seen[c.venue].c.close))seen[c.venue]={c,i}});for(const v in seen)a.push(seen[v]);a.sort((x,y)=>x.c.close.localeCompare(y.c.close));
- $('nxt').innerHTML=a.map(({c,i})=>{const s=scan[ck(c)],m=left(c);return`<button data-r="${i}"><span class="tm ${m<=10?'soon':''}">${esc(c.close)}<small>あと${m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,0):m+"分"}</small></span><span><b>${esc(c.venue)} ${c.rno}R${gb(c)}${s?.arOn?` <em class="ana">${tagOf(s,oddsIn(c))}</em>`:''}</b><small>${c.b[0].time?'展示あり':late(c)?'<em class="lt">展示が未着</em>':'展示前'}${s?`　${s.arOn?'軸':'◎'}${s.w} ${esc(c.b[s.w-1].name)}${s.zb?`　<em class="zt">絞り注意 ${s.zb}</em>`:''}`:''}</small>${s?.arOn&&s.why?`<small class="yw">${esc(s.why)}</small>`:''}</span><span class="cb">${s?combo(s.main[0].k):''}</span></button>`}).join('')||(cards.length?'<p class="mut">今日のレースはすべて締め切りました。</p>':'')}
+ $('nxt').innerHTML=a.map(({c,i})=>{const s=scan[ck(c)],m=left(c);return`<button data-r="${i}"><span class="tm ${m<=10?'soon':''}">${esc(c.close)}<small>あと${m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,0):m+"分"}</small></span><span><b>${esc(c.venue)} ${c.rno}R${gb(c)}${s?.arOn?` <em class="ana">${tagOf(s,oddsIn(c))}</em>`:''}</b><small>${c.b[0].time?'展示あり':late(c)?inTime(c)?`展示待ち（${hmOf(nextIn())}ごろ）`:'<em class="lt">展示が未着</em>':'展示前'}${s?`　${s.arOn?'軸':'◎'}${s.w} ${esc(c.b[s.w-1].name)}${s.zb?`　<em class="zt">絞り注意 ${s.zb}</em>`:''}`:''}</small>${s?.arOn&&s.why?`<small class="yw">${esc(s.why)}</small>`:''}</span><span class="cb">${s?combo(s.main[0].k):''}</span></button>`}).join('')||(cards.length?'<p class="mut">今日のレースはすべて締め切りました。</p>':'')}
 // 合成オッズ: その組をまとめて買い、どれが当たっても同じ額が戻るようにしたときの倍率
 const GOOD=1.3,okOdds=r=>Object.keys(r?.odds||{}).length>=60;
 function deal(xs,od){const v=xs.map(x=>pn(od?.[x.k])),real=v.every(o=>o>0),hp=xs.reduce((a,x)=>a+x.p,0),syn=1/xs.reduce((a,x,i)=>a+1/(real?v[i]:x.h/100),0);return{xs,hp,syn,real,line:GOOD/hp,ev:hp*syn}}
@@ -665,6 +667,7 @@ function pickScn(){if(scn==='ex'&&!resX)scn='all';if(scn!=='all'&&scn!=='ex'&&!s
  drawMain();
  $('basis').textContent='予想の順番は、①選手・展示・風から本番のスタートを出す、②モーターと展示の伸びを足して1マークまでの並びを出す、③その並びで起きやすい展開を決める、④その展開で来る組を買い目にする、です。2026年4〜12月の4万レースの、実際のスタートと結果から学習しています。';
  shotSet();drawBets()}
+$('wset').onclick=()=>{location.hash='races';setTimeout(()=>{const d=$('bset');d.open=true;d.scrollIntoView()},120)};
 $('zb').onclick=$('mainp').onclick=e=>{if(e.target.id==='odp2'){$('odp').click();$('odo').scrollIntoView({block:'center'});return}const z=e.target.id==='seeZ';if(e.target.id!=='seeS'&&!z)return;scn=z?'ZB':'all';ti=0;pickScn();$('sim').scrollIntoView({block:'start',behavior:'smooth'});play()};
 $('next').onclick=()=>{ti=(ti+1)%Math.min(8,vw.list.length);shotSet();play()};
 
@@ -1129,7 +1132,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='d15a1e4ebb'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='6c20ee86ca'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
