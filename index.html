@@ -190,7 +190,7 @@ function draw(){
     const s=S.scores[p]; w.style.display=s?'':'none'; ['tu','tl'].forEach(i=>$(i).querySelectorAll('i')[p].style.display=s?'':'none'); if(!s) return;
     w.className=!S.over&&p===S.turn?'on':'';
     const u=upper(s), t=total(s);
-    w.children[0].textContent=(S.luck?.[p]?'🔥':'')+S.names[p]+(S.gid&&S.ids[p]===PID?'（自分）':''); w.children[1].textContent=t;
+    w.children[0].textContent=S.names[p]+(S.gid&&S.ids[p]===PID?'（自分）':''); w.children[1].textContent=t;
     const eu=$('tu').querySelectorAll('i')[p], el=$('tl').querySelectorAll('i')[p];
     eu.textContent=u; eu.className=u>=63?'hit':''; el.textContent=sum(s.slice(6).map(x=>x||0));
   });
@@ -249,9 +249,13 @@ const T=(()=>{
     return [0,1,2,3,4].sort((a,b)=>(back?0:(th[a]?1:0)-(th[b]?1:0))||S.dice[a]-S.dice[b]||a-b) };
   const home=i=>S.held[i]?[(kept().indexOf(i)-2)*1.45,yk,.5]:[(row().indexOf(i)-2)*1.45,(y0+y1)/2,.5];
 
-  api.click=v=>{ if(api.mute||!ac) return; const t=ac.currentTime,n=Math.floor(ac.sampleRate*.045),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);
-    for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/n*7);
-    const s=ac.createBufferSource(),f=ac.createBiquadFilter(),e=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=rnd(1300,2900);f.Q.value=1.6;e.gain.value=Math.min(v,1)*.9;s.connect(f).connect(e).connect(ac.destination);s.start(t) };
+  const noise=(t,len,type,f,q,vol,pow=6)=>{ const n=Math.floor(ac.sampleRate*len),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0); for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/n*pow);
+    const s=ac.createBufferSource(),l=ac.createBiquadFilter(),e=ac.createGain();s.buffer=b;l.type=type;l.frequency.value=f;l.Q.value=q;e.gain.value=vol;s.connect(l).connect(e).connect(ac.destination);s.start(t) };
+  const thud=(t,f0,f1,len,vol,type='sine')=>{ const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len);e.gain.setValueAtTime(vol,t);e.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(e).connect(ac.destination);o.start(t);o.stop(t+len) };
+  api.click=v=>{ if(api.mute||!ac) return; const t=ac.currentTime; v=Math.min(v,1); noise(t,.07,'lowpass',rnd(620,950),.8,v*.9); thud(t,rnd(250,320),rnd(105,135),.11,v*.6,'triangle') };
+  api.cracker=()=>{ if(api.mute||!ac) return; const t=ac.currentTime+.02;
+    [[0,.9],[.16,.6],[.34,.75]].forEach(([d,v])=>{ noise(t+d,.05,'highpass',900,.5,v,5); noise(t+d,.3,'lowpass',1500,.6,v,8); thud(t+d,210,55,.16,v*.7) });
+    for(let i=0;i<26;i++) noise(t+.1+Math.random()*1.1,.02,'bandpass',rnd(3000,7000),2,rnd(.03,.12),4) };
   addEventListener('pointerup',()=>{ try{ ac??=new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume().catch(()=>{}) }catch(e){} },true);
 
   // 投げ始めから止まるまでを先に計算する
@@ -408,17 +412,37 @@ const T=(()=>{
   return api;
 })();
 
+/* ヨットの紙ふぶき */
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  document.getElementById('conf')?.remove(); const c=document.createElement('canvas'), W=innerWidth, H=innerHeight, d=Math.min(devicePixelRatio||1,2), x=c.getContext('2d'); let t0=0,last=0;
+  c.id='conf'; c.width=W*d; c.height=H*d; c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9'; document.body.append(c); x.scale(d,d);
+  const C=['#d93a2b','#f2b632','#2f8fd0','#3fae6a','#ef7fa8','#8a63c9'], P=Array.from({length:150},(_,i)=>{ const L=i%2, a=(L?-1:1)*(.25+Math.random()*.6), v=H*(1.3+Math.random()*1.5);
+    return {x:L?W+5:-5,y:H*.8,u:Math.sin(a)*v*.75,v:-Math.cos(a)*v,w:5+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,s:Math.random()*10-5,f:Math.random()*6,c:C[i%6],tape:i%12===0} });
+  const step=n=>{ t0||=n; const dt=Math.min((n-(last||n))/1000,.04), t=(n-t0)/1000; last=n; x.clearRect(0,0,W,H); x.globalAlpha=Math.max(0,Math.min(1,(4.4-t)/.9));
+    for(const p of P){ p.u*=1-1.5*dt; p.v+=(H*.85-p.v*2.3)*dt; p.x+=(p.u+Math.sin(t*4+p.f)*30)*dt; p.y+=p.v*dt; p.r+=p.s*dt; x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=x.strokeStyle=p.c;
+      if(p.tape){ x.lineWidth=3; x.beginPath(); for(let k=0;k<=16;k++) x.lineTo(Math.sin(k*.9+t*6)*6,k*3-24); x.stroke() } else { x.scale(1,Math.cos(t*7+p.f)); x.fillRect(-p.w/2,-p.h/2,p.w,p.h) } x.restore() }
+    if(t<4.4&&c.isConnected) requestAnimationFrame(step); else c.remove() };
+  requestAnimationFrame(step);
+}
+
 /* 進行 */
 const canHold=()=>!busy&&!other()&&!S.over&&S.rolls>0&&S.rolls<3;
 const canRoll=()=>!busy&&!other()&&!S.over&&S.rolls<3&&!S.held.every(Boolean);
-// ふつうは完全ランダム。発動中の人だけ、15回分振った中でいちばん良い目になる（相手の画面にも🔥が出る）
+// ふつうは完全ランダム。隠し名前が当たりの試合だけ、2回分振って良い方の目になる（190点を超えたら普通に戻る）
 function throwDice(){
-  const one=()=>S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6)); let r=one();
-  if(S.luck?.[S.turn]){ const s=S.scores[S.turn], val=d=>bestCat(d,s,true).v; for(let n=0;n<14;n++){ const x=one(); if(val(x)>val(r)) r=x } }
-  return r;
+  const one=()=>S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6)), r=one(), s=S.scores[S.turn];
+  if(!S.luck?.[S.turn]||total(s)>=190) return r;
+  const x=one(), val=d=>bestCat(d,s,true).v; return val(x)>val(r)?x:r;
 }
-const drawLuck=names=>names.map((n,p)=>n.normalize('NFKC').replace(/\s/g,'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))==='ケツマンキ'&&!(S.mode!=='online'&&p===1&&S.mode!=='friend')&&Math.random()<1/3);
-const showLuck=()=>{ const p=S.luck?.indexOf(true)??-1; if(p>=0) pop(`🔥${S.names[p]}\n発動！`) };
+const SECRET=n=>n.normalize('NFKC').replace(/\s/g,'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))==='ケツマンキ';
+// 3試合ごとに、そのうちの1試合だけ当たり
+function drawLuck(names){
+  return names.map((n,p)=>{ if(!SECRET(n)||(p===1&&S.mode!=='online'&&S.mode!=='friend')) return false;
+    let k={i:0,w:0}; try{ k=JSON.parse(localStorage.getItem('yacht-k'))||k }catch(e){}
+    if(k.i%3===0) k={i:0,w:Math.floor(Math.random()*3)};
+    const hit=k.i===k.w; k.i++; try{ localStorage.setItem('yacht-k',JSON.stringify(k)) }catch(e){} return hit });
+}
 async function roll(from){
   const id=run; busy=true; S.sel=null; note='';
   if(!from?.v){ const p=T.ready(); draw(); const go=await p; if(id!==run) return false;
@@ -432,6 +456,7 @@ async function roll(from){
   busy=false; note=''; made(res); draw(); return true;
 }
 function made(res){
+  if(res.every(x=>x===res[0])){ T.cracker(); confetti() }
   const s=S.scores[S.turn], hit=[11,10,8,7,9].find(c=>s[c]==null&&score(c,res)>0);
   if(hit){ const t=`${CATS[hit]} ${score(hit,res)}点`; note=t+'ができる！'; pop(`${CATS[hit]}！\n${score(hit,res)}点`) }
 }
@@ -464,9 +489,10 @@ function showEnd(){
   const t=S.scores.map(total), duel=S.mode==='friend'||S.mode==='online', rec=duel?0:t[0], isNew=rec>best; if(isNew) best=rec;
   $('te').textContent=t.length===1?`${t[0]}点！`:t[0]===t[1]?'引き分け！':`${S.names[t[0]>t[1]?0:1]}の勝ち！`;
   $('res').textContent=t.map((x,i)=>{ const u=upper(S.scores[i]), b=u>=63?35:0; return `${S.names[i]}　${x}点\n1〜6の目 ${u}${b?'＋ボーナス 35':''}＋役 ${x-u-b}\n` }).join('\n')+(duel?'':`\n${isNew?'ハイスコア更新！':'ハイスコア　'+best+'点'}`);
+  if(duel) S.luck?.forEach((x,p)=>{ if(x) $('res').textContent+=`\n※${S.names[p]}は今回ツキまくりの試合でした笑` });
   const id=run; setTimeout(()=>{ if(id===run&&!$('dend').open) $('dend').showModal() },900);
 }
-function begin(mode,names,code){ if(S.mode==='online') Net.leave(); run++; T.stop(); busy=false; note=''; S=fresh(mode,names); if(mode==='online'){ S.code=code; S.me=names[0] } else S.luck=drawLuck(names); showLuck(); save(); draw(); if(mode==='online') Net.start(); }
+function begin(mode,names,code){ if(S.mode==='online') Net.leave(); run++; T.stop(); busy=false; note=''; S=fresh(mode,names); if(mode==='online'){ S.code=code; S.me=names[0] } else S.luck=drawLuck(names); save(); draw(); if(mode==='online') Net.start(); }
 const rematch=()=>S.mode==='online'?Net.create(S.ids,S.names,1-S.first):begin(S.mode,S.names);
 
 /* 操作 */
@@ -537,7 +563,7 @@ const Net=(()=>{
   const others=()=>room.peers().filter(p=>!p.sameTab&&p.kind==='viewer').map(p=>p.presence?.y).filter(y=>y&&y.c===S.code&&str(y.id)&&y.id!==PID)
     .map(y=>({id:y.id,on:!!y.on,nm:str(y.nm)?y.nm:'相手',g:valid(y.g)?JSON.parse(JSON.stringify(y.g)):null}));
   function create(ids,names,first){ const n=(S.n||0)+1; run++; T.stop(); busy=false; note='';
-    S={...fresh('online',names),code:S.code,me:S.me,n,gid:Math.random().toString(36).slice(2,10),seq:0,ids,first,turn:first}; S.luck=drawLuck(names); showLuck(); save(); draw() }
+    S={...fresh('online',names),code:S.code,me:S.me,n,gid:Math.random().toString(36).slice(2,10),seq:0,ids,first,turn:first}; S.luck=drawLuck(names); save(); draw() }
   function look(){
     if(!room||!on()) return;
     const ps=others(); here=ps.some(p=>p.on&&S.ids?.includes(p.id)); full=false;
@@ -558,7 +584,7 @@ const Net=(()=>{
       const r=pend, was=S; pend=null; if(!newer(r,was)) continue;
       const fresh1=r.gid!==was.gid, toss=!fresh1&&r.rid!==was.rid&&r.rolls>0;
       if(fresh1){ run++; busy=false; T.stop(); $('dend').close() }
-      S={...r,mode:'online',code:was.code,me:was.me}; save(false); note=''; if(fresh1&&!r.rolls) showLuck();
+      S={...r,mode:'online',code:was.code,me:was.me}; save(false); note='';
       const id=run;
       if(toss){ const h=S.held; S.held=r.th||Array(5).fill(false); S.sel=null; busy=true; draw();
         await T.toss(S.dice,S.held); if(id!==run) continue;
