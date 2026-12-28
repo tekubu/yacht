@@ -637,6 +637,14 @@ const Net=(()=>{
   if(want&&M) addEventListener('click',async e=>{ if(e.target!==b&&!on&&await ask()) set(true) },{once:true,capture:true});
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* 自動更新：開いたとき、戻ってきたとき、5分ごとに新しい版を確認し、操作の合間に切り替える（対戦は続きから再開） */
+const VER='2026-12-28.6';
+{ let next='', at=0;
+  const check=async()=>{ if(document.hidden||Date.now()-at<20000) return; at=Date.now();
+    try{ const v=(await (await fetch('index.html',{cache:'no-cache'})).text()).match(/const VER='([^']+)'/)?.[1]; if(v&&v!==VER) next=v }catch(e){} };
+  const swap=()=>{ if(!next||busy||document.hidden||T.holding()||isCpu()||document.querySelector('dialog[open]')) return;
+    try{ if(sessionStorage.getItem('yacht-ver')===next) return; sessionStorage.setItem('yacht-ver',next) }catch(e){ return } save(false); location.reload() };
+  check(); setInterval(check,300000); setInterval(swap,1500); document.addEventListener('visibilitychange',check); }
 
 /* 続きから再開 */
 let booted=false;
