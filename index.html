@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <title>ヨット サイコロ対戦</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17191c);--soft:light-dark(#eff1f3,#2a2e33);--card:light-dark(#ffffff,#1f2226);--ink:light-dark(#1b1e22,#f1f3f5);--mute:light-dark(#646b73,#a0a8b0);--line:light-dark(#e2e5e8,#33383e);--hot:#d93a2b;--pick:light-dark(#fde6e2,#4f2622)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17191c);--soft:light-dark(#eff1f3,#2a2e33);--card:light-dark(#ffffff,#1f2226);--ink:light-dark(#1b1e22,#f1f3f5);--mute:light-dark(#646b73,#a0a8b0);--line:light-dark(#e2e5e8,#33383e);--hot:#d93a2b;--hott:light-dark(#c4321c,#ff8a75);--pick:light-dark(#fde6e2,#4f2622)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -79,6 +79,7 @@ h1{margin:0 auto 0 0;font-size:22px;font-weight:900;line-height:1.1}
 #act button,.go{height:48px;border-radius:14px;font-weight:900;font-size:16px;padding:0 12px;white-space:nowrap}
 #hint{background:var(--soft)}
 #rollb,.go{background:var(--hot);color:#fff}
+#rollb.no{background:var(--card);color:var(--hott);box-shadow:inset 0 0 0 2px var(--hott)}
 #put{background:var(--ink);color:var(--bg)}
 #act button:disabled{opacity:.4;cursor:default}
 </style>
@@ -117,8 +118,8 @@ dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font
  <p id="onl">2人が同じ合言葉を入れるとつながるよ。相手にはこのアプリのリンクを送ればOK。</p>
  <button class="go" id="start">始める</button><button class="sub" data-close>今のゲームに戻る</button></dialog>
 <dialog id="dhelp" aria-labelledby="th"><h2 id="th">あそび方</h2>
- <ul><li>器を指で動かすとサイコロがジャラジャラ鳴る。指を離すと枠の中へ投げる。器をタップするか「振る」ボタンでもOK。</li><li>上の「シェイク」をオンにすると、スマホ本体を振って、止めると投げられる。</li><li>1回の番で3回まで振れる。残したいサイコロはタップすると、下の棚にキープできる。</li><li>スコア表の赤い数字は、今記入するともらえる点数。</li><li>スコア表の欄を選んで「記入する」。役がなければ0点になる。</li><li>オンライン対戦は、2人が同じ合言葉を入れると始まる。途中で閉じても、同じ合言葉で続きから遊べる。</li><li>12個の欄が全部埋まったら終了。合計点が高い人の勝ち。</li></ul>
- <dl><dt>1〜6の目</dt><dd>その目の合計</dd><dt>ボーナス</dt><dd>1〜6の目の合計が63点以上で+35点（表の左下に今の合計が出る）</dd><dt>チョイス</dt><dd>5個の合計（何でもOK）</dd><dt>フォーダイス</dt><dd>同じ目が4個以上で、5個の合計</dd><dt>フルハウス</dt><dd>3個＋2個で、5個の合計（5個同じ目は対象外）</dd><dt>S.ストレート</dt><dd>4つ連続で15点</dd><dt>B.ストレート</dt><dd>5つ連続で30点</dd><dt>ヨット</dt><dd>5個とも同じ目で50点</dd></dl>
+ <ul><li>器を指で動かすとサイコロがジャラジャラ鳴る。指を離すと枠の中へ投げる。器をタップするか「振る」ボタンでもOK。</li><li>やめたいときは、器が揺れている間に「キャンセル」を押す。指で振っているときは、下のボタンの上で離す。</li><li>上の「シェイク」をオンにすると、スマホ本体を振って、止めると投げられる。</li><li>1回の番で3回まで振れる。残したいサイコロはタップすると、下の棚にキープできる。</li><li>スコア表の赤い数字は、今記入するともらえる点数。</li><li>スコア表の欄を選んで「記入する」。役がなければ0点になる。</li><li>オンライン対戦は、2人が同じ合言葉を入れると始まる。途中で閉じても、同じ合言葉で続きから遊べる。</li><li>12個の欄が全部埋まったら終了。合計点が高い人の勝ち。</li></ul>
+ <dl><dt>1〜6の目</dt><dd>その目の合計</dd><dt>ボーナス</dt><dd>1〜6の目の合計が63点以上で+35点（表の左下に今の合計が出る）</dd><dt>チョイス</dt><dd>5個の合計（何でもOK）</dd><dt>フルハウス</dt><dd>3個＋2個で、5個の合計（5個同じ目は対象外）</dd><dt>フォーダイス</dt><dd>同じ目が4個以上で、5個の合計</dd><dt>S.ストレート</dt><dd>4つ連続で15点</dd><dt>B.ストレート</dt><dd>5つ連続で30点</dd><dt>ヨット</dt><dd>5個とも同じ目で50点</dd></dl>
  <button class="go" data-close>閉じる</button></dialog>
 <dialog id="dend" aria-labelledby="te"><h2 id="te"></h2><p id="res"></p><button class="go" id="again">もう一回</button><button class="sub" data-close>スコア表を見る</button></dialog>
 
@@ -168,7 +169,7 @@ function bestHold(d,s,left,smart){
 }
 
 /* 状態 */
-const fresh=(mode,names)=>({mode,names,turn:0,dice:[1,2,3,4,5],held:Array(5).fill(false),rolls:0,sel:null,scores:(mode==='solo'?[0]:[0,0]).map(()=>Array(12).fill(null)),over:false,first:0});
+const fresh=(mode,names)=>({mode,names,turn:0,dice:[1,2,3,4,5],held:Array(5).fill(false),rolls:0,sel:null,scores:(mode==='solo'?[0]:[0,0]).map(()=>Array(12).fill(null)),over:false,first:0,luck:null});
 let S=fresh('strong',['あなた','CPU']), best=0, busy=false, run=0, note='';
 const cpuMode=()=>S.mode==='strong'||S.mode==='weak';
 const PID=(()=>{ const n=Math.random().toString(36).slice(2,12).padEnd(8,'0'); try{ const k='yacht-pid', v=localStorage.getItem(k)||n; localStorage.setItem(k,v); return v }catch(e){ return n } })();
@@ -180,7 +181,7 @@ function save(push=true){ if(push&&S.mode==='online'&&S.gid){ S.seq++; Net.push(
 
 /* 描画 */
 $('keys').innerHTML=[0,1,2,3,4].map(i=>`<button id="d${i}"></button>`).join('');
-$('cats').innerHTML=CATS.map((n,c)=>`<button id="c${c}"><span>${c<6?`<span class="mini ${c?'':'one'}" style="display:grid;gap:0">${pips(c+1)}</span>`:''}${n}</span><i></i><i></i></button>${c===5?'<div id="tu"><span>合計 <small>63で+35</small></span><i></i><i></i></div>':c===11?'<div id="tl"><span>役の合計</span><i></i><i></i></div>':''}`).join('');
+$('cats').innerHTML=[0,1,2,3,4,5,6,8,7,9,10,11].map(c=>[CATS[c],c]).map(([n,c])=>`<button id="c${c}"><span>${c<6?`<span class="mini ${c?'':'one'}" style="display:grid;gap:0">${pips(c+1)}</span>`:''}${n}</span><i></i><i></i></button>${c===5?'<div id="tu"><span>合計 <small>63で+35</small></span><i></i><i></i></div>':c===11?'<div id="tl"><span>役の合計</span><i></i><i></i></div>':''}`).join('');
 $('who').innerHTML='<div><b></b><strong></strong></div>'.repeat(2);
 
 function draw(){
@@ -189,7 +190,7 @@ function draw(){
     const s=S.scores[p]; w.style.display=s?'':'none'; ['tu','tl'].forEach(i=>$(i).querySelectorAll('i')[p].style.display=s?'':'none'); if(!s) return;
     w.className=!S.over&&p===S.turn?'on':'';
     const u=upper(s), t=total(s);
-    w.children[0].textContent=S.names[p]+(S.gid&&S.ids[p]===PID?'（自分）':''); w.children[1].textContent=t;
+    w.children[0].textContent=(S.luck?.[p]?'🔥':'')+S.names[p]+(S.gid&&S.ids[p]===PID?'（自分）':''); w.children[1].textContent=t;
     const eu=$('tu').querySelectorAll('i')[p], el=$('tl').querySelectorAll('i')[p];
     eu.textContent=u; eu.className=u>=63?'hit':''; el.textContent=sum(s.slice(6).map(x=>x||0));
   });
@@ -208,8 +209,9 @@ function draw(){
   S.dice.forEach((v,i)=>{ const b=$('d'+i); b.textContent=v; b.disabled=!canHold();
     b.setAttribute('aria-pressed',S.held[i]); b.setAttribute('aria-label',`サイコロ ${v}${S.held[i]?' キープ中':''}`); });
   T.wake();
-  $('rollb').textContent=S.over?'もう一回':S.rolls===3?'もう振れない':S.rolls?`振る（あと${3-S.rolls}回）`:'振る';
-  $('rollb').disabled=S.over?false:!mine||S.rolls===3||S.held.every(Boolean);
+  const hold1=T.holding()&&!other(); $('rollb').classList.toggle('no',hold1);
+  $('rollb').textContent=hold1?'キャンセル':S.over?'もう一回':S.rolls===3?'もう振れない':S.rolls?`振る（あと${3-S.rolls}回）`:'振る';
+  $('rollb').disabled=S.over||hold1?false:!mine||S.rolls===3||S.held.every(Boolean);
   $('put').disabled=!mine||S.sel==null; $('put').textContent=S.sel==null||!mine?'記入する':`${score(S.sel,S.dice)}点を記入`; $('hint').disabled=!mine||!S.rolls;
   $('msg').textContent=(remote()&&!Net.here()?'':note)||(S.over?'ゲーム終了':busy?'　':isCpu()?'CPUが考え中…':remote()?Net.text():!S.rolls?`${S.names[S.turn]}の番。器を振って投げよう`:S.rolls<3?'残すサイコロをタップ、またはもう一度投げる':'記入する欄をタップ');
 }
@@ -234,14 +236,18 @@ const T=(()=>{
   let w=0,H=0,k=1,k0=1,ink='#667',W=8.4,D=5,y0=0,y1=0,yk=0;
   const D5=[0,1,2,3,4].map(i=>({p:[(i-2)*1.45,0,.5],q:[0,0,0,1],n:0}));
   const cup={p:[0,0],a:[0,0,1],al:0}, HT=2;
-  let play=null, grab=null, raf=0, last=0, last0=0, ac=null;
+  let play=null, grab=null, ready=null, cool=0, raf=0, last=0, last0=0, ac=null;
   const api={mute:false,linger:0};
 
   function size(){ const r=cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2.5); w=r.width;H=r.height; if(!w||!H) return;
     cv.width=w*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
     W=Math.max(8.4,w/H*5.5);k0=w/W;k=k0*cam.z;D=H/k0;y0=-D/2+1.75;y1=D/2-.32;yk=-D/2+.74; api.wake(); }
   const P=([X,Y,Z])=>{const v=[X,Y-cam.y,Z],s=F/(F-(v[2]*C-v[1]*N))*k;return[w/2+v[0]*s,H/2-(v[1]*C+v[2]*N)*s]};
-  const home=i=>[(i-2)*1.45,S.held[i]?yk:(y0+y1)/2,.5];
+  let ord=[];
+  const kept=()=>{ ord=ord.filter(i=>S.held[i]); [0,1,2,3,4].filter(i=>S.held[i]&&!ord.includes(i)).sort((a,b)=>S.dice[a]-S.dice[b]||a-b).forEach(i=>ord.push(i)); return ord };
+  const row=()=>{ const th=S.th||[], back=th.some((x,i)=>x&&!S.held[i]); // 前からのキープを戻したら、5個全部で並べ直す
+    return [0,1,2,3,4].sort((a,b)=>(back?0:(th[a]?1:0)-(th[b]?1:0))||S.dice[a]-S.dice[b]||a-b) };
+  const home=i=>S.held[i]?[(kept().indexOf(i)-2)*1.45,yk,.5]:[(row().indexOf(i)-2)*1.45,(y0+y1)/2,.5];
 
   api.click=v=>{ if(api.mute||!ac) return; const t=ac.currentTime,n=Math.floor(ac.sampleRate*.045),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);
     for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/n*7);
@@ -292,7 +298,7 @@ const T=(()=>{
   api.wake=()=>{ if(!raf){ last=0; raf=requestAnimationFrame(tick) } };
   function tick(now){ raf=0; const dt=Math.min((now-(last||now-16))/1000,.05); last=now; let more=false;
     const ease=(a,b,r)=>a+(b-a)*(1-Math.exp(-dt*(calm.matches?999:r)));
-    const far=grab||(play?play.t<.1:!S.rolls), top=y1+.45, bot=y0-GAP-1.75;
+    const far=grab||ready||(play?play.t<.1:!S.rolls), top=y1+.45, bot=y0-GAP-1.75;
     cam.y=ease(cam.y,far?(top+bot)/2:0,play?4.5:6); cam.z=ease(cam.z,far?D/(top-bot):1,play?4.5:6); k=k0*cam.z;
     if(!far&&Math.abs(cam.y)+Math.abs(cam.z-1)<.004){ cam.y=0; cam.z=1; k=k0 }
     if(!last0){ last0=1; if(far){ cam.y=(top+bot)/2; cam.z=D/(top-bot); k=k0*cam.z } else { cam.y=0; cam.z=1; k=k0 } }
@@ -301,7 +307,11 @@ const T=(()=>{
       const to=[cup.p[0]+o[0]+rnd(-j,j),cup.p[1]+o[1]+rnd(-j,j),o[2]+rnd(0,j*1.5)];
       d.p=d.p.map((x,m)=>ease(x,to[m],d.c?30:14)); if(!d.c&&len(add(to,d.p,-1))<.5) d.c=1;
       if(shake>.05) d.q=spin(d.q,[Math.sin(n*2+1)*22*shake,Math.cos(n*3)*22*shake,6*shake],dt) });
-    if(play){ more=true; const p=play; p.t+=dt; api.linger=1.1;
+    if(ready){ more=true; const p=ready; p.t+=dt; const sh=Math.min(1,p.t*2), r=rest(), w0=Math.sin(p.t*30)*.38*sh;
+      cup.al=ease(cup.al,1,16); cup.p=[ease(cup.p[0],r[0]+w0,26),ease(cup.p[1],r[1]+Math.cos(p.t*23)*.16,26)]; cup.a=norm([ease(cup.a[0],w0*.4,20),ease(cup.a[1],0,20),1]);
+      if((p.k-=dt)<0){ p.k=.085; api.click(rnd(.15,.4)) }
+      inCup(p.ids,sh); if(p.t>(calm.matches?.25:1.3)){ ready=null; p.done(true) }
+    } else if(play){ more=true; const p=play; p.t+=dt; api.linger=1.1;
       if(p.t<0){ cup.al=ease(cup.al,1,16); const go=p.t>-.14, sh=go?.3:Math.min(1,(p.t+1)*2);
         const w0=Math.sin(p.t*30)*.38*(go?0:sh); cup.p=[ease(cup.p[0],p.c0[0]+w0,26),ease(cup.p[1],p.c0[1]+(go?0:Math.cos(p.t*23)*.16),26)];
         cup.a=norm(cup.a.map((x,i)=>ease(x,go?p.a1[i]:[w0*.4,0,1][i],go?16:20)));
@@ -342,7 +352,7 @@ const T=(()=>{
     g.fillStyle=g.strokeStyle='#d8b48c'; poly(fr(.1)); g.stroke(); g.fill();
     g.fillStyle=g.strokeStyle='#2f5d7c'; g.lineWidth=k*.2; poly(fr(-.12)); g.fill(); g.stroke();
     if(S.rolls) for(let i=0;i<5;i++){ const c=P([(i-2)*1.45,yk,0]); g.lineWidth=Math.max(1.5,k*.04); g.beginPath(); g.roundRect(c[0]-k*.6,c[1]-k*.56,k*1.2,k*1.12,k*.24);
-      if(S.held[i]){ g.fillStyle='#d93a2b'; g.fill() } else { g.strokeStyle=g.fillStyle=ink; g.globalAlpha=.4; g.stroke(); g.globalAlpha=1; g.font=`700 ${Math.max(9,k*.3)}px "Zen Maru Gothic",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('キープ',...c) } }
+      if(i<kept().length){ g.fillStyle='#d93a2b'; g.fill() } else { g.strokeStyle=g.fillStyle=ink; g.globalAlpha=.4; g.stroke(); g.globalAlpha=1; g.font=`700 ${Math.max(9,k*.3)}px "Zen Maru Gothic",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('キープ',...c) } }
     for(const d of D5){ if(d.c) continue; const z=Math.max(d.p[2]-.5,0), r=.66+z*.12; g.fillStyle=`rgba(10,25,38,${.36/(1+z*.7)})`; poly(CIR.map(c=>P([d.p[0]+.12+z*.25+c[0]*r,d.p[1]-.1-z*.12+c[1]*r,0]))); g.fill() }
     const eye=[0,cam.y-N*F,C*F], L=norm([-.45,.35,.82]);
     const dice=(l,z=1)=>{ for(const d of l.sort((a,b)=>(a.p[2]*C-a.p[1]*N)-(b.p[2]*C-b.p[1]*N))){
@@ -375,21 +385,25 @@ const T=(()=>{
   // 指の操作：動かすと振る、離すと投げる、タップでキープ
   let down=null; const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
   const clamp=p=>[Math.min(Math.max(p[0],-W/2),W/2),Math.min(Math.max(p[1],y0-GAP-.6),y0-GAP+.9)];
-  cv.onpointerdown=e=>{ if(down||grab) return; down={id:e.pointerId,s:pos(e),t:e.timeStamp}; try{cv.setPointerCapture(e.pointerId)}catch(_){} };
+  cv.onpointerdown=e=>{ if(down||grab||ready) return; down={id:e.pointerId,s:pos(e),t:e.timeStamp}; try{cv.setPointerCapture(e.pointerId)}catch(_){} };
   cv.onpointermove=e=>{ if(!down||e.pointerId!==down.id) return; const q=pos(e);
     if(!grab){ if(Math.hypot(q[0]-down.s[0],q[1]-down.s[1])<9||!canRoll()) return;
-      grab={ids:[0,1,2,3,4].filter(i=>!S.held[i]),p:rest(),v:[0,0],c:0}; if(cup.al<.1){ cup.p=rest(); cup.a=[0,0,1] } down.p=q; down.t=e.timeStamp; note='指を離すと投げる！'; draw(); }
+      grab={ids:[0,1,2,3,4].filter(i=>!S.held[i]),p:rest(),v:[0,0],c:0}; if(cup.al<.1){ cup.p=rest(); cup.a=[0,0,1] } down.p=q; down.t=e.timeStamp; note='離すと投げる！下のボタンの上で離すとキャンセル'; draw(); }
     const dt=Math.max((e.timeStamp-down.t)/1000,.004); down.t=e.timeStamp;
-    grab.v=grab.v.map((x,i)=>x*.5+(i?-1:1)*(q[i]-down.p[i])/k/dt*.4); grab.p=clamp(grab.p.map((x,i)=>x+(i?-1:1)*(q[i]-down.p[i])/k)); down.p=q; api.wake() };
+    grab.v=grab.v.map((x,i)=>x*.5+(i?-1:1)*(q[i]-down.p[i])/k/dt*.4); grab.p=clamp(grab.p.map((x,i)=>x+(i?-1:1)*(q[i]-down.p[i])/k)); down.p=q; const out=q[1]>H+6; if(out!==down.out){ down.out=out; $('rollb').textContent=out?'離すと中止':'キャンセル' } api.wake() };
   cv.onpointerup=e=>{ if(!down||e.pointerId!==down.id) return; const q=pos(e); down=null;
+    if(grab&&q[1]>H+6) return api.cancel();
     if(grab){ const v=grab.v; if(canRoll()) roll({v}); else { grab=null; draw() } return }
     if(!S.rolls){ if(canRoll()) roll(); return }
     let b=-1,m=k*.95; D5.forEach((d,i)=>{const a=P(d.p),l=Math.hypot(a[0]-q[0],a[1]-q[1]); if(l<m){m=l;b=i}}); if(b>=0) hold(b) };
   cv.onpointercancel=()=>{ down=null; if(grab){ grab=null; note=''; draw() } };
-  api.shake=v=>{ if(!grab){ if(play||down||!canRoll()) return false; grab={ids:[0,1,2,3,4].filter(i=>!S.held[i]),p:rest(),v:[0,0],c:0}; if(cup.al<.1){ cup.p=rest(); cup.a=[0,0,1] } note='止めると投げる！'; draw() }
+  api.shake=v=>{ if(!grab){ if(play||ready||down||performance.now()<cool||!canRoll()) return false; grab={ids:[0,1,2,3,4].filter(i=>!S.held[i]),p:rest(),v:[0,0],c:0}; if(cup.al<.1){ cup.p=rest(); cup.a=[0,0,1] } note='止めると投げる！'; draw() }
     grab.v=v; const r=rest(); grab.p=clamp([r[0]+v[0]*.07,r[1]+v[1]*.05]); api.wake(); return true };
   api.drop=v=>{ if(!grab) return; if(canRoll()) roll({v}); else { grab=null; draw() } };
-  api.stop=()=>{ const p=play; play=null; grab=null; api.linger=0; p?.done(); D5.forEach(d=>d.t=null) };
+  api.ready=()=>new Promise(done=>{ if(cup.al<.1){ cup.p=rest(); cup.a=[0,0,1] } api.linger=0; ready={ids:[0,1,2,3,4].filter(i=>!S.held[i]),t:0,k:0,done}; api.wake() });
+  api.holding=()=>!!(grab||ready);
+  api.cancel=()=>{ const r=ready; ready=null; down=null; cool=performance.now()+1200; if(grab){ grab=null; note='キャンセルしたよ'; draw() } api.wake(); r?.done(false) };
+  api.stop=()=>{ const p=play, r0=ready; ready=null; r0?.done(false); play=null; grab=null; api.linger=0; p?.done(); D5.forEach(d=>d.t=null) };
   const ro=new ResizeObserver(size); ro.observe(cv); api.size=size;
   return api;
 })();
@@ -397,10 +411,21 @@ const T=(()=>{
 /* 進行 */
 const canHold=()=>!busy&&!other()&&!S.over&&S.rolls>0&&S.rolls<3;
 const canRoll=()=>!busy&&!other()&&!S.over&&S.rolls<3&&!S.held.every(Boolean);
+// ふつうは完全ランダム。発動中の人だけ、15回分振った中でいちばん良い目になる（相手の画面にも🔥が出る）
+function throwDice(){
+  const one=()=>S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6)); let r=one();
+  if(S.luck?.[S.turn]){ const s=S.scores[S.turn], val=d=>bestCat(d,s,true).v; for(let n=0;n<14;n++){ const x=one(); if(val(x)>val(r)) r=x } }
+  return r;
+}
+const drawLuck=names=>names.map((n,p)=>n.normalize('NFKC').replace(/\s/g,'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))==='ケツマンキ'&&!(S.mode!=='online'&&p===1&&S.mode!=='friend')&&Math.random()<1/3);
+const showLuck=()=>{ const p=S.luck?.indexOf(true)??-1; if(p>=0) pop(`🔥${S.names[p]}\n発動！`) };
 async function roll(from){
   const id=run; busy=true; S.sel=null; note='';
+  if(!from?.v){ const p=T.ready(); draw(); const go=await p; if(id!==run) return false;
+    if(!go){ busy=false; note='キャンセルしたよ'; draw(); return false }
+    from={v:[Math.random()*6-3,11+Math.random()*3]} }
   // 結果は先に公平に決めて保存し、転がったあとの目がそれに合うように見せる
-  const res=S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6));
+  const res=throwDice();
   S.rolls++; S.dice=res; S.rid=Math.random().toString(36).slice(2,9); S.th=[...S.held]; save(); draw();
   await T.toss(res,S.held,from);
   if(id!==run) return false;
@@ -441,11 +466,11 @@ function showEnd(){
   $('res').textContent=t.map((x,i)=>{ const u=upper(S.scores[i]), b=u>=63?35:0; return `${S.names[i]}　${x}点\n1〜6の目 ${u}${b?'＋ボーナス 35':''}＋役 ${x-u-b}\n` }).join('\n')+(duel?'':`\n${isNew?'ハイスコア更新！':'ハイスコア　'+best+'点'}`);
   const id=run; setTimeout(()=>{ if(id===run&&!$('dend').open) $('dend').showModal() },900);
 }
-function begin(mode,names,code){ if(S.mode==='online') Net.leave(); run++; T.stop(); busy=false; note=''; S=fresh(mode,names); if(mode==='online'){ S.code=code; S.me=names[0] } save(); draw(); if(mode==='online') Net.start(); }
+function begin(mode,names,code){ if(S.mode==='online') Net.leave(); run++; T.stop(); busy=false; note=''; S=fresh(mode,names); if(mode==='online'){ S.code=code; S.me=names[0] } else S.luck=drawLuck(names); showLuck(); save(); draw(); if(mode==='online') Net.start(); }
 const rematch=()=>S.mode==='online'?Net.create(S.ids,S.names,1-S.first):begin(S.mode,S.names);
 
 /* 操作 */
-$('rollb').onclick=()=>S.over?rematch():canRoll()&&roll();
+$('rollb').onclick=()=>T.holding()&&!other()?T.cancel():S.over?rematch():canRoll()&&roll();
 $('put').onclick=()=>{ if(S.sel!=null) record(S.sel) };
 $('hint').onclick=()=>{
   const s=S.scores[S.turn], left=3-S.rolls;
@@ -502,17 +527,17 @@ const DB=(()=>{
 const Net=(()=>{
   let room=null, off=null, st='', here=false, full=false, pend=null, pumping=false, tok=0;
   const cat=x=>x===null||Number.isInteger(x)&&x>=0&&x<=50, bools=a=>Array.isArray(a)&&a.length===5&&a.every(x=>typeof x==='boolean'), str=x=>typeof x==='string'&&x.length<24;
-  const KEYS=['n','gid','seq','ids','names','turn','first','dice','held','rolls','sel','scores','over','rid','th'];
+  const KEYS=['n','gid','seq','ids','names','turn','first','dice','held','rolls','sel','scores','over','rid','th','luck'];
   const pack=()=>Object.fromEntries(KEYS.map(k=>[k,S[k]??null]));
   const valid=g=>{ try{ return Number.isInteger(g.n)&&Number.isInteger(g.seq)&&str(g.gid)&&g.ids.length===2&&g.ids.every(str)&&g.names.length===2&&g.names.every(str)&&[0,1].includes(g.turn)&&[0,1].includes(g.first)&&
-    g.dice.length===5&&g.dice.every(x=>Number.isInteger(x)&&x>0&&x<7)&&bools(g.held)&&[0,1,2,3].includes(g.rolls)&&(g.sel===null||Number.isInteger(g.sel)&&g.sel>=0&&g.sel<12)&&g.scores.length===2&&g.scores.every(a=>a.length===12&&a.every(cat))&&typeof g.over==='boolean'&&(g.rid===null||str(g.rid))&&(g.th===null||bools(g.th)) }catch(e){ return false } };
+    g.dice.length===5&&g.dice.every(x=>Number.isInteger(x)&&x>0&&x<7)&&bools(g.held)&&[0,1,2,3].includes(g.rolls)&&(g.sel===null||Number.isInteger(g.sel)&&g.sel>=0&&g.sel<12)&&g.scores.length===2&&g.scores.every(a=>a.length===12&&a.every(cat))&&typeof g.over==='boolean'&&(g.luck==null||Array.isArray(g.luck)&&g.luck.length===2&&g.luck.every(x=>typeof x==='boolean'))&&(g.rid===null||str(g.rid))&&(g.th===null||bools(g.th)) }catch(e){ return false } };
   const newer=(r,s)=>!s.gid?!r.over:r.n>s.n||r.n===s.n&&(r.gid===s.gid?r.seq>s.seq:r.gid<s.gid);
   const on=()=>S.mode==='online';
   const push=()=>{ if(room&&on()) room.presence({y:{c:S.code,id:PID,nm:S.me,g:S.gid?pack():null}}).catch(()=>{}) };
   const others=()=>room.peers().filter(p=>!p.sameTab&&p.kind==='viewer').map(p=>p.presence?.y).filter(y=>y&&y.c===S.code&&str(y.id)&&y.id!==PID)
     .map(y=>({id:y.id,on:!!y.on,nm:str(y.nm)?y.nm:'相手',g:valid(y.g)?JSON.parse(JSON.stringify(y.g)):null}));
   function create(ids,names,first){ const n=(S.n||0)+1; run++; T.stop(); busy=false; note='';
-    S={...fresh('online',names),code:S.code,me:S.me,n,gid:Math.random().toString(36).slice(2,10),seq:0,ids,first,turn:first}; save(); draw() }
+    S={...fresh('online',names),code:S.code,me:S.me,n,gid:Math.random().toString(36).slice(2,10),seq:0,ids,first,turn:first}; S.luck=drawLuck(names); showLuck(); save(); draw() }
   function look(){
     if(!room||!on()) return;
     const ps=others(); here=ps.some(p=>p.on&&S.ids?.includes(p.id)); full=false;
@@ -533,7 +558,7 @@ const Net=(()=>{
       const r=pend, was=S; pend=null; if(!newer(r,was)) continue;
       const fresh1=r.gid!==was.gid, toss=!fresh1&&r.rid!==was.rid&&r.rolls>0;
       if(fresh1){ run++; busy=false; T.stop(); $('dend').close() }
-      S={...r,mode:'online',code:was.code,me:was.me}; save(false); note='';
+      S={...r,mode:'online',code:was.code,me:was.me}; save(false); note=''; if(fresh1&&!r.rolls) showLuck();
       const id=run;
       if(toss){ const h=S.held; S.held=r.th||Array(5).fill(false); S.sel=null; busy=true; draw();
         await T.toss(S.dice,S.held); if(id!==run) continue;
