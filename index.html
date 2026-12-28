@@ -118,7 +118,7 @@ dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font
  <p id="onl">2人が同じ合言葉を入れるとつながるよ。相手にはこのアプリのリンクを送ればOK。</p>
  <button class="go" id="start">始める</button><button class="sub" data-close>今のゲームに戻る</button></dialog>
 <dialog id="dhelp" aria-labelledby="th"><h2 id="th">あそび方</h2>
- <ul><li>器を指で動かすとサイコロがジャラジャラ鳴る。指を離すと枠の中へ投げる。器をタップするか「振る」ボタンでもOK。</li><li>やめたいときは、器が揺れている間に「キャンセル」を押す。指で振っているときは、下のボタンの上で離す。</li><li>上の「シェイク」をオンにすると、スマホ本体を振って、止めると投げられる。</li><li>1回の番で3回まで振れる。残したいサイコロはタップすると、下の棚にキープできる。</li><li>スコア表の赤い数字は、今記入するともらえる点数。</li><li>スコア表の欄を選んで「記入する」。役がなければ0点になる。</li><li>オンライン対戦は、2人が同じ合言葉を入れると始まる。途中で閉じても、同じ合言葉で続きから遊べる。</li><li>裏ワザ：ある名前を入れると、友達との対戦で狙い目が出やすくなるらしい。</li><li>12個の欄が全部埋まったら終了。合計点が高い人の勝ち。</li></ul>
+ <ul><li>器を指で動かすとサイコロがジャラジャラ鳴る。指を離すと枠の中へ投げる。器をタップするか「振る」ボタンでもOK。</li><li>やめたいときは、器が揺れている間に「キャンセル」を押す。指で振っているときは、下のボタンの上で離す。</li><li>上の「シェイク」をオンにすると、スマホ本体を振って、止めると投げられる。</li><li>1回の番で3回まで振れる。残したいサイコロはタップすると、下の棚にキープできる。</li><li>スコア表の赤い数字は、今記入するともらえる点数。</li><li>スコア表の欄を選んで「記入する」。役がなければ0点になる。</li><li>オンライン対戦は、2人が同じ合言葉を入れると始まる。途中で閉じても、同じ合言葉で続きから遊べる。</li><li>裏ワザ：ある名前を入れると、狙い目が出やすくなるらしい。</li><li>12個の欄が全部埋まったら終了。合計点が高い人の勝ち。</li></ul>
  <dl><dt>1〜6の目</dt><dd>その目の合計</dd><dt>ボーナス</dt><dd>1〜6の目の合計が63点以上で+35点（表の左下に今の合計が出る）</dd><dt>チョイス</dt><dd>5個の合計（何でもOK）</dd><dt>フルハウス</dt><dd>3個＋2個で、5個の合計（5個同じ目は対象外）</dd><dt>フォーダイス</dt><dd>同じ目が4個以上で、5個の合計</dd><dt>S.ストレート</dt><dd>4つ連続で15点</dd><dt>B.ストレート</dt><dd>5つ連続で30点</dd><dt>ヨット</dt><dd>5個とも同じ目で50点</dd></dl>
  <button class="go" data-close>閉じる</button></dialog>
 <dialog id="dend" aria-labelledby="te"><h2 id="te"></h2><p id="res"></p><button class="go" id="again">もう一回</button><button class="sub" data-close>スコア表を見る</button></dialog>
@@ -438,22 +438,16 @@ function aim(keep,s){
   if(v.length===keep.length&&Math.max(...v)-Math.min(...v)<5&&(s[9]==null||s[10]==null)) return d=>score(10,d)?2:score(9,d)?1:0; // ばらばらで近い目：ストレート
   return null;
 }
-// 裏ワザ（「あそび方」に記載）：友達との対戦では、隠し名前の人だけ、残したサイコロの狙い目が少し出やすい（7割の確率で2回分振り、狙いに近い方にする）
-// CPU戦とひとりモードは普通の運。隠し名前が当たりの試合だけ、2回分振って良い方の目になる（190点を超えたら普通に戻る）
-const AIM=.7, duelMode=()=>S.mode==='friend'||S.mode==='online';
-function throwDice(){
-  const one=()=>S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6)), r=one(), s=S.scores[S.turn];
-  if(duelMode()){ const f=S.rolls&&SECRET(S.names[S.turn])?aim(S.dice.filter((_,i)=>S.held[i]),s):null; if(!f||Math.random()>=AIM) return r; const x=one(); return f(x)>f(r)?x:r }
-  if(!S.luck?.[S.turn]||total(s)>=190) return r;
-  const x=one(), val=d=>bestCat(d,s,true).v; return val(x)>val(r)?x:r;
-}
+// 狙い目アシスト：残したサイコロの狙いに近い目が出やすい。外れが続くほど強くなり、200点を超えたら普通の運に戻る
+// どのモードでも、裏ワザ（「あそび方」に記載）の名前の人だけ
 const SECRET=n=>n.normalize('NFKC').replace(/\s/g,'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))==='ケツマンキ';
-// 3試合ごとに、そのうちの1試合だけ当たり
-function drawLuck(names){
-  return names.map((n,p)=>{ if(p||duelMode()||!SECRET(n)) return false;
-    let k={i:0,w:0}; try{ k=JSON.parse(localStorage.getItem('yacht-k'))||k }catch(e){}
-    if(k.i%3===0) k={i:0,w:Math.floor(Math.random()*3)};
-    const hit=k.i===k.w; k.i++; try{ localStorage.setItem('yacht-k',JSON.stringify(k)) }catch(e){} return hit });
+const TRIES=[2,3,5], miss=[0,0];
+function throwDice(){
+  const one=()=>S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6)), p=S.turn, s=S.scores[p]; let r=one();
+  const on=!isCpu()&&SECRET(S.names[p]);
+  const keep=S.dice.filter((_,i)=>S.held[i]), f=on&&S.rolls?aim(keep,s):null; if(!f) return r;
+  if(total(s)<200) for(let n=1;n<TRIES[Math.min(miss[p],2)];n++){ const x=one(); if(f(x)>f(r)) r=x }
+  miss[p]=f(r)>f(keep)?0:miss[p]+1; return r;
 }
 async function roll(from){
   const id=run; busy=true; S.sel=null; note='';
@@ -503,7 +497,7 @@ function showEnd(){
   $('res').textContent=t.map((x,i)=>{ const u=upper(S.scores[i]), b=u>=63?35:0; return `${S.names[i]}　${x}点\n1〜6の目 ${u}${b?'＋ボーナス 35':''}＋役 ${x-u-b}\n` }).join('\n')+(duel?'':`\n${isNew?'ハイスコア更新！':'ハイスコア　'+best+'点'}`);
   const id=run; setTimeout(()=>{ if(id===run&&!$('dend').open) $('dend').showModal() },900);
 }
-function begin(mode,names,code){ if(S.mode==='online') Net.leave(); run++; T.stop(); busy=false; note=''; S=fresh(mode,names); if(mode==='online'){ S.code=code; S.me=names[0] } else S.luck=drawLuck(names); save(); draw(); if(mode==='online') Net.start(); }
+function begin(mode,names,code){ if(S.mode==='online') Net.leave(); run++; T.stop(); busy=false; note=''; S=fresh(mode,names); if(mode==='online'){ S.code=code; S.me=names[0] } save(); draw(); if(mode==='online') Net.start(); }
 const rematch=()=>S.mode==='online'?Net.create(S.ids,S.names,1-S.first):begin(S.mode,S.names);
 
 /* 操作 */
@@ -574,7 +568,7 @@ const Net=(()=>{
   const others=()=>room.peers().filter(p=>!p.sameTab&&p.kind==='viewer').map(p=>p.presence?.y).filter(y=>y&&y.c===S.code&&str(y.id)&&y.id!==PID)
     .map(y=>({id:y.id,on:!!y.on,nm:str(y.nm)?y.nm:'相手',g:valid(y.g)?JSON.parse(JSON.stringify(y.g)):null}));
   function create(ids,names,first){ const n=(S.n||0)+1; run++; T.stop(); busy=false; note='';
-    S={...fresh('online',names),code:S.code,me:S.me,n,gid:Math.random().toString(36).slice(2,10),seq:0,ids,first,turn:first}; S.luck=drawLuck(names); save(); draw() }
+    S={...fresh('online',names),code:S.code,me:S.me,n,gid:Math.random().toString(36).slice(2,10),seq:0,ids,first,turn:first}; save(); draw() }
   function look(){
     if(!room||!on()) return;
     const ps=others(); here=ps.some(p=>p.on&&S.ids?.includes(p.id)); full=false;
@@ -638,7 +632,7 @@ const Net=(()=>{
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* 自動更新：開いたとき、戻ってきたとき、5分ごとに新しい版を確認し、操作の合間に切り替える（対戦は続きから再開） */
-const VER='2026-12-28.6';
+const VER='2026-12-28.7';
 { let next='', at=0;
   const check=async()=>{ if(document.hidden||Date.now()-at<20000) return; at=Date.now();
     try{ const v=(await (await fetch('index.html',{cache:'no-cache'})).text()).match(/const VER='([^']+)'/)?.[1]; if(v&&v!==VER) next=v }catch(e){} };
