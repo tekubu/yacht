@@ -93,7 +93,7 @@ h1{margin:0 auto 0 0;font-size:22px;font-weight:900;line-height:1.1}
 dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(420px,calc(100vw - 32px));max-height:88%;padding:20px;overflow:auto}
 dialog::backdrop{background:#000000a0}
 dialog h2{margin:0 0 12px;font-size:24px;line-height:1.2}
-#onl,#ura{font-size:13px;color:var(--mute)}
+#onl{font-size:13px;color:var(--mute)}
 dialog p,dialog ul{margin:0 0 12px}dialog ul{padding-left:20px}
 fieldset{border:0;padding:0;margin:0 0 14px;display:grid;gap:8px}
 .opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer}
@@ -116,7 +116,6 @@ dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font
  </fieldset>
  <div class="nm"><label for="n0"><span id="l0">1人目の名前</span><input id="n0" maxlength="8"></label><label for="n1" id="l1">2人目の名前<input id="n1" maxlength="8"></label><label for="code" id="lc">合言葉（数字4けた）<input id="code" maxlength="4" inputmode="numeric" autocomplete="off"></label></div>
  <p id="onl">2人が同じ合言葉を入れるとつながるよ。相手にはこのアプリのリンクを送ればOK。</p>
- <p id="ura">裏ワザ：ある名前を入れると、狙い目が出やすくなるらしい。</p>
  <button class="go" id="start">始める</button><button class="sub" data-close>今のゲームに戻る</button></dialog>
 <dialog id="dend" aria-labelledby="te"><h2 id="te"></h2><p id="res"></p><button class="go" id="again">もう一回</button><button class="sub" data-close>スコア表を見る</button></dialog>
 
@@ -436,7 +435,7 @@ function aim(keep,s){
   return null;
 }
 // 狙い目アシスト：残したサイコロの狙いに近い目が出やすい。外れが続くほど強くなり、200点を超えたら普通の運に戻る
-// どのモードでも、裏ワザ（「新しく始める」の画面に記載）の名前の人だけ
+// どのモードでも、裏ワザの名前の人だけ
 const SECRET=n=>n.normalize('NFKC').replace(/\s/g,'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))==='ケツマンキ';
 // 2〜3試合に1回だけ効く。試合ごとに自分の端末で決めて覚えておく（途中で開き直しても変わらない）
 function lucky(p){
@@ -635,7 +634,7 @@ const Net=(()=>{
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* 自動更新：開いたとき、戻ってきたとき、5分ごとに新しい版を確認し、操作の合間に切り替える（対戦は続きから再開） */
-const VER='2026-12-28.9';
+const VER='2026-12-28.10';
 { let next='', at=0;
   const check=async()=>{ if(document.hidden||Date.now()-at<20000) return; at=Date.now();
     try{ const v=(await (await fetch('index.html',{cache:'no-cache'})).text()).match(/const VER='([^']+)'/)?.[1]; if(v&&v!==VER) next=v }catch(e){} };
