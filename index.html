@@ -169,7 +169,7 @@ function bestHold(d,s,left,smart){
 }
 
 /* 状態 */
-const fresh=(mode,names)=>({mode,names,turn:0,dice:[1,2,3,4,5],held:Array(5).fill(false),rolls:0,sel:null,scores:(mode==='solo'?[0]:[0,0]).map(()=>Array(12).fill(null)),over:false,first:0,luck:null});
+const fresh=(mode,names)=>({mode,names,turn:0,dice:[1,2,3,4,5],held:Array(5).fill(false),rolls:0,sel:null,scores:(mode==='solo'?[0]:[0,0]).map(()=>Array(12).fill(null)),over:false,first:0,luck:null,kid:Math.random().toString(36).slice(2,9)});
 let S=fresh('strong',['あなた','CPU']), best=0, busy=false, run=0, note='';
 const cpuMode=()=>S.mode==='strong'||S.mode==='weak';
 const PID=(()=>{ const n=Math.random().toString(36).slice(2,12).padEnd(8,'0'); try{ const k='yacht-pid', v=localStorage.getItem(k)||n; localStorage.setItem(k,v); return v }catch(e){ return n } })();
@@ -441,10 +441,17 @@ function aim(keep,s){
 // 狙い目アシスト：残したサイコロの狙いに近い目が出やすい。外れが続くほど強くなり、200点を超えたら普通の運に戻る
 // どのモードでも、裏ワザ（「あそび方」に記載）の名前の人だけ
 const SECRET=n=>n.normalize('NFKC').replace(/\s/g,'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))==='ケツマンキ';
+// 2〜3試合に1回だけ効く。試合ごとに自分の端末で決めて覚えておく（途中で開き直しても変わらない）
+function lucky(p){
+  const key=S.gid||S.kid||'-'; let k={}; try{ k=JSON.parse(localStorage.getItem('yacht-k2'))||{} }catch(e){}
+  let a=k[p]; if(a?.key===key) return a.on;
+  const w=a?a.wait:Math.floor(Math.random()*3), on=w<=0; a=k[p]={key,on,wait:on?1+Math.floor(Math.random()*2):w-1};
+  try{ localStorage.setItem('yacht-k2',JSON.stringify(k)) }catch(e){} miss[p]=0; return on;
+}
 const TRIES=[2,3,5], miss=[0,0];
 function throwDice(){
   const one=()=>S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6)), p=S.turn, s=S.scores[p]; let r=one();
-  const on=!isCpu()&&SECRET(S.names[p]);
+  const on=!isCpu()&&SECRET(S.names[p])&&lucky(p);
   const keep=S.dice.filter((_,i)=>S.held[i]), f=on&&S.rolls?aim(keep,s):null; if(!f) return r;
   if(total(s)<200) for(let n=1;n<TRIES[Math.min(miss[p],2)];n++){ const x=one(); if(f(x)>f(r)) r=x }
   miss[p]=f(r)>f(keep)?0:miss[p]+1; return r;
@@ -632,7 +639,7 @@ const Net=(()=>{
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* 自動更新：開いたとき、戻ってきたとき、5分ごとに新しい版を確認し、操作の合間に切り替える（対戦は続きから再開） */
-const VER='2026-12-28.7';
+const VER='2026-12-28.8';
 { let next='', at=0;
   const check=async()=>{ if(document.hidden||Date.now()-at<20000) return; at=Date.now();
     try{ const v=(await (await fetch('index.html',{cache:'no-cache'})).text()).match(/const VER='([^']+)'/)?.[1]; if(v&&v!==VER) next=v }catch(e){} };
