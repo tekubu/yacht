@@ -209,7 +209,7 @@ function draw(){
   $('rollb').textContent=hold1?'キャンセル':S.over?'もう一回':S.rolls===3?'もう振れない':S.rolls?`振る（あと${3-S.rolls}回）`:'振る';
   $('rollb').disabled=S.over||hold1?false:!mine||S.rolls===3||S.held.every(Boolean);
   $('put').disabled=!mine||S.sel==null; $('put').textContent=S.sel==null||!mine?'記入する':`${score(S.sel,S.dice)}点を記入`; $('hint').disabled=!mine||!S.rolls;
-  $('msg').textContent=(remote()&&!Net.here()?'':note)||(S.over?'ゲーム終了':busy?'　':isCpu()?'CPUが考え中…':remote()?Net.text():!S.rolls?`${S.names[S.turn]}の番。器を振って投げよう`:S.rolls<3?'残すサイコロをタップ、またはもう一度投げる':'記入する欄をタップ');
+  $('msg').textContent=(remote()&&!Net.here()?'':note)||(S.over?'ゲーム終了':busy?'　':isCpu()?'CPUが考え中…':remote()?Net.text():!S.rolls?`${S.names[S.turn]}の番。器を振って投げよう`:S.rolls<3?'残すサイコロをタップして「振る」':'記入する欄をタップ');
 }
 
 /* 立体サイコロ：物理計算と描画 */
@@ -385,17 +385,20 @@ const T=(()=>{
   // 指の操作：動かすと振る、離すと投げる、タップでキープ
   let down=null; const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
   const clamp=p=>[Math.min(Math.max(p[0],-W/2),W/2),Math.min(Math.max(p[1],y0-GAP-.6),y0-GAP+.9)];
-  cv.onpointerdown=e=>{ if(down||grab||ready) return; down={id:e.pointerId,s:pos(e),t:e.timeStamp}; try{cv.setPointerCapture(e.pointerId)}catch(_){} };
+  // 振る操作は、見えている器に触れて始めたときだけ。枠の中をなぞっても振らない
+  const onCup=q=>{ if(S.rolls||cup.al<.5) return false; const c=P([...cup.p,1.2]); return Math.hypot(c[0]-q[0],c[1]-q[1])<k*2 };
+  cv.onpointerdown=e=>{ if(down||grab||ready) return; down={id:e.pointerId,s:pos(e),t:e.timeStamp}; down.cup=onCup(down.s); try{cv.setPointerCapture(e.pointerId)}catch(_){} };
   cv.onpointermove=e=>{ if(!down||e.pointerId!==down.id) return; const q=pos(e);
-    if(!grab){ if(Math.hypot(q[0]-down.s[0],q[1]-down.s[1])<9||!canRoll()) return;
+    if(!grab){ if(Math.hypot(q[0]-down.s[0],q[1]-down.s[1])<9||!down.cup||!canRoll()) return;
       grab={ids:[0,1,2,3,4].filter(i=>!S.held[i]),p:rest(),v:[0,0],c:0}; if(cup.al<.1){ cup.p=rest(); cup.a=[0,0,1] } down.p=q; down.t=e.timeStamp; note='離すと投げる！下のボタンの上で離すとキャンセル'; draw(); }
     const dt=Math.max((e.timeStamp-down.t)/1000,.004); down.t=e.timeStamp;
     grab.v=grab.v.map((x,i)=>x*.5+(i?-1:1)*(q[i]-down.p[i])/k/dt*.4); grab.p=clamp(grab.p.map((x,i)=>x+(i?-1:1)*(q[i]-down.p[i])/k)); down.p=q; const out=q[1]>H+6; if(out!==down.out){ down.out=out; $('rollb').textContent=out?'離すと中止':'キャンセル' } api.wake() };
-  cv.onpointerup=e=>{ if(!down||e.pointerId!==down.id) return; const q=pos(e); down=null;
+  cv.onpointerup=e=>{ if(!down||e.pointerId!==down.id) return; const q=pos(e), d0=down; down=null;
     if(grab&&q[1]>H+6) return api.cancel();
     if(grab){ const v=grab.v; if(canRoll()) roll({v}); else { grab=null; draw() } return }
-    if(!S.rolls){ if(canRoll()) roll(); return }
-    let b=-1,m=k*.95; D5.forEach((d,i)=>{const a=P(d.p),l=Math.hypot(a[0]-q[0],a[1]-q[1]); if(l<m){m=l;b=i}}); if(b>=0) hold(b) };
+    if(!S.rolls){ if(d0.cup&&canRoll()) roll(); return }
+    if(Math.hypot(q[0]-d0.s[0],q[1]-d0.s[1])>22) return; // なぞっただけならキープも変えない
+    let b=-1,m=k*.95; D5.forEach((d,i)=>{const a=P(d.p),l=Math.hypot(a[0]-d0.s[0],a[1]-d0.s[1]); if(l<m){m=l;b=i}}); if(b>=0) hold(b) };
   cv.onpointercancel=()=>{ down=null; if(grab){ grab=null; note=''; draw() } };
   api.shake=v=>{ if(!grab){ if(play||ready||down||performance.now()<cool||!canRoll()) return false; grab={ids:[0,1,2,3,4].filter(i=>!S.held[i]),p:rest(),v:[0,0],c:0}; if(cup.al<.1){ cup.p=rest(); cup.a=[0,0,1] } note='止めると投げる！'; draw() }
     grab.v=v; const r=rest(); grab.p=clamp([r[0]+v[0]*.07,r[1]+v[1]*.05]); api.wake(); return true };
@@ -637,7 +640,7 @@ const Net=(()=>{
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* 自動更新：開いたとき、戻ってきたとき、5分ごとに新しい版を確認し、操作の合間に切り替える（対戦は続きから再開） */
-const VER='2026-12-29.3';
+const VER='2026-12-29.4';
 { let next='', at=0;
   const check=async()=>{ if(document.hidden||Date.now()-at<20000) return; at=Date.now();
     try{ const v=(await (await fetch('index.html',{cache:'no-cache'})).text()).match(/const VER='([^']+)'/)?.[1]; if(v&&v!==VER) next=v }catch(e){} };
