@@ -50,8 +50,8 @@ header{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 
 <p class="mut" id="rls" hidden></p>
 <h2 style="margin-top:18px">場ごとの次のレース</h2><div id="nxt"></div>
 <h2>買い目に万舟があるレース</h2><p class="mut">まくりラボの買い目の中に、1万円以上つく組があるレースです。</p><div id="high"></div>
-<h2>荒れそうなレース</h2><p class="mut">展開を読んで、その展開で来る組が高配当になったレースです。買い目の配当がだいたい5,000円より下なら「中穴狙い」、5,000円以上で「穴狙い」、1万円以上で「万舟狙い」。公式オッズを入れたレースは、本物の数字で付け直します。</p><div id="big"></div>
-<details><summary>どうやって読んでる？</summary><ol class="hw"><li>選手のST、展示ST、F、風から、本番のスタートを出します。</li><li>モーターの伸びと展示タイムを足して、1マークまでの並びを出します。スタートのばらつきも入れて60通り試します。</li><li>その並びで、誰がどの決まり手で勝つかを出します。基本は、一番勝ちやすい艇を軸にします。1コースが勝つ見込みが40%を切り、ふだんより起きやすい形の組が高配当なら、穴狙いにします。</li><li>その展開で2・3着に来やすい組を買い目にします。配当を見るのは最後です。</li></ol><p>6〜12月の31,607レースで試すと、1コース以外を軸にしたレースで1コースが負けたのは76%、逃げと読んだレースでは39%でした。高配当狙い（中穴・穴・万舟）になった490レースは、12点の買い目で的中14.9%、回収率95%です。的中は73本だけなので、振れの大きい数字です。全部のレースでは回収率83%で、買い続けると減る計算です。</p></details>
+<h2>荒れそうなレース</h2><p class="mut">展開を読んで、その展開で来る組が高配当になったレースです。買い目の配当がだいたい50倍以上なら「中穴狙い」、100倍以上（万舟）なら「大穴狙い」。50倍に届かないときは「イン飛び狙い」です。公式オッズを入れたレースは、本物の数字で付け直します。</p><div id="big"></div>
+<details><summary>どうやって読んでる？</summary><ol class="hw"><li>選手のST、展示ST、F、風から、本番のスタートを出します。</li><li>モーターの伸びと展示タイムを足して、1マークまでの並びを出します。スタートのばらつきも入れて60通り試します。</li><li>その並びで、誰がどの決まり手で勝つかを出します。基本は、一番勝ちやすい艇を軸にします。1コースが勝つ見込みが40%を切り、ふだんより起きやすい形の組が高配当なら、穴狙いにします。</li><li>その展開で2・3着に来やすい組を買い目にします。配当を見るのは最後です。</li></ol><p>6〜12月の31,607レースで試すと、1コース以外を軸にしたレースで1コースが負けたのは76%、逃げと読んだレースでは39%でした。穴狙い（イン飛び・中穴・大穴）になった490レースは、12点の買い目で的中14.9%、回収率95%です。的中は73本だけなので、振れの大きい数字です。全部のレースでは回収率83%で、買い続けると減る計算です。</p></details>
 <div id="hoth" hidden><h2>合成オッズが美味しい順</h2><p class="mut">当たる見込みは、まくりラボの確率と、オッズから見た確率を混ぜた数字です。本命のレースで、合成3倍以上・見込み33%以上なら「チャンス」、合成5倍以上・22%以上なら「大チャンス」。見込みに合わない値段のときは出しません。</p><div id="chr"></div></div><div id="hot"></div>
 <h2>今日の予想の結果</h2><p class="mut">1点100円で全部買った場合です。アプリを開いていなかったレースも、同じ計算で予想を出して数えています。</p><div id="hits"></div><div id="gap"></div><p class="mut" id="lnm"></p>
 <h2>場から選ぶ</h2><div id="ov" role="group" aria-label="場"></div><div id="or"></div>
@@ -568,7 +568,7 @@ const absent=r=>{const t=r.boats.map(b=>!!b.time);return t.filter(x=>x).length>=
 // 配当の目安を、実際の払戻に合わせて直す（8〜12月の22,164レースで、目安の大きさごとに実際との比をとった）
 const HC=[[637,1.21],[1420,1.04],[2790,.94],[5204,.88],[9028,.87],[17421,.94],[37279,1]],hcal=h=>{if(h<=HC[0][0])return h*HC[0][1];const i=HC.findIndex(z=>z[0]>=h);if(i<0)return h;const[a,b]=[HC[i-1],HC[i]];return h*(a[1]+(b[1]-a[1])*Math.log(h/a[0])/Math.log(b[0]/a[0]))};
 // 名前は配当で決まる。公式オッズが入っていれば、本物の数字で付け直す
-const hiName=g=>g>=1e4?'万舟狙い':g>=5e3?'穴狙い':'中穴狙い',oddsIn=c=>{const r=Object.values(races).find(z=>same(z,c));return okOdds(r)?r:OB[ck(c)]||null},OB={};
+const hiName=g=>g>=1e4?'大穴狙い':g>=5e3?'中穴狙い':'イン飛び狙い',oddsIn=c=>{const r=Object.values(races).find(z=>same(z,c));return okOdds(r)?r:OB[ck(c)]||null},OB={};
 function tagOf(p,r){if(!p.arOn)return'本線';const t8=p.main.slice(0,8),v=okOdds(r)?t8.map(x=>pn(r.odds[x.k])).filter(x=>x>0):[];return v.length>=t8.length-1?hiName(100*Math.exp(v.reduce((a,x)=>a+Math.log(x),0)/v.length)):p.tag}
 // オッズの時刻から何分たったか
 let RL=null,rlAt=0,rlSince=0,rlDay='',rlOdds=0,rlOi='',rlOE=0,rlSt='',rlBusy=false;try{RL=JSON.parse(localStorage.getItem('ml/relay')||'null')}catch(e){}
@@ -682,7 +682,7 @@ function drawHot(){drawHigh();const a=cards.map((c,i)=>({c,i,s:scan[ck(c)]})).fi
 function drawHits(){clPut();$('chr').innerHTML=clHTML();const d=cards.map((c,i)=>({c,i,s:scan[ck(c)]})).filter(x=>x.c.res&&x.s).map(x=>({...x,h:judge(x.s,x.c.res)}));if(!d.length){$('gap').innerHTML='';$('hits').innerHTML='<p class="mut">結果が出ると、予想と照らし合わせてここに出します。</p>';return}
  const bz=(t,a)=>{const w=a.filter(x=>x.h),n=a.reduce((v,x)=>v+x.s.main.length+x.s.sub.length,0);return`<div><span>${t}</span><b>${w.length}/${a.length}</b><span>回収率 ${n?pc(w.reduce((v,x)=>v+(+x.c.pay||0),0)/n/100):'—'}</span></div>`};
  $('gap').innerHTML=dayJd(d)+dayGap(d);const li=x=>`<button data-r="${x.i}"><span>${esc(x.c.venue)} ${x.c.rno}R${gb(x.c)}　${combo(x.c.res)}</span><b>${yen(+x.c.pay||0)}</b><small>${hitTag(x.h,x.s,+x.c.pay)}</small></button>`,o=d.filter(x=>x.h).sort((a,b)=>b.c.pay-a.c.pay);
- $('hits').innerHTML=`<div class="fig">${bz('全部',d)}${bz('本線',d.filter(x=>!x.s.arOn))}${bz('高配当狙い',d.filter(x=>x.s.arOn))}</div>`+(o.length?'<h3>配当の高い的中</h3>'+o.slice(0,3).map(li).join('')+(o.length>3?`<details${drawHits.op?' open':''}><summary>ほかの的中 ${o.length-3}レース</summary>${o.slice(3).map(li).join('')}</details>`:''):'<p class="mut">まだ的中はありません。</p>');
+ $('hits').innerHTML=`<div class="fig">${bz('全部',d)}${bz('本線',d.filter(x=>!x.s.arOn))}${bz('穴狙い',d.filter(x=>x.s.arOn))}</div>`+(o.length?'<h3>配当の高い的中</h3>'+o.slice(0,3).map(li).join('')+(o.length>3?`<details${drawHits.op?' open':''}><summary>ほかの的中 ${o.length-3}レース</summary>${o.slice(3).map(li).join('')}</details>`:''):'<p class="mut">まだ的中はありません。</p>');
  const dt=$('hits').querySelector('details');if(dt)dt.ontoggle=()=>drawHits.op=dt.open}
 const sig=c=>(STATS?1:0)+'L'+(LN?.t||0)+c.b.map(b=>[b.win,b.motor,b.avg,b.f,b.ex,b.time,b.tilt,b.course,b.lap,b.mawari,b.choku].join()).join('|')+JSON.stringify(c.env);let sj=0;
 function scanAll(){const job=++sj,q=cards.filter(c=>scan[ck(c)]?.sig!==sig(c));let i=0;const step=()=>{if(job!==sj)return;const t=performance.now();while(i<q.length&&performance.now()-t<24){const c=q[i++],rc=mk(c),p0=predict(rc);if(!c.res&&!past(c))fzPut(c,p0);const p=fzUse(c,p0);const al=[...p.main,...p.sub].map(x=>x.h);scan[ck(c)]={w:p.w,kn:p.S.name,main:p.main,sub:p.sub,tag:p.tag,arOn:p.arOn,lose:p.S.c!==1,lo:Math.min(...al),hi:Math.max(...al),zb:p.zb&&p.S.id!=='ZB'?p.zb.w+1:0,why:p.S.c!==1?whyShort(rc,p):'',in1:p.in1,bh:p.bh,mu:p.mu,sig:sig(c)}}if(i<q.length)setTimeout(step,4);else{fzSave();drawCards();if(pr?.arOn&&!typing())drawMain()}};step()}
@@ -722,7 +722,7 @@ function drawMain(){if(!pr)return;const r=race();if(r.sample){$('mainp').innerHT
  jdHTML(pr,c)+storyHTML(sy)+(pr.S.sq?wallHTML(pr.zb,r):'')+kimNote(r)+wkNote(r)+
  (c?.res?'':`<div class="ob"><p id="oage"></p><div><a href="${oddsURL(r)}" target="_blank" rel="noopener">${okOdds(r)?'オッズを取り直す':'最新オッズを開く'}</a><button type="button" id="odp2">表を貼り付ける</button></div></div>`)+
  buyHTML(r,c,sy,row)+
- `<p class="mut">${pr.arOn?`6〜12月で同じように高配当狙いになった490レースでは、この12点の形で的中14.9%、当たったときの平均は約7,700円でした。回収率は95%で、買い続けて増えるほどではありません。的中は73本なので、数字の振れも大きいです。`:'押さえは、本線の形が崩れたときの分です。勝つ艇をしばらず、当たりやすい順に選んでいます。'}${absent(r).length?`<b>${absent(r).map(i=>i+1).join('・')}号艇は展示の数字がないため、欠場とみて外しました。公式で確認してください。</b>`:''}${Object.keys(od).length>=60?`右は公式オッズ${r.oddsAt?`（${esc(r.oddsAt)}時点）`:''}で100円買ったときの払戻です。`:'「約」の金額は過去の払戻から出した目安です。5回に1回は、実際と2倍以上ずれます。名前（中穴・穴・万舟）は、公式オッズを入れると本物の数字で付け直します。'}${r.boats.every(b=>pst(b.ex)!=null)?'展示を入れています。':'展示前なので、展示が出ると変わることがあります。'}${chg?'自分で入れた数字も使っています。':''}</p>`;ageTick();drawX2(r,c);drawWait();$('odo').hidden=!!c?.res;if($('odo').dataset.r!==cur){$('odo').dataset.r=cur;$('odt').hidden=true;$('odm').textContent=''}const j=JN[r.venue];if(j){$('ora').href=oriURL(r);$('ora').textContent=r.venue+'の一周・直線を開く'}drawVal(r);drawWhy();drawInfo(r)}
+ `<p class="mut">${pr.arOn?`6〜12月で同じように高配当狙いになった490レースでは、この12点の形で的中14.9%、当たったときの平均は約7,700円でした。回収率は95%で、買い続けて増えるほどではありません。的中は73本なので、数字の振れも大きいです。`:'押さえは、本線の形が崩れたときの分です。勝つ艇をしばらず、当たりやすい順に選んでいます。'}${absent(r).length?`<b>${absent(r).map(i=>i+1).join('・')}号艇は展示の数字がないため、欠場とみて外しました。公式で確認してください。</b>`:''}${Object.keys(od).length>=60?`右は公式オッズ${r.oddsAt?`（${esc(r.oddsAt)}時点）`:''}で100円買ったときの払戻です。`:'「約」の金額は過去の払戻から出した目安です。5回に1回は、実際と2倍以上ずれます。名前（イン飛び・中穴・大穴）は、公式オッズを入れると本物の数字で付け直します。'}${r.boats.every(b=>pst(b.ex)!=null)?'展示を入れています。':'展示前なので、展示が出ると変わることがあります。'}${chg?'自分で入れた数字も使っています。':''}</p>`;ageTick();drawX2(r,c);drawWait();$('odo').hidden=!!c?.res;if($('odo').dataset.r!==cur){$('odo').dataset.r=cur;$('odt').hidden=true;$('odm').textContent=''}const j=JN[r.venue];if(j){$('ora').href=oriURL(r);$('ora').textContent=r.venue+'の一周・直線を開く'}drawVal(r);drawWhy();drawInfo(r)}
 // 決まり手の表と、1コースの負け方×外の勝ち方の相性
 const KT=['','','差し','捲り','捲り差し'],KL=['','逃げ','差され','捲られ','捲られ差'];
 const kimBy=r=>{const o=[];r.boats.forEach((b,i)=>{o[(+r.course[i]||i+1)-1]={i,b,v:kimOf(b.reg,+r.course[i]||i+1)}});return o};
@@ -1284,7 +1284,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='527d2710f0'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='e1563aac3b'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
