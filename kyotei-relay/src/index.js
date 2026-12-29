@@ -79,7 +79,7 @@ export class Relay extends DurableObject {
       const s = +u.searchParams.get('since') || 0, b = this.get('block');
       // いま開いているレースがまだなら、順番を待たずに見に行く（20秒に1回まで）
       if (ok && !this.has(day + ':' + m[1] + '-' + m[2]) && Date.now() - (this.oc['x' + m[0]] || 0) > 2e4) { this.oc['x' + m[0]] = Date.now(); try { await this.getEx(+m[1], +m[2], day, await this.plan(day)); } catch (e) {} }
-      return json({ day, now: Date.now(), last: this.get('last'), tick: this.get('tick'), block: b && Date.now() < b.until ? b : null, items: [...this.sql.exec('SELECT at,body FROM ex WHERE day=? AND at>? ORDER BY at', day, s)].map(r => ({ at: r.at, ...JSON.parse(r.body) })), od: [...this.sql.exec('SELECT body FROM od WHERE day=? AND at>? AND close>=? ORDER BY at', day, s, min)].map(r => JSON.parse(r.body)) });
+      return json({ day, now: Date.now(), last: this.get('last'), tick: this.get('tick'), block: b && Date.now() < b.until ? b : null, items: [...this.sql.exec('SELECT at,body FROM ex WHERE day=? AND at>? ORDER BY at', day, s)].map(r => ({ at: r.at, ...JSON.parse(r.body) })), od: [...this.sql.exec('SELECT body FROM od WHERE day=? AND at>? ORDER BY at', day, s)].map(r => JSON.parse(r.body)) });
     }
     if (u.pathname === '/odds' && ok) {
       const c = this.oc[m[0]]; if (c && Date.now() - c.at < 25e3) return json(c);
