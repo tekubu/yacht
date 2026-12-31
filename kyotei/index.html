@@ -934,7 +934,7 @@ function fixOf(r,c,p){const P=(c.res.match(/[1-6]/g)||[]).map(x=>x-1),TT=['差�
  {const i1=C.indexOf(1),i2=C.indexOf(2);if(w!==i1&&x.reg[i1])L.push([nm(i1)+'の'+['差されやすさ','捲られやすさ','捲り差しの受けやすさ'][z],d('d1',x.reg[i1]+'_'+z)]);if(x.reg[i2])L.push([nm(i2)+'の逃しやすさ',d('n2',x.reg[i2])])}const q=[P[1],P[2]].filter(i=>x.reg[i]).map(i=>[i,d('r2',x.reg[i])]).sort((a,b)=>b[1]-a[1])[0];if(q)L.push([nm(q[0])+'の2・3着に残る力',q[1]]);return L}
 const sg=(v,n=1)=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(n)+'%';
 // 外れた理由を1つに決める。軸が1着だったか、スタートで遅れたか、どう負けたかの順に見る
-const MU={'軸がスタートで遅れた':23,'3着だけ抜け':17,'差された':14,'まくり差された':14,'まくられた':13,'2着が抜け':10,'1コースに逃げられた':4,'その他':5};
+const MU={'軸がスタートで遅れた':23,'3着だけ抜け':19,'差された':13,'まくり差された':14,'まくられた':13,'2着が抜け':10,'1コースに逃げられた':3,'その他':5};
 function missOf(c,p){const a=c.act,k=(c.res||'').match(/[1-6]/g),L=[...p.main,...p.sub];if(!k||k.length!==3||L.some(x=>x.k===c.res))return null;const w=p.w-1,f=k[0]-1;if(f===w)return L.some(x=>x.k.startsWith(k[0]+'-'+k[1]))?'3着だけ抜け':'2着が抜け';if(!a||a.some(x=>x.s==null))return'その他';if(a[w].s-Math.min(...a.filter((_,i)=>i!==w).map(x=>x.s))>=.0799)return'軸がスタートで遅れた';if(a[w].c!==1&&a[f].c===1)return'1コースに逃げられた';return{'差し':'差された','まくり':'まくられた','まくり差し':'まくり差された'}[c.tech]||'その他'}
 // 1レースの外れの説明と、直すところ
 function missHTML(r,c,p){const m=missOf(c,p);if(!m)return'';const a=c.act,k=c.res.match(/[1-6]/g).map(Number),w=p.w-1,n=i=>`${i+1}号艇 ${r.boats[i]?.name||''}`,mu=p.mu,f=k[0]-1,i1=a?a.findIndex(x=>x.c===1):-1;let t='',u='';
@@ -1326,7 +1326,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({races,cur,scn,dirty:[...dirty
 }
 
 // 新しい版が出ていたら、自動で読み直す
-async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='80c25e6516'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
+async function verChk(){if(document.hidden||typing())return;try{const v=(await(await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='e754f4690c'&&sessionStorage.getItem('ml/ver')!==v){sessionStorage.setItem('ml/ver',v);location.replace(location.pathname+'?v='+v+location.hash)}}catch(e){}}
 if(/github\.io$/.test(location.hostname)){setTimeout(verChk,1500);setInterval(verChk,3e5);document.addEventListener('visibilitychange',verChk)}
 </script>
 </body></html>
