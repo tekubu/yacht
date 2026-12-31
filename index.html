@@ -36,7 +36,7 @@ h1{margin:0 auto 0 0;font-size:22px;font-weight:900;line-height:1.1}
 </style>
 <div id="app">
 <header>
- <div id="bar"><h1>ヨット</h1><button id="shk" aria-pressed="false">シェイク</button><button id="snd" aria-pressed="true">音あり</button><button id="new">新規</button></div>
+ <div id="bar"><h1>ヨット</h1><button id="shk" aria-pressed="false">シェイク</button><button id="snd" aria-pressed="true">音あり</button><button id="cmt" hidden>コメント</button><button id="new">新規</button></div>
 </header>
 <style>
 #sheet{flex:none;background:var(--card);border-block:1px solid var(--line)}
@@ -69,6 +69,9 @@ h1{margin:0 auto 0 0;font-size:22px;font-weight:900;line-height:1.1}
 #keys{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:4px;pointer-events:none;opacity:0}
 #keys:focus-within{opacity:1}
 #keys button{width:58px;height:40px;border-radius:10px;background:#fff;color:#10262c;font-size:13px}
+#say{position:absolute;top:10px;max-width:74%;padding:9px 14px;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 2px 12px #0003;font-weight:700;font-size:16px;line-height:1.35;overflow-wrap:anywhere;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s;z-index:2}
+#say.p0{left:10px;border-top-left-radius:4px}#say.p1{right:10px;border-top-right-radius:4px}#say.on{opacity:1;transform:none}
+#say small{display:block;font-size:13px;color:var(--mute)}
 #pop{position:absolute;inset:0 0 28%;display:grid;place-items:center;pointer-events:none;font-weight:900;font-size:34px;line-height:1.15;color:#fff;text-align:center;white-space:pre-line;-webkit-text-stroke:7px #1b1e22;paint-order:stroke fill;opacity:0}
 #pop.go1{animation:pop 1.9s ease-out}
 @keyframes pop{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1.12)}25%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-24px)}}
@@ -85,7 +88,7 @@ h1{margin:0 auto 0 0;font-size:22px;font-weight:900;line-height:1.1}
 </style>
 <section id="tray">
  <p id="msg" role="status"></p>
- <div id="box"><canvas id="cv" aria-hidden="true"></canvas><div id="keys"></div><div id="pop" aria-hidden="true"></div></div>
+ <div id="box"><canvas id="cv" aria-hidden="true"></canvas><div id="keys"></div><div id="pop" aria-hidden="true"></div><div id="say" role="status"></div></div>
  <div id="act"><button id="hint">ヒント</button><button id="rollb">振る</button><button id="put">記入する</button></div>
 </section>
 </div>
@@ -117,14 +120,24 @@ dl{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font
  <div class="nm"><label for="n0"><span id="l0">1人目の名前</span><input id="n0" maxlength="8"></label><label for="n1" id="l1">2人目の名前<input id="n1" maxlength="8"></label><label for="code" id="lc">合言葉（数字4けた）<input id="code" maxlength="4" inputmode="numeric" autocomplete="off"></label></div>
  <p id="onl">2人が同じ合言葉を入れるとつながるよ。相手にはこのアプリのリンクを送ればOK。</p>
  <button class="go" id="start">始める</button><button class="sub" data-close>今のゲームに戻る</button></dialog>
-<dialog id="dend" aria-labelledby="te"><h2 id="te"></h2><p id="res"></p><button class="go" id="again">もう一回</button><button class="sub" data-close>スコア表を見る</button></dialog>
+<style>
+#qs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#qs button{min-height:46px;border-radius:12px;background:var(--soft);font-weight:700;font-size:15px}
+#fs{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0}
+#fs input{height:48px;border:2px solid var(--line);border-radius:12px;background:none;padding:0 12px;font-size:16px}
+#fs .go{width:auto;padding:0 18px}
+#esay{font-weight:700;overflow-wrap:anywhere}#esay:empty{display:none}
+</style>
+<dialog id="dsay" aria-labelledby="ts"><h2 id="ts">コメントを送る</h2><div id="qs"></div>
+ <form id="fs"><input id="tx" maxlength="30" autocomplete="off" enterkeyhint="send" placeholder="30文字まで" aria-label="コメント"><button class="go">送る</button></form><button class="sub" data-close>閉じる</button></dialog>
+<dialog id="dend" aria-labelledby="te"><h2 id="te"></h2><p id="res"></p><p id="esay" role="status"></p><button class="go" id="again">もう一回</button><button class="sub" id="ecmt" hidden>コメントを送る</button><button class="sub" data-close>スコア表を見る</button></dialog>
 
 <script src="config.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), KEY='yacht-v1';
 const CATS=['1の目','2の目','3の目','4の目','5の目','6の目','チョイス','フォーダイス','フルハウス','S.ストレート','B.ストレート','ヨット'];
-const RULE=['1の合計','2の合計','3の合計','4の合計','5の合計','6の合計','5個の合計','同じ目4個で5個の合計','3個＋2個で5個の合計','4つ連続で15点','5つ連続で30点','全部同じ目で50点'];
+const RULE=['1の合計','2の合計','3の合計','4の合計','5の合計','6の合計','5個の合計','同じ目4個で5個の合計','3個＋2個（5個同じ目もOK）で5個の合計','4つ連続で15点','5つ連続で30点','全部同じ目で50点'];
 const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
 const pips=n=>PIPS[n].map(p=>`<span class="pip" style="grid-area:${Math.ceil(p/3)}/${(p-1)%3+1}"></span>`).join('');
 const sum=a=>a.reduce((x,y)=>x+y,0);
@@ -134,7 +147,7 @@ function score(c,d){
   const n=[0,0,0,0,0,0,0]; d.forEach(x=>n[x]++);
   if(c<6) return n[c+1]*(c+1);
   const run=k=>{let r=0;for(let i=1;i<7;i++){r=n[i]?r+1:0;if(r>=k)return true}return false}, m=Math.max(...n);
-  return [sum(d), m>=4?sum(d):0, n.includes(3)&&n.includes(2)?sum(d):0, run(4)?15:0, run(5)?30:0, m===5?50:0][c-6];
+  return [sum(d), m>=4?sum(d):0, n.includes(3)&&n.includes(2)||m===5?sum(d):0, run(4)?15:0, run(5)?30:0, m===5?50:0][c-6];
 }
 const upper=s=>sum(s.slice(0,6).map(x=>x||0));
 const total=s=>sum(s.map(x=>x||0))+(upper(s)>=63?35:0);
@@ -207,6 +220,7 @@ function draw(){
   T.wake();
   const hold1=T.holding()&&!other(); $('rollb').classList.toggle('no',hold1);
   $('rollb').textContent=hold1?'キャンセル':S.over?'もう一回':S.rolls===3?'もう振れない':S.rolls?`振る（あと${3-S.rolls}回）`:'振る';
+  $('cmt').hidden=$('ecmt').hidden=!(S.mode==='online'&&S.gid);
   $('rollb').disabled=S.over||hold1?false:!mine||S.rolls===3||S.held.every(Boolean);
   $('put').disabled=!mine||S.sel==null; $('put').textContent=S.sel==null||!mine?'記入する':`${score(S.sel,S.dice)}点を記入`; $('hint').disabled=!mine||!S.rolls;
   $('msg').textContent=(remote()&&!Net.here()?'':note)||(S.over?'ゲーム終了':busy?'　':isCpu()?'CPUが考え中…':remote()?Net.text():!S.rolls?`${S.names[S.turn]}の番。器を振って投げよう`:S.rolls<3?'残すサイコロをタップして「振る」':'記入する欄をタップ');
@@ -500,7 +514,7 @@ async function cpu(){
   if(!await ok(900)) return; record(c);
 }
 function finish(){ S.over=true; note=''; showEnd() }
-function showEnd(){
+function showEnd(){ $('esay').textContent='';
   const t=S.scores.map(total), duel=S.mode==='friend'||S.mode==='online', rec=duel?0:t[0], isNew=rec>best; if(isNew) best=rec;
   $('te').textContent=t.length===1?`${t[0]}点！`:t[0]===t[1]?'引き分け！':`${S.names[t[0]>t[1]?0:1]}の勝ち！`;
   $('res').textContent=t.map((x,i)=>{ const u=upper(S.scores[i]), b=u>=63?35:0; return `${S.names[i]}　${x}点\n1〜6の目 ${u}${b?'＋ボーナス 35':''}＋役 ${x-u-b}\n` }).join('\n')+(duel?'':`\n${isNew?'ハイスコア更新！':'ハイスコア　'+best+'点'}`);
@@ -527,6 +541,15 @@ const mode=()=>document.querySelector('[name=m]:checked').value;
 const fields=()=>{ const m=mode(); $('l1').style.display=m==='friend'?'':'none'; $('lc').style.display=$('onl').style.display=m==='online'?'':'none'; $('l0').textContent=m==='friend'?'1人目の名前':'自分の名前' };
 function openNew(v){ document.querySelector(`[name=m][value=${v?.m||S.mode}]`).checked=true;
   $('n0').value=v?.a??(S.me||S.names[0]); $('code').value=v?.c??(S.code||String(1000+Math.floor(Math.random()*9000))); $('n1').value=v?.b??(S.mode==='friend'?S.names[1]:'友達'); fields(); $('dnew').showModal() }
+// コメント：オンラインの相手の画面に吹き出しで出る
+let sayT=0;
+function showSay(p,name,x){ const e=$('say'), n=document.createElement('small'); n.textContent=name; e.replaceChildren(n,x); e.className=`p${p} on`; clearTimeout(sayT); sayT=setTimeout(()=>e.classList.remove('on'),6000);
+  if($('dend').open) $('esay').textContent=`${name}「${x}」` }
+$('qs').innerHTML=['よろしく！','ナイス！','うわー！','ツイてる笑','ドンマイ','まだまだ！','はやく〜','もう1回！'].map(t=>`<button type="button">${t}</button>`).join('');
+const sendSay=x=>{ x=x.trim().slice(0,30); if(!x||!Net.say(x)) return; $('tx').value=''; $('dsay').close() };
+$('qs').onclick=e=>{ if(e.target.closest('button')) sendSay(e.target.textContent) };
+$('fs').onsubmit=e=>{ e.preventDefault(); sendSay($('tx').value) };
+$('cmt').onclick=$('ecmt').onclick=()=>{ $('dsay').showModal(); document.activeElement?.blur() };
 $('new').onclick=()=>openNew(); $('modes').onchange=fields;
 $('start').onclick=()=>{ const m=mode(), code=$('code').value.normalize('NFKC').replace(/\D/g,'');
   if(m==='online'&&code.length!==4){ $('code').focus(); $('onl').textContent='合言葉は数字4けたで入れてね。'; return }
@@ -572,7 +595,12 @@ const Net=(()=>{
     g.dice.length===5&&g.dice.every(x=>Number.isInteger(x)&&x>0&&x<7)&&bools(g.held)&&[0,1,2,3].includes(g.rolls)&&(g.sel===null||Number.isInteger(g.sel)&&g.sel>=0&&g.sel<12)&&g.scores.length===2&&g.scores.every(a=>a.length===12&&a.every(cat))&&typeof g.over==='boolean'&&(g.luck==null||Array.isArray(g.luck)&&g.luck.length===2&&g.luck.every(x=>typeof x==='boolean'))&&(g.rid===null||str(g.rid))&&(g.th===null||bools(g.th)) }catch(e){ return false } };
   const newer=(r,s)=>!s.gid?!r.over:r.n>s.n||r.n===s.n&&(r.gid===s.gid?r.seq>s.seq:r.gid<s.gid);
   const on=()=>S.mode==='online';
-  const push=()=>{ if(room&&on()) room.presence({y:{c:S.code,id:PID,nm:S.me,g:S.gid?pack():null}}).catch(()=>{}) };
+  // コメントは盤面と一緒に送る（番でない人も送れる）。見た番号を覚えて、同じものは二度出さない
+  let mine=null, seen=''; try{ seen=localStorage.getItem('yacht-say')||'' }catch(e){}
+  const hear=p=>{ const m=p.g?.say; if(!m||!S.ids?.includes(p.id)||!str(m.i)||typeof m.x!=='string'||m.i===seen) return;
+    seen=m.i; try{ localStorage.setItem('yacht-say',seen) }catch(e){} const k=S.ids.indexOf(p.id); showSay(k,S.names[k],m.x.slice(0,30)); T.click(.25) };
+  const say=x=>{ if(!on()||!S.gid||!room) return false; mine={i:Math.random().toString(36).slice(2,12),x}; push(); const k=S.ids.indexOf(PID); showSay(k,S.names[k]+'（自分）',x); return true };
+  const push=()=>{ if(room&&on()) room.presence({y:{c:S.code,id:PID,nm:S.me,g:S.gid?{...pack(),say:mine}:null}}).catch(()=>{}) };
   const others=()=>room.peers().filter(p=>!p.sameTab&&p.kind==='viewer').map(p=>p.presence?.y).filter(y=>y&&y.c===S.code&&str(y.id)&&y.id!==PID)
     .map(y=>({id:y.id,on:!!y.on,nm:str(y.nm)?y.nm:'相手',g:valid(y.g)?JSON.parse(JSON.stringify(y.g)):null}));
   function create(ids,names,first){ const n=(S.n||0)+1; run++; T.stop(); busy=false; note='';
@@ -589,7 +617,7 @@ const Net=(()=>{
       if(p&&(!S.gid||!p.g)&&PID<p.id){ S.n=Math.max(S.n||0,p.g?.n||0); $('dend').close(); create([PID,p.id],[S.me,p.nm],Math.random()<.5?0:1); here=true }
       full=!S.gid&&ps.some(p=>p.on)&&!c.length;
     }
-    draw();
+    ps.forEach(hear); draw();
   }
   async function pump(){
     if(pumping) return; pumping=true;
@@ -620,7 +648,7 @@ const Net=(()=>{
   }
   const leave=()=>{ tok++; pend=null; room?.presence({y:null}).catch(()=>{}) };
   const text=()=>st!=='ok'?st:room?.trouble()?'通信が不安定…つなぎ直しているよ':full?`合言葉 ${S.code} はほかの2人が使用中。別の数字にしてね`:!S.gid?`合言葉 ${S.code} で相手を待っているよ`:here?`${S.names[S.turn]}の番`:`${S.names[S.turn]}の接続を待っているよ`;
-  return {here:()=>here,push,create,start,leave,text};
+  return {here:()=>here,say,push,create,start,leave,text};
 })();
 
 /* スマホ本体を振って投げる */
@@ -640,7 +668,7 @@ const Net=(()=>{
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* 自動更新：開いたとき、戻ってきたとき、5分ごとに新しい版を確認し、操作の合間に切り替える（対戦は続きから再開） */
-const VER='2026-12-30.1';
+const VER='2026-12-31.1';
 { let next='', at=0;
   const check=async()=>{ if(document.hidden||Date.now()-at<20000) return; at=Date.now();
     try{ const v=(await (await fetch('index.html',{cache:'no-cache'})).text()).match(/const VER='([^']+)'/)?.[1]; if(v&&v!==VER) next=v }catch(e){} };
