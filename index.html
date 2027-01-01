@@ -464,10 +464,11 @@ function lucky(p){
   const w=a?a.wait:Math.floor(Math.random()*4), on=w<=0; lk[q]={key,on,wait:on?3:w-1};
   try{ localStorage.setItem('yacht-k2',JSON.stringify(lk)) }catch(e){} miss[p]=0; return on;
 }
+const ASSIST=false; // 裏ワザのスイッチ。false の間は全員まったく同じ普通の運
 const TRIES=[1.4,1.6,2], miss=[0,0];
 function throwDice(){
   const one=()=>S.dice.map((v,i)=>S.held[i]?v:1+Math.floor(Math.random()*6)), p=S.turn, s=S.scores[p]; let r=one();
-  const on=!isCpu()&&SECRET(S.names[p])&&lucky(p);
+  const on=ASSIST&&!isCpu()&&SECRET(S.names[p])&&lucky(p);
   const keep=S.dice.filter((_,i)=>S.held[i]), f=on&&S.rolls===2?aim(keep,s):null; if(!f) return r;
   const more=Math.floor(TRIES[Math.min(miss[p],2)]+Math.random()); // 振る回数の平均。小数は確率で切り上げ
   for(let n=1;n<more;n++){ const x=one(); if(f(x)>f(r)&&!score(11,x)) r=x } // ヨットだけは後押ししない
@@ -670,7 +671,7 @@ const Net=(()=>{
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* 自動更新：開いたとき、戻ってきたとき、5分ごとに新しい版を確認し、操作の合間に切り替える（対戦は続きから再開） */
-const VER='2027-01-01.4';
+const VER='2027-01-01.5';
 { let next='', at=0;
   const check=async()=>{ if(document.hidden||Date.now()-at<20000) return; at=Date.now();
     try{ const v=(await (await fetch('index.html',{cache:'no-cache'})).text()).match(/const VER='([^']+)'/)?.[1]; if(v&&v!==VER) next=v }catch(e){} };
