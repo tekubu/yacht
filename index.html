@@ -95,6 +95,7 @@ h1{margin:0 auto 0 0;font-size:22px;font-weight:900;line-height:1.1}
 <style>
 dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(420px,calc(100vw - 32px));max-height:88%;padding:20px;overflow:auto}
 dialog::backdrop{background:#000000a0}
+#te{white-space:pre-line;text-align:center;font-size:30px}
 dialog h2{margin:0 0 12px;font-size:24px;line-height:1.2}
 #onl{font-size:13px;color:var(--mute)}
 dialog p,dialog ul{margin:0 0 12px}dialog ul{padding-left:20px}
@@ -223,7 +224,7 @@ function draw(){
   $('cmt').hidden=$('ecmt').hidden=!(S.mode==='online'&&S.gid);
   $('rollb').disabled=S.over||hold1?false:!mine||S.rolls===3||S.held.every(Boolean);
   $('put').disabled=!mine||S.sel==null; $('put').textContent=S.sel==null||!mine?'記入する':`${score(S.sel,S.dice)}点を記入`; $('hint').disabled=!mine||!S.rolls;
-  $('msg').textContent=(remote()&&!Net.here()?'':note)||(S.over?'ゲーム終了':busy?'　':isCpu()?'CPUが考え中…':remote()?Net.text():!S.rolls?`${S.names[S.turn]}の番。器を振って投げよう`:S.rolls<3?'残すサイコロをタップして「振る」':'記入する欄をタップ');
+  $('msg').textContent=(remote()&&!Net.here()?'':note)||(S.over?endText():busy?'　':isCpu()?'CPUが考え中…':remote()?Net.text():!S.rolls?`${S.names[S.turn]}の番。器を振って投げよう`:S.rolls<3?'残すサイコロをタップして「振る」':'記入する欄をタップ');
 }
 
 /* 立体サイコロ：物理計算と描画 */
@@ -514,9 +515,10 @@ async function cpu(){
   if(!await ok(900)) return; record(c);
 }
 function finish(){ S.over=true; note=''; showEnd() }
+const endText=()=>{ const t=S.scores.map(total); return t.length===1?`ゲーム終了　${t[0]}点`:t[0]===t[1]?'引き分け！':`${Math.abs(t[0]-t[1])}点差で${S.names[t[0]>t[1]?0:1]}の勝ち！` };
 function showEnd(){ $('esay').textContent='';
   const t=S.scores.map(total), duel=S.mode==='friend'||S.mode==='online', rec=duel?0:t[0], isNew=rec>best; if(isNew) best=rec;
-  $('te').textContent=t.length===1?`${t[0]}点！`:t[0]===t[1]?'引き分け！':`${S.names[t[0]>t[1]?0:1]}の勝ち！`;
+  $('te').textContent=t.length===1?`${t[0]}点！`:t[0]===t[1]?'引き分け！':`${Math.abs(t[0]-t[1])}点差で\n${S.names[t[0]>t[1]?0:1]}の勝ち！`;
   $('res').textContent=t.map((x,i)=>{ const u=upper(S.scores[i]), b=u>=63?35:0; return `${S.names[i]}　${x}点\n1〜6の目 ${u}${b?'＋ボーナス 35':''}＋役 ${x-u-b}\n` }).join('\n')+(duel?'':`\n${isNew?'ハイスコア更新！':'ハイスコア　'+best+'点'}`);
   const id=run; setTimeout(()=>{ if(id===run&&!$('dend').open) $('dend').showModal() },900);
 }
@@ -668,7 +670,7 @@ const Net=(()=>{
 }
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* 自動更新：開いたとき、戻ってきたとき、5分ごとに新しい版を確認し、操作の合間に切り替える（対戦は続きから再開） */
-const VER='2027-01-01.3';
+const VER='2027-01-01.4';
 { let next='', at=0;
   const check=async()=>{ if(document.hidden||Date.now()-at<20000) return; at=Date.now();
     try{ const v=(await (await fetch('index.html',{cache:'no-cache'})).text()).match(/const VER='([^']+)'/)?.[1]; if(v&&v!==VER) next=v }catch(e){} };
